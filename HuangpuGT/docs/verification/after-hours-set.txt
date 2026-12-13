@@ -1,0 +1,11 @@
+BLENDER 5.3.1 CYCLES 798
+Driver root parent Vantage
+DriverHead ['Basis', 'Blink']
+DriverArms ['Basis', 'SteerLeft', 'SteerRight']
+unpacked images []
+image count 26
+hidden old 26
+material count [('HSBC', 18), ('Customs', 15)]
+libraries []
+camera Viewer (-3.7899999618530273, -60.31999969482422, 1.25600004196167)
+d709bb2ee5d881f6ddc0bdb38d4805412b5ee2c5555a2eac97c29f07e786f3b4  HuangpuGT_AfterHours.blend
