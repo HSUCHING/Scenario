@@ -1,0 +1,9 @@
+FILE art/car.blend 18 0 0 0
+FILE art/Bund.blend 713 15 0 209
+FILE HuangpuGT.blend 732 15 0 209
+FILE HuangpuGT_Drive.blend 732 15 0 209
+BLENDER 5.3.0 CYCLES 1920 1080 60 1800 732
+MARKERS [('01 • Vantage', 1), ('02 • South Bund', 193), ('03 • Lujiazui', 325), ('04 • Customs House', 457), ('05 • Driver', 619), ('06 • Arcade', 802), ('07 • Nanjing Road', 955), ('08 • Apex', 1159), ('09 • Riverside', 1363), ('10 • North loop', 1561)]
+PACKED IMAGES 15
+TREES 209
+PASS source transforms across all ten camera cuts

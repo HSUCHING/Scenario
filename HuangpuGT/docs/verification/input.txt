@@ -1,0 +1,12 @@
+INPUT 22 m 28.0 v 0.0 x 2.2 camera 0 demo false paused false
+INPUT 65 m 29.3478902329696 v 4.63908097369981 x 2.2 camera 0 demo false paused false
+INPUT 124 m 37.3918173118331 v 12.0108020936167 x 0.53424244611164 camera 0 demo false paused false
+INPUT 157 m 44.9923603402993 v 15.7873853350525 x 0.27599603309129 camera 1 demo false paused false
+INPUT 187 m 53.706021611066 v 19.0210065092699 x 0.64827133935909 camera 2 demo false paused false
+INPUT 212 m 62.1784384941891 v 21.5783392637082 x 0.74546364863868 camera 3 demo false paused false
+INPUT 231 m 69.3161755713558 v 23.4422342235948 x 0.77352482070697 camera 0 demo false paused false
+INPUT 246 m 71.691579917821 v 24.0169835042213 x 0.77853316866546 camera 0 demo false paused true
+INPUT 275 m 80.8852106120788 v 26.0691917856693 x 0.78881705066193 camera 0 demo false paused false
+INPUT 302 m 28.0 v 0.0 x 2.2 camera 0 demo false paused false
+INPUT 371 m 32.5731111111111 v 7.07383333333382 x 2.30528568481564 camera 0 demo true paused false
+INPUT 395 m 28.0 v 0.0 x 2.2 camera 0 demo false paused false
