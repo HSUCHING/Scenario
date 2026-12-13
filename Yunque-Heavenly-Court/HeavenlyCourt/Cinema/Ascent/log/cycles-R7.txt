@@ -1,0 +1,18 @@
+Device CPU [('CPU', 'AMD EPYC 9V74 80-Core Processor')]
+RENDER 64 01   雪路初见 10
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+                            |   Peak: 2,444,845,004 (2.28G)
+                            |   Peak: 2,444,845,004 (2.28G)
+01:47.685  cycles           | Total render time: 101.397
+01:48.073  render           | Saved: 'review/R7/F0064.png'
+COMPLETED 64 103.634
+RENDER 192 02   入云栈 10
+                            |   Peak: 2,551,753,780 (2.38G)
+03:17.913  cycles           | Total render time: 89.7305
+03:18.070  render           | Saved: 'review/R7/F0192.png'
+COMPLETED 192 89.94
+RENDER 621 05   须弥金身 10
+                            |   Peak: 2,551,753,780 (2.38G)
+05:10.742  cycles           | Total render time: 111.84
+05:10.844  render           | Saved: 'review/R7/F0621.png'
+COMPLETED 621 112.693
