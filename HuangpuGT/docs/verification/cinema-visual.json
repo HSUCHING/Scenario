@@ -1,0 +1,48 @@
+{
+  "frame": 385,
+  "before": {
+    "opening": {
+      "mean": 179.97,
+      "spread": 0.22
+    },
+    "tower": {
+      "mean": 125.91,
+      "spread": 0.36
+    },
+    "door": {
+      "mean": 12.35,
+      "spread": 1.51
+    },
+    "wheel_front": {
+      "mean": 25.38,
+      "spread": 27.69
+    },
+    "wheel_rear": {
+      "mean": 30.28,
+      "spread": 31.2
+    }
+  },
+  "after": {
+    "opening": {
+      "mean": 179.97,
+      "spread": 0.22
+    },
+    "tower": {
+      "mean": 134.34,
+      "spread": 5.04
+    },
+    "door": {
+      "mean": 20.31,
+      "spread": 2.66
+    },
+    "wheel_front": {
+      "mean": 36.64,
+      "spread": 32.76
+    },
+    "wheel_rear": {
+      "mean": 44.28,
+      "spread": 35.64
+    }
+  },
+  "warnings": []
+}

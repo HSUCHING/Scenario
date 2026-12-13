@@ -1,5 +1,7 @@
 # 第一版验证记录
 
+当前默认流程见[首版对照及 1440p60 录制](CINEMA.md)与[车辆及环境原声](MUSIC.md)。
+
 新版 [云端测试记录](verification/cloud-after-hours.txt) · [120 秒主片参数](verification/after-hours.json) · [主片截图](images/AfterHours/Sequence.jpg)
 
 本页保留第一版记录。新版本的模型、昼夜天气、高架、120 秒影片及测试见 [After Hours](AFTER_HOURS.md)。

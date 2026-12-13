@@ -27,6 +27,7 @@ func build(city:Node3D):
                 if not shaders.has(key):shaders[key]=finish(m,id)
                 part.set_surface_override_material(surface,shaders[key])
             part.lod_bias=3.0
+    plant_beds()
     print("BUND replacement meshes ",replaced," materials ",shaders.size())
 
 func finish(m:StandardMaterial3D,id:String)->ShaderMaterial:
@@ -55,3 +56,46 @@ func set_night(value:float):
     if is_equal_approx(last_value,value):return
     for m in shaders.values():m.set_shader_parameter("night",value)
     last_value=value
+
+# Raised stone beds from source/bund.py. Stagger leaf clusters along their
+# exposed rims. Chunked instances keep the full waterfront out of near shots.
+func plant_beds():
+    var leaves:=StandardMaterial3D.new()
+    leaves.albedo_texture=load("res://Bund_lane3leaf.png")
+    leaves.vertex_color_use_as_albedo=true
+    leaves.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+    leaves.cull_mode=BaseMaterial3D.CULL_DISABLED
+    leaves.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+    leaves.alpha_scissor_threshold=.42
+    leaves.roughness=.79
+    leaves.backlight_enabled=true
+    leaves.backlight=Color(.25,.31,.08)
+    var card:=QuadMesh.new()
+    card.material=leaves
+    var rng:=RandomNumberGenerator.new()
+    rng.seed=31790
+    for start in range(-205,206,32):
+        var batch:=MultiMesh.new()
+        batch.mesh=card
+        batch.transform_format=MultiMesh.TRANSFORM_3D
+        batch.use_colors=true
+        batch.instance_count=4*2*3*40
+        var i:=0
+        for y in range(start,mini(start+32,206),8):
+            for x in [12.9,18.1]:
+                for row in [-1,0,1]:
+                    for j in 40:
+                        var z:float=-(y-3.59+.184*j+rng.randf_range(-.064,.064))
+                        var h:float=(1.06 if row==0 else .945)+rng.randf_range(-.066,.092)
+                        var pos:=Vector3(x+.76*row+rng.randf_range(-.083,.083),h,z)
+                        var angle:float=rng.randf_range(-.67,.67)+PI*.5
+                        var rot:=Basis(Vector3.UP,angle)*Basis(Vector3.RIGHT,rng.randf_range(-1.14,1.14))
+                        batch.set_instance_transform(i,Transform3D(rot.scaled(Vector3.ONE*rng.randf_range(.32,.55)),pos))
+                        batch.set_instance_color(i,Color(.98,.93,.79).lerp(Color(.48,.65,.45),rng.randf()))
+                        i+=1
+        batch.visible_instance_count=i
+        var strip:=MultiMeshInstance3D.new()
+        strip.multimesh=batch
+        strip.visibility_range_end=95
+        strip.visibility_range_end_margin=6
+        add_child(strip)

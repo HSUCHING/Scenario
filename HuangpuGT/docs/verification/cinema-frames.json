@@ -1,0 +1,98 @@
+{
+  "reference": "c823564",
+  "frames_hz": 60,
+  "size": [
+    2560,
+    1440
+  ],
+  "camera_csv": "41d56bcb98efc5e3a3381d47fefae95d62662d588afa978869b28848defe6b45",
+  "renderer": "Godot 4.7.2 Vulkan Forward+ llvmpipe",
+  "same_camera": {
+    "385": {
+      "camera": [
+        -3.819426,
+        1.06697,
+        63.51888
+      ],
+      "fov": 47.0,
+      "car": [
+        2.05175,
+        0.006,
+        61.10833
+      ],
+      "FirstJPEG": "2e236a3005363a92a70f67b53b317f1278eaa441057f4252681d8e0c4b9294a7",
+      "NowJPEG": "1267a2d1fb30f94be05afb7be6bd81041bdbf5ec3d00d123e849f4799da611b6"
+    },
+    "493": {
+      "camera": [
+        6.354099,
+        0.97708,
+        31.45089
+      ],
+      "fov": 65.314815,
+      "car": [
+        3.056405,
+        0.006,
+        25.28833
+      ],
+      "FirstJPEG": "f55eab31259eac875afa9741ad3cd7c5d7edb14fb8b982412237a81b50da0a5a",
+      "NowJPEG": "1751bbece42cc1e1ca2aa66a549df700ce809d31c92dd447cfd2bba5329058a5"
+    },
+    "60": {
+      "camera": [
+        -0.303923,
+        0.935968,
+        145.4959
+      ],
+      "fov": 31.0,
+      "car": [
+        2.332369,
+        0.006,
+        150.45
+      ],
+      "FirstJPEG": "ced929179c350f13f38e86862a117646abcd79a6e0ddc4d511dbe39f98d66baa",
+      "NowJPEG": "80ea4e3651d5fea56661695fbcd4ac7f3677cccc4f1dbb1a08583e1f6b9f86ad"
+    },
+    "682": {
+      "camera": [
+        4.157795,
+        1.073138,
+        -36.87359
+      ],
+      "fov": 67.0,
+      "car": [
+        4.533507,
+        0.006,
+        -37.39667
+      ],
+      "FirstJPEG": "46eb622edcdf091dd4ef205e512bdaf434f1fa6235aa18a2993a128109088366",
+      "NowJPEG": "8b99aa99e37736449cfa4aa9b930cd42c369843babdc8126546368444b446228"
+    }
+  },
+  "stills": {
+    "Driver": {
+      "frame": 450,
+      "seconds": 7.5,
+      "cut": 1,
+      "jpeg": "ce570f321577fedff19db848fa8e5d941868cd86bd28eec74c17ce4c72191ddd"
+    },
+    "Frontage": {
+      "frame": 2250,
+      "seconds": 37.5,
+      "cut": 7,
+      "jpeg": "572a2da0181c3e5a644a266efe15adc807cf2eb598c35c6100673906f162a32c"
+    },
+    "Elevated": {
+      "frame": 2550,
+      "seconds": 42.5,
+      "cut": 8,
+      "jpeg": "2bdf3af6bde534928758c02b9a7138f578c667927f882a8cd21b191e5a341613"
+    },
+    "Night": {
+      "frame": 6450,
+      "seconds": 107.5,
+      "cut": 20,
+      "jpeg": "d94642cecc69e9639151556cfc044c993c78439cb9e785abf9c1408c96739490"
+    }
+  }
+}

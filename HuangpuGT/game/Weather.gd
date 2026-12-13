@@ -42,7 +42,7 @@ func configure(world: Environment, light: DirectionalLight3D, city: Node3D, car:
     asphalt.shader=load("res://Asphalt.gdshader")
     asphalt.set_shader_parameter("stone",load("res://Bund_asphalt_02_diff.jpg"))
     asphalt.set_shader_parameter("bump",load("res://Bund_asphalt_02_nor_gl.jpg"))
-    var groups=[[],["Glass"],["Blue","Pewter","Ocean","Cloud"],["Ivory","Bone","Marl","Belfry","Linen"],["Garnet","Lilac","Pink","Rose"],["Pearl"]]
+    var groups=[[],["Glass"],["Blue","Pewter","Ocean","Cloud"],["Ivory","Bone","Marl","Belfry","Linen"],["Garnet","Lilac","Pink","Rose"],["Pearl"],["Hedge","Sage","Planter"]]
     var cache={}
     for part in city.find_children("*","MeshInstance3D",true,false):
         var m=part.get_active_material(0) as StandardMaterial3D
@@ -63,6 +63,7 @@ func configure(world: Environment, light: DirectionalLight3D, city: Node3D, car:
                 mat.set_shader_parameter("pigment",m.albedo_color)
                 mat.set_shader_parameter("kind",i)
                 mat.set_shader_parameter("distant",far_block)
+                if i==6:mat.set_shader_parameter("foliage",load("res://Bund_lane3leaf.png"))
                 cache[token]=mat
                 windows.append(mat)
             part.material_override=cache[token]
@@ -136,6 +137,8 @@ func apply(hour:float, intensity:float, moisture:float):
     night=1-daylight
     var amber:float=1.0-smoothstep(0.1,2.85,minf(absf(calendar-6.0),absf(calendar-17.9)))
     var clouds:float=rain*0.93
+    # At 10:00 in clear air, the original daylight is the calibration point.
+    var clear:float=(1.0-amber)*(1.0-night)*(1.0-rain)
     var warm=Color("ffebd4").lerp(Color("ffbb86"),amber).lerp(Color("c4d6f1"),clouds)
     sun.light_color=warm.lerp(Color("98b9ff"),night)
     sun.light_energy=lerpf(2.42-amber*.56,0.57,night)*(1.0-0.69*clouds)
@@ -152,6 +155,19 @@ func apply(hour:float, intensity:float, moisture:float):
     env.fog_aerial_perspective=.32-.20*night
     env.glow_intensity=.13+night*.42
     env.glow_bloom=.055+night*.026
+    if clear>0.0:
+        sun.light_color=sun.light_color.lerp(Color(1.0,.921,.808),clear)
+        sun.light_energy=lerpf(sun.light_energy,3.2,clear)
+        ray.y=lerpf(ray.y,-.99,clear)
+        sun.look_at(ray)
+        env.ambient_light_color=env.ambient_light_color.lerp(Color(.455,.516,.622),clear)
+        env.ambient_light_energy=lerpf(env.ambient_light_energy,1.03,clear)
+        env.tonemap_exposure=lerpf(env.tonemap_exposure,.96,clear)
+        env.fog_density=lerpf(env.fog_density,.00052,clear)
+        env.fog_light_color=env.fog_light_color.lerp(Color(.72,.81,.89),clear)
+        env.fog_light_energy=lerpf(env.fog_light_energy,1.05,clear)
+        env.fog_aerial_perspective=lerpf(env.fog_aerial_perspective,.36,clear)
+        fill.light_energy=lerpf(fill.light_energy,.25,clear)
     var key=Vector3(amber,night,clouds)
     if old_sky.distance_to(key)>(.021 if cpu else .012) or key==Vector3.ZERO and old_sky!=key:
         sky.set_shader_parameter("evening",amber)

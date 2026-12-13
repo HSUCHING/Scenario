@@ -50,7 +50,7 @@ var layer := CanvasLayer.new()
 var ui := Control.new()
 var motor := AudioStreamPlayer.new()
 var exhaust: AudioStreamGeneratorPlayback
-var phase := 0.0
+var engine_sound:=preload("res://DriveSound.gd").new()
 var rpm := 900.0
 var gear := 1
 var gas := false
@@ -80,8 +80,6 @@ var arms: MeshInstance3D
 var left_hand := -1
 var right_hand := -1
 var cabin := false
-var radio: Array[AudioStreamPlayer] = []
-var station := 0
 var muted := false
 var weather_mode := 0
 var hour_mode := 1
@@ -118,7 +116,7 @@ func _ready():
         if "pick" in arg:
             for number in arg[arg.find("pick")+1].split(","):picks.append(int(number))
             frame=picks[0]
-        out_path+="tour/" if "pick" in arg else "production/"
+        out_path+="tour/" if "pick" in arg else ("preview/production/" if "preview" in arg else "production/")
         DirAccess.make_dir_recursive_absolute(out_path)
         trip=FileAccess.open(out_path+"sound_%06d.csv"%frame,FileAccess.WRITE)
     for item in city.find_children("*","MeshInstance3D",true,false):
@@ -213,8 +211,9 @@ func _ready():
             if "Rosso" in m.resource_name:
                 m.clearcoat_enabled = true
                 m.clearcoat = 0.96
-                m.clearcoat_roughness = 0.105
-                m.metallic = 0.41
+                m.clearcoat_roughness = 0.078
+                m.roughness = 0.204
+                m.metallic = 0.46
                 m.albedo_color = Color("be162c")
             if "Stop LED" in m.resource_name: tail = m
             if "Windshield" in m.resource_name:
@@ -307,9 +306,8 @@ func _ready():
         pose()
         view(1.0,true)
         if not testing:
-            setup_radio()
             var stream := AudioStreamGenerator.new()
-            stream.mix_rate = 24000
+            stream.mix_rate = engine_sound.RATE
             stream.buffer_length = 0.16
             motor.stream = stream
             motor.play()
@@ -449,7 +447,6 @@ func _input(event):
             KEY_M:
                 muted=not muted
                 motor.volume_db=-80 if muted else 0
-            KEY_B:station=(station+1)%4
             KEY_T:
                 cycle=false
                 hour_mode=(hour_mode+1)%timetable.size()
@@ -557,12 +554,18 @@ func load_best() -> float:
 
 func sound():
     if not exhaust:return
+    motor.stream_paused=pause_drive
+    if pause_drive or muted:return
     var n:=exhaust.get_frames_available()
-    for i in n:
-        phase=wrapf(phase+TAU*rpm/60/24000,0,TAU*2)
-        var val:float=(.36*sin(2*phase)+.52*sin(4*phase)+.22*sin(8*phase)+.16*sin(3.5*phase)+.13*sin(6*phase))*(.065+float(gas)*.099)
-        val+=randf_range(-1,1)*(.00155+absf(speed)*.0005)
-        exhaust.push_frame(Vector2.ONE*val*(0.0 if pause_drive else 1.0))
+    if n<=0:return
+    var traffic:=Vector2.ZERO
+    for other in rivals:
+        if not other.visible:continue
+        var relative:=vehicle.to_local(other.position)
+        var gain:=.105/(1.+relative.length_squared()*.012)
+        var pan:=clampf(relative.x*.16,-.88,.88)
+        traffic+=Vector2(1.-pan,1.+pan)*gain
+    exhaust.push_buffer(engine_sound.block(n,rpm,speed,gas,cabin,weather.rain,weather.wet,high,traffic))
 
 func label(pos: Vector2,txt: String,size: int,clr: Color,mono=false,align=HORIZONTAL_ALIGNMENT_LEFT,w=-1):
     var f=digits if mono else style_font
@@ -580,10 +583,9 @@ func paint_hud():
         label(Vector2(36,sz.y-8),"© OpenStreetMap contributors  ·  ODbL  ·  www.openstreetmap.org/copyright",15,white)
     if long_demo:return
     var sky_label=["晴","阵雨","大雨"][weather_mode]
-    var music_label=["自动","白昼","夜曲","关"][station]
     var hour:=int(weather.calendar)
     if not hide_ui and not demonstration:
-        label(Vector2(sz.x-398,82),"%02d:%02d    %s    /    音乐  %s"%[hour,int(weather.calendar*60)%60,sky_label,"静音" if muted else music_label],22,white)
+        label(Vector2(sz.x-398,82),"%02d:%02d    %s    /    %s"%[hour,int(weather.calendar*60)%60,sky_label,"静音" if muted else "原声"],22,white)
     if pause_drive or finished or (drive_time==0 and not demonstration):
         var location=["THE BUND","YAN’AN  /  WEST","YAN’AN  /  EAST"][road_id]
         var y:=sz.y-228
@@ -592,7 +594,7 @@ func paint_hud():
         label(Vector2(76,y+20),"SHANGHAI    /    "+location,19,mint,true)
         label(Vector2(72,y+100),"到达终点   "+clocktext(timer) if finished else ("HUANGPU  GT" if not pause_drive else "PAUSED"),72,white)
         label(Vector2(78,y+150),"W  加速     S  刹车 / 倒车     A D  转向     空格  手刹     C  切换视角     拖动  环视     Tab  演示     P  暂停     R  重置",22,white)
-        label(Vector2(78,y+184),"V  外滩 / 延安高架双向    T  时段    Y  自动昼夜    G  天气    B  换曲    M  静音    F8  两分钟演示",19,mint)
+        label(Vector2(78,y+184),"V  外滩 / 延安高架双向    T  时段    Y  自动昼夜    G  天气    M  静音    F8  两分钟演示",19,mint)
         return
     if hide_ui or demonstration:return
     var d:=fposmod(meter-START,LAP)
@@ -804,7 +806,6 @@ func _process(delta):
             var wet:=move_toward(float(weather.wet),minf(1,rain*1.6),delta*(.23 if rain>.3 else .036))
             weather.apply(hour,rain,wet)
             update_scene(scene_time)
-    update_radio(delta)
     sound()
     ui.queue_redraw()
 
@@ -823,6 +824,15 @@ func setup_driver():
         for surface in piece.mesh.get_surface_count():
             var base:=piece.get_active_material(surface) as StandardMaterial3D
             if not base:continue
+            if base.resource_name=="Sclera" or base.resource_name.ends_with("hazel iris"):
+                # The mesh already includes two small catchlights per eye. Prevent
+                # clearcoat from mirroring the entire bright sky over the iris.
+                var eye:=base.duplicate() as StandardMaterial3D
+                eye.clearcoat_enabled=false
+                eye.metallic_specular=.19 if base.resource_name=="Sclera" else .16
+                eye.roughness=.45 if base.resource_name=="Sclera" else .37
+                piece.set_surface_override_material(surface,eye)
+                continue
             if base.resource_name.begins_with("Chestnut fibre"):
                 var strand:=ShaderMaterial.new()
                 strand.shader=preload("res://Flyaways.gdshader")
@@ -903,28 +913,6 @@ func update_scene(t:float):
                 close=smoothstep(0,.07,elapsed)*(1-smoothstep(.07,.19,elapsed))
                 break
         driver_head.set_blend_shape_value(blink_shape,close)
-
-func setup_radio():
-    for file in ["res://Day.ogg","res://Night.ogg"]:
-        var channel:=AudioStreamPlayer.new()
-        var song:AudioStreamOggVorbis=load(file)
-        song.loop=true
-        channel.stream=song
-        channel.volume_db=-80
-        add_child(channel)
-        channel.play()
-        radio.append(channel)
-
-func update_radio(dt:float):
-    for i in radio.size():
-        var channel:=radio[i]
-        var mix_level:float=weather.night
-        if station==1:mix_level=0.0
-        if station==2:mix_level=1.0
-        var target:=sin(mix_level*PI*.5) if i==1 else cos(mix_level*PI*.5)
-        if station==3 or muted:target=0
-        channel.stream_paused=pause_drive
-        channel.volume_linear=move_toward(channel.volume_linear,target*.54,dt*.29)
 
 func record_tour():
     if warmup>0:

@@ -1,22 +1,24 @@
 # 浦江昼行 · Huangpu GT
 
-驾驶红色 Aston Martin Vantage Roadster，在外滩环线计时，或切换到延安高架路双向主线。新版本 **After Hours** 加入了驾驶员、重建的汇丰大楼与海关大楼、晨昏和降雨、夜景灯光、两首原创配乐。按 **F8** 可观看从清晨到深夜的 120 秒游戏演示。
+驾驶红色 Aston Martin Vantage Roadster，在外滩环线计时，或切换到延安高架路双向主线。新版本 **After Hours** 加入了驾驶员、重建的汇丰大楼与海关大楼、晨昏和降雨、夜景灯光和随车速、路况变化的立体声原声。按 **F8** 可观看从清晨到深夜的 120 秒游戏演示。
 
-[本轮改动与复现](docs/AFTER_HOURS.md) · [驾驶员模型](docs/DRIVER.md) · [高架来源与精度](docs/ROUTE.md) · [音乐](docs/MUSIC.md) · [原版渲染](docs/images/Preview.jpg)
+[首版同机位对照与 1440p60 录制](docs/CINEMA.md) · [After Hours](docs/AFTER_HOURS.md) · [驾驶员模型](docs/DRIVER.md) · [高架来源与精度](docs/ROUTE.md) · [车辆与环境原声](docs/MUSIC.md) · [原版渲染](docs/images/Preview.jpg)
 
 延安高架数据 © OpenStreetMap contributors，按 [ODbL 1.0](https://www.openstreetmap.org/copyright) 提供。主线平面里程按米制原比例生成，地形、立交和沿线建筑仍有简化。
 
-![昼夜驾驶游戏画面](docs/images/AfterHours/Preview.jpg)
+[![福州路 · 新版游戏实渲](docs/images/Cinema/Now0385.jpg)](docs/CINEMA.md)
+
+上图为首版轨迹第 385 帧在新版中的实渲。当前录制默认使用 Forward+、2560 × 1440、60 Hz 时间步。游戏和影片均已移除背景音乐。原 720p24 Release 保留历史版本，1440p60 两分钟成片尚未完成。
 
 [制作对话 · 15 条原始消息](docs/CONVERSATION.md)　·　[模型、场景与算法](docs/TECHNIQUES.md)　·　[重建和测试](docs/BUILD.md)　·　[驾驶说明及素材出处](使用说明.md)　·　[验收记录](docs/VERIFICATION.md)
 
 ## 开始驾驶
 
-用 Godot 4.7.2 打开 [game/project.godot](game/project.godot)，等首次导入完成后按 F5。macOS 也可运行 [启动游戏.command](启动游戏.command)。进入游戏后按 **WASD** 驾驶，**空格** 手刹，**C** 切换追车、驾驶席、引擎盖和低位跟拍，**Tab** 播放或退出演示，**R** 回到起点。按住鼠标左键可在车外转动视角。**V** 选择外滩、延安高架西行或东行。**T** 选时段，**Y** 让昼夜自动变化，**G** 切换天气，**B** 切换音乐。
+用 Godot 4.7.2 打开 [game/project.godot](game/project.godot)，等首次导入完成后按 F5。macOS 也可运行 [启动游戏.command](启动游戏.command)。进入游戏后按 **WASD** 驾驶，**空格** 手刹，**C** 切换追车、驾驶席、引擎盖和低位跟拍，**Tab** 播放或退出演示，**R** 回到起点。按住鼠标左键可在车外转动视角。**V** 选择外滩、延安高架西行或东行。**T** 选时段，**Y** 让昼夜自动变化，**G** 切换天气，**M** 切换静音。
 
 | Godot 驾驶员 | Blender 建筑正立面 |
 | --- | --- |
-| [![晨光](docs/images/AfterHours/Driver.jpg)](docs/images/AfterHours/Face.jpg) | [![外滩](docs/images/AfterHours/Elevation.jpg)](docs/images/AfterHours/Elevation.jpg) |
+| [![晨光](docs/images/Cinema/Driver.jpg)](docs/images/Cinema/Driver.jpg) | [![外滩](docs/images/AfterHours/Elevation.jpg)](docs/images/AfterHours/Elevation.jpg) |
 
 ## 可编辑工程
 

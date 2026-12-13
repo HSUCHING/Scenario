@@ -1,5 +1,7 @@
 # 运行、重建与影片输出
 
+当前默认流程见[首版对照及 1440p60 录制](CINEMA.md)与[车辆及环境原声](MUSIC.md)。
+
 本页保留第一版记录。新版本的模型、昼夜天气、高架、120 秒影片及测试见 [After Hours](AFTER_HOURS.md)。
 
 [首页](../README.md) · [技术方法](TECHNIQUES.md) · [验收记录](VERIFICATION.md)

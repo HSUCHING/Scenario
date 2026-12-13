@@ -1,4 +1,4 @@
-"""Two instrumental loops. MIDI numbers; all durations and offsets in quarter notes."""
+"""Archived score only. Two instrumental loops. MIDI numbers; all durations and offsets in quarter notes."""
 from pathlib import Path
 import subprocess
 import numpy as np
@@ -206,7 +206,7 @@ def render(night):
     name='Night' if night else 'Day'
     print(name,n/S,'RMS',bus.std(),'peak',abs(bus).max(),flush=True)
     subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar',str(S),'-ac','2',
-                    '-i','-','-c:a','libvorbis','-q:a','7',str(ROOT/'game'/(name+'.ogg'))],
+                    '-i','-','-c:a','libvorbis','-q:a','7',str(ROOT/'art/archive'/(name+'.ogg'))],
                    input=bus.astype('<f4',copy=False).tobytes(),check=True)
 
 if __name__=='__main__':

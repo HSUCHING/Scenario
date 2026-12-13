@@ -108,7 +108,20 @@ void fragment(){
 	float kind=COLOR.a;
 	float shine=0.;
 	float rough=0.8;
-	if(kind<0.3){
+	if(kind<0.1){
+		// Staggered paving with distance-filtered joints and darker utility strips.
+		vec2 grid=pos.xz*vec2(.65,1.30);
+		vec2 screen_step=max(fwidth(grid),vec2(.001));
+		grid.x+=.5*mod(floor(grid.y),2.);
+		vec2 edge=.5-abs(fract(grid)-.5);
+		vec2 line=1.-smoothstep(vec2(.0),screen_step+.022,edge);
+		float joints=max(line.x,line.y)*(1.-smoothstep(.13,.82,max(screen_step.x,screen_step.y)));
+		float stain=texture(grain,pos.zx*.055).r;
+		float tile=texture(grain,(floor(grid)+.5)*.019).r;
+		base*=.69+.36*stain+.34*tile-.29*joints;
+		rough=.72;
+		shine=night*.14;
+	}else if(kind<0.3){
 		rough=0.38;
 		METALLIC=0.52;
 		shine=0.045*night;
@@ -372,9 +385,45 @@ func _ground(roads:Array):
 			a-=f*.32
 			b+=f*.32
 			batch.quad(a-x*radius,b-x*radius,b+x*radius,a+x*radius,Color(.28,.29,.30,.4))
+			for side in [-1,1]:
+				var lip:Vector3=x*side*(radius+.3)
+				# Lay stone strips lower than the roadway so junctions remain clear.
+				var kerb:=lip-UP*.028
+				batch.quad(a+kerb-x*.34,b+kerb-x*.34,b+kerb+x*.34,a+kerb+x*.34,Color(.59,.57,.53,.4))
+				var edge:Vector3=x*side*(radius-.22)
+				_stripe(batch,a+edge,b+edge,x,x,.11,Color(.76,.77,.75,.4))
 			if lanes>=2:
 				_stripe(batch,a,b,x,x,.12,Color(.81,.67,.38,.4))
+			var length:=a.distance_to(b)
+			for k in range(1,lanes):
+				if k*2==lanes:continue
+				var base:=a+x*3.3*(k-lanes*.5)
+				for d in range(1,int(length),8):
+					_stripe(batch,base+f*d,base+f*minf(d+3.4,length),x,x,.115,Color(.76,.77,.75,.4))
 	for batch in blocks.values(): batch.emit(self,_structure,790,false)
 	var terrain := Batch.new()
-	terrain.quad(Vector3(-24000,0,13000),Vector3(-24000,0,-13000),Vector3(12000,0,-13000),Vector3(12000,0,13000),Color(.17,.225,.175,.4))
+	terrain.quad(Vector3(-24000,0,13000),Vector3(-24000,0,-13000),Vector3(12000,0,-13000),Vector3(12000,0,13000),Color(.43,.43,.409,.05))
 	terrain.emit(self,_structure,0,false)
+
+
+# Use the same obstacle-tested planting coordinates as Expressway.plant_trees.
+# Each bed has a stone lip, recessed soil and low foliage around the trunk.
+func beds(plants:Array):
+	var chunks:={}
+	for row in plants:
+		var p:=Vector3(row[0],0,row[1])
+		var key:=Vector2i(floori(p.x/128),floori(p.z/128))
+		if not chunks.has(key):chunks[key]=Batch.new()
+		var batch:Batch=chunks[key]
+		var span:float=.50+row[2]*.88
+		var x:=Vector3.RIGHT*span
+		var z:=Vector3.BACK*span
+		batch.box(p+UP*.125,x,UP*.14,z,Color(.54,.51,.465,.4))
+		batch.box(p+UP*.259,x*.89,UP*.014,z*.89,Color(.16,.132,.105,.4))
+		for side in [-1,1]:
+			batch.box(p+UP*.34+x*.62*side,x*.21,UP*.12,z*.84,Color(.21,.325,.145,.4))
+		if row[3]<1.35:
+			var lamp:=p+z*.75
+			batch.box(lamp+UP*.52,x*.074,UP*.28,z*.074,DARK)
+			batch.box(lamp+UP*.86,x*.077,UP*.066,z*.077,LAMP)
+	for batch in chunks.values():batch.emit(self,_structure,200)

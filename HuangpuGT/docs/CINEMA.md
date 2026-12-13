@@ -1,0 +1,107 @@
+# 从首版画面核对本轮改动
+
+基准为《制作上海地标写实赛车游戏影片》交付的 [c823564](https://github.com/HSUCHING/Scenario/commit/c823564) 工程、[交付时福州路画面](images/look6.41.jpg)、[30 秒逐秒预览](images/MP4.jpg) 及 [1,800 帧相机表](../film/frames/views.csv)。首版使用 Apple M2 Max、Metal、Forward+，30 秒影片为 2560 × 1440、60 fps。首版 Cycles 静帧单独记录在[路径追踪预览](images/paths.jpg)。
+
+## 同机位看差异
+
+点击图片可查看 2560 × 1440 原尺寸。两栏用同一台 Linux 云端机器的 Godot 4.7.2、Vulkan Forward+、4× MSAA 和 FXAA 重渲。首版取自归档代码，未调用本地 Mac 或读取原始 MP4。两版按同一个首版时间步执行 `film_frame`。程序逐帧比对归档中的车身中心、相机位置、镜头朝向与视角。晴天太阳方向、强度、环境光及曝光按首版校准。新版车辆另有冷色补光，驾驶员有座舱反射光。没有对输出图做后期补绘。
+
+| 首版云端复渲 | 新版云端实渲 |
+| --- | --- |
+| [![福州路首版](images/Cinema/First0385.jpg)](images/Cinema/First0385.jpg) | [![福州路新版](images/Cinema/Now0385.jpg)](images/Cinema/Now0385.jpg) |
+| [![外滩首版](images/Cinema/First0493.jpg)](images/Cinema/First0493.jpg) | [![外滩新版](images/Cinema/Now0493.jpg)](images/Cinema/Now0493.jpg) |
+| [![车头首版](images/Cinema/First0060.jpg)](images/Cinema/First0060.jpg) | [![车头新版](images/Cinema/Now0060.jpg)](images/Cinema/Now0060.jpg) |
+| [![驾驶席首版](images/Cinema/First0682.jpg)](images/Cinema/First0682.jpg) | [![驾驶席新版](images/Cinema/Now0682.jpg)](images/Cinema/Now0682.jpg) |
+
+- **385 帧，6.417 秒**。同一斑马线上的轮圈、车门反光、沿江绿篱和楼面窗格。第一次复查发现环球金融中心只剩轮廓。原 GLB 正反两面使用了相同的顶点顺序，新着色器恢复双面显示后重拍本帧，梯形开口与塔身均可见。
+- **493 帧，8.217 秒**。新汇丰大楼的拱门、门扇、石块接缝与柱头细节更清楚。钟面受到前楼檐口遮挡，需结合正面镜头判断。外滩树木在重建立面时有重新布置。
+- **60 帧，1 秒**。车漆暗部更亮，反光更窄。A 柱仍遮挡了部分驾驶员。原车身曲面与轮毂几何保留。
+- **682 帧，11.367 秒**。核对驾驶席的手套、仪表与路面可见性。车内相机隐藏头部及躯干，手臂独立保留。
+
+第 60、493、682 帧来自本轮双面材质修正前的同一次对照测试。第 385 帧另行复拍。以上画面用于检查材质、建模与取景。全片的镜头连贯性、雨夜和反射更新需要在连续图像与最终编码后另行判断。
+
+[机位、帧号及图片校验值](verification/cinema-frames.json)记录了四组对照与两分钟演示的四个关键帧。
+
+运行 `python3 source/compare.py`，生成自带图片、可离线拖动分隔线的 `build/HuangpuGT_Comparisons.html`。
+
+## 两分钟演示的关键帧
+
+| 驾驶员 · 7.5 秒 | 海关与汇丰 · 37.5 秒 |
+| --- | --- |
+| [![驾驶员](images/Cinema/Driver.jpg)](images/Cinema/Driver.jpg) | [![钟楼](images/Cinema/Frontage.jpg)](images/Cinema/Frontage.jpg) |
+| [![高架](images/Cinema/Elevated.jpg)](images/Cinema/Elevated.jpg) | [![外滩夜行](images/Cinema/Night.jpg)](images/Cinema/Night.jpg) |
+| 延安高架 · 42.5 秒 | 外滩 · 107.5 秒 |
+
+地图数据 © OpenStreetMap contributors，采用 [ODbL 1.0](https://www.openstreetmap.org/copyright)。桥下的铺装、树池、灯和路缘均为程序生成，桥面高程与匝道仍有简化，详见[地图精度](ROUTE.md)。
+
+[录制场景](../cloud/master.gd) 采样 [Tour.gd](../game/Tour.gd) 的昼夜与 23 个分镜。调整了第 2 和第 8 个镜头的相机。特写跟随眼部所在的相机空间距离调整焦点，立面全景关闭景深。驾驶员眼球减弱了反射，发际线加入不规则的短发。沿江树池加入分块实例化的叶片。车漆调整金属度与清漆粗糙度，路面和影子由场景实时计算。
+
+游戏与所有新录制入口只使用[车辆及环境音](MUSIC.md)。历史发布文件没有改动。完整的 120 秒、1440p60 新母版仍待录制和逐镜验收。
+
+## 复现同机位对照
+
+以下命令在 HuangpuGT 目录执行，要求可用的图形显示服务及支持 Forward+ 的 Vulkan 或 Metal 驱动。无显示器的 Linux 可使用 Xvfb 和软件 Vulkan。纯 headless 仅用于导入与非图形测试。对照测试使用 Xvfb 时请准备至少 2560 × 1440 的桌面。
+
+```bash
+set -euo pipefail
+python3 cloud/assets.py
+bash cloud/setup.sh
+bash cloud/check.sh
+python3 cloud/test_master.py
+bin="${GODOT_BIN:-$(command -v godot || echo "$PWD/.cache/godot")}"
+mkdir -p review/baseline
+git -C .. archive c823564:HuangpuGT/game | tar -x -C review/baseline
+"$bin" --headless --path review/baseline --import
+for scene in review/baseline game; do
+  "$bin" --path "$scene" --rendering-method forward_plus --resolution 2560x1440 \
+    --audio-driver Dummy --disable-vsync --max-fps 0 --script "$PWD/cloud/reference.gd" \
+    -- check "$PWD/review/compare/${scene##*/}" "$PWD/film/frames/views.csv" 385,493,60,682
+done
+```
+
+## 云端显示与退出检查
+
+云端有 4 核 CPU、16 GiB 内存，无独立显卡。使用 Vulkan llvmpipe 逐帧离线渲染。60 Hz 指回放时间步，云端的实际渲染速度远低于每秒 60 帧。
+
+复查时，多个 2560 × 1440 窗口共用 1600 × 900 的虚拟桌面，有任务在最后一帧落盘后无法正常退出。单独运行小桌面也遇到过相同情况。改用独立的 2880 × 1620 桌面后，连续帧测试正常退出。引擎退出仍可能报告 7 个纹理 RID 未释放，原因待查。超过完成标记后的 90 秒仍未退出会拒收该批。该计时从写完图像和轨迹后才开始。
+
+Linux 安装 Xvfb 和 Vulkan 驱动后，可使用 [record.sh](../cloud/record.sh) 分配独立显示器。它不改变渲染器或图像尺寸。可用 `XVFB_BIN` 指向手动安装的可执行文件。
+
+```bash
+bash cloud/record.sh stills --frames 450 2250 2550 6450
+bash cloud/record.sh record --range 1948 1951
+python3 source/tour_film.py verify --range 1948 1951
+```
+
+[第 1948 至 1950 帧的编码测试](verification/cinema-codec.json) 使用三张连续的原生图像及同一时间段的声音，检查 60 fps、色彩标记、音画格式和时长。另用一秒测试信号检查编码器，使用损坏、错尺寸、重复和过期图像检查拒收逻辑。连续三帧和一秒测试信号均不代表完整影片已验收。
+
+## 正式录制和预览
+
+准备 Python 3、Pillow、NumPy、SciPy、FFmpeg 及 ffprobe。FFmpeg 需要 libx264、AAC、drawtext 及 DejaVu Sans 字体。拼接展示图需 ImageMagick 7。预先留出足够空间存储 7,200 张高质量 JPEG、音轨和成片。
+
+```bash
+# 先看分镜。编号以每秒 60 帧计算，0 为第一帧。
+python3 source/tour_film.py stills --frames 450 2250 2550 6450
+
+# 连续短区间，含开始帧，不含结束帧。
+python3 source/tour_film.py record --range 1948 1951
+python3 source/tour_film.py verify --range 1948 1951
+
+# 按镜头分批，已通过验证的完整批次可以跳过。
+python3 source/tour_film.py record
+python3 source/tour_film.py verify
+python3 source/tour_film.py encode
+python3 source/tour_film.py gallery
+```
+
+- **正式路径**。`review/master60/<版本指纹>/` 保存录制日志、抽帧 PNG 和连续帧。指纹覆盖游戏根目录的资源、脚本和母版采集器。换镜头及跳帧后预热 14 次，前 10 次降低主视口开销，反射探针独立绘制。随后以 1∶1 解析度稳定 4 次并采集下一帧。每次采集验证渲染器、尺寸、缩放、探针和抗锯齿。使用 `--retake` 强制重拍。
+- **编码**。缺帧、哈希重复或不一致、黑场、分辨率错误、时间戳与镜头编号错位都会中止。使用完整轨迹生成 48 kHz 双声道音频，以 60 fps 读取原生图像，不做插帧或放大。编码后 ffprobe 重新计数，检查 BT.709、声画时长和音轨。通过后才写入 `build/HuangpuGT_Master_1440p60.mp4`。
+- **低成本预览**。仅 `python3 source/tour_film.py all --preview` 会走独立的 OpenGL 720p24 流程。预览素材写入 `review/preview/`，影片写入 `build/HuangpuGT_Preview720p24.mp4`。旧 `review/production/` 和既有 MP4 均保留。
+
+录制参数只保证技术规格。正式发布前要复查各个镜头的开头、中段、末尾与连续回放，特别是眨眼、发际线、反光跳变、夜间道路亮度和相机穿插。对照首版视线和主体轮廓，分别检查窗格是否闪烁、暗部是否仍可分辨轮毂，以及交通车是否遮挡主车。原始测试见[游戏包解压后的云端记录](verification/cinema-cloud.txt)。
+
+### 固定机位检查
+
+运行 `python3 cloud/visual_check.py` 读取仓库中的两张福州路实渲图。重拍后可传入 `--before review/compare/baseline/ref0385.png --after review/compare/game/ref0385.png`。此检查仅适用于首版第 385 帧的原生 2560 × 1440 图像。
+
+[检测记录](verification/cinema-visual.json) 比较环球金融中心顶部开口与主体的灰度差、车门暗部均值和两只车轮区域的灰度标准差。用缺少幕墙的中间图测试时能触发告警，复拍图通过。这个检查只捕捉特定的缺面或明显失光，不能衡量真实感，也不能推广到其他机位。

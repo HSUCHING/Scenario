@@ -39,15 +39,20 @@ func check():
     expect(game.driver_head.visible,"driver visible")
     key(KEY_T)
     key(KEY_T)
-    game.update_radio(3)
-    expect(game.weather.night>.99 and game.radio[1].volume_linear>.5,"automatic night score")
-    key(KEY_B)
-    game.update_radio(3)
-    expect(game.radio[0].volume_linear>.5 and game.radio[1].volume_linear<.001,"change score")
+    expect(game.weather.night>.99,"night lighting")
+    expect(game.find_children("*","AudioStreamPlayer",true,false).size()==1,"only drive audio")
+    var audio:=preload("res://DriveSound.gd").new()
+    var rolling:=audio.block(4800,3300,22,true,false,.75,.95,true,Vector2(.14,.02))
+    var stereo:=0.0
+    var peak:=0.0
+    for sample in rolling:
+        stereo+=absf(sample.x-sample.y)
+        peak=maxf(peak,maxf(absf(sample.x),absf(sample.y)))
+    expect(stereo>5 and peak>.05 and peak<1.0,"stereo motor and rain")
     key(KEY_M)
-    game.update_radio(3)
-    expect(game.radio[0].volume_linear<.001 and game.motor.volume_db< -70,"master mute")
+    expect(game.motor.volume_db< -70,"master mute")
     key(KEY_M)
+    expect(game.motor.volume_db==0,"master unmute")
     key(KEY_G)
     key(KEY_G)
     for j in 68:game._process(.10)
@@ -56,7 +61,7 @@ func check():
     key(KEY_P)
     var seconds:float=game.scene_time
     game._process(.10)
-    expect(is_equal_approx(seconds,game.scene_time) and game.radio[0].stream_paused,"pause audio and weather")
+    expect(is_equal_approx(seconds,game.scene_time) and game.motor.stream_paused,"pause audio and weather")
     key(KEY_P)
     key(KEY_G)
     for j in 30:game._process(.10)
@@ -96,15 +101,25 @@ func check():
     expect(game.road_id==0 and game.bund.visible and not game.freeway.visible,"return to Bund")
     key(KEY_F8)
     var shots:={}
-    for f in 2880:
-        game.demo_time=f/24.0
+    var trace:=FileAccess.open(ProjectSettings.globalize_path("res://../review/tour60.csv"),FileAccess.WRITE)
+    for f in 7200:
+        game.demo_time=f/60.0
         game._process(.00001)
         shots[game.prev_shot]=true
+        trace.store_line("%.9f,%.4f,%d,%.6f"%[f/60.0,game.speed,int(game.cabin),game.weather.rain])
         if not game.camera.position.is_finite() or not game.vehicle.position.is_finite():
             expect(false,"tour transforms")
             break
+    trace.close()
     expect(shots.size()==23 and game.weather.calendar>23.4,"complete tour")
     key(KEY_F8)
     expect(not game.long_demo and not game.high and game.speed==0,"exit tour")
+    # The headless run simulates two minutes within a single main-loop tick.
+    # Release the audio bus before exiting so the mixer can drain its streams.
+    game.motor.stop()
+    game.exhaust=null
+    game.queue_free()
+    await process_frame
+    await create_timer(.18).timeout
     print("TOUR TEST shots ",shots.size()," failures ",failures)
     quit(1 if failures else 0)

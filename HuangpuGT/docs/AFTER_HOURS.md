@@ -2,7 +2,9 @@
 
 2026-12-14 · 从 [c823564](https://github.com/HSUCHING/Scenario/commit/c823564) 接续。所有路径相对于 HuangpuGT/。首版四个 Blender 文件、车模和街景 GLB、两份逐帧表均保留。启动时由 Godot 组合新版本。第一版的 [制作记录](CONVERSATION.md) 保持原样。
 
-[驾驶说明](../使用说明.md) · [角色](DRIVER.md) · [地图与许可](ROUTE.md) · [配乐](MUSIC.md) · [首版技术说明](TECHNIQUES.md)
+[驾驶说明](../使用说明.md) · [角色](DRIVER.md) · [地图与许可](ROUTE.md) · [原声](MUSIC.md) · [首版技术说明](TECHNIQUES.md)
+
+当前版本的实渲、声音与录制方法见[首版对照及母版录制](CINEMA.md)。本页保留 720p24 交付时的截图和验收数据。
 
 ## 先看画面
 
@@ -33,7 +35,7 @@
 | 历史建筑 | [Landmarks.gd](../game/Landmarks.gd) 在运行时隐藏 26 个旧网格，加载 [HSBC](../source/hsbc.py) 和 [Customs](../source/customs.py)。前者 461,196 个三角形，包括柱头、檐口、拱门、穹顶和绿篱。后者 161,784 个三角形，包括四面钟盘、数字、门灯和基座。钟针固定在约 10:08。侧面和进深按正面参考推定。其余建筑没有逐栋重制。 |
 | 天气 | [Weather.gd](../game/Weather.gd) 驱动天空、太阳、环境光、雾、车灯、窗灯、路灯和雨丝。六盏局部灯在车前附近复用。降雨和路面含水量分开处理，完全湿润时制动力和横向加速度上限降低 24%。降雨为外景粒子效果，尚无挡风玻璃水滴、雨刷或自动合篷。 |
 | 高架 | [Expressway.gd](../game/Expressway.gd) 加载两条主线，[Viaduct.gd](../game/Viaduct.gd) 构建桥体、蓝色护栏、车道、灯具和路牌。[CityBlocks.gd](../game/CityBlocks.gd) 使用地图轮廓和估算高度。树木复用原有 ProcThreeTree 网格，经空间筛选后以 MultiMesh 分区显示。 |
-| 视听 | [Tour.gd](../game/Tour.gd) 用秒定义 23 个镜头。前 40 秒在外滩，第 40 至 94 秒选取延安高架西、东行多个区段，最后回到外滩。使用剪辑跳转，两分钟内没有逐米跑完全程。游戏按夜色自动混曲，影片按 67 至 77 秒的过渡区间混音。 |
+| 视听 | [Tour.gd](../game/Tour.gd) 用秒定义 23 个镜头。前 40 秒在外滩，第 40 至 94 秒选取延安高架西、东行多个区段，最后回到外滩。使用剪辑跳转，两分钟内没有逐米跑完全程。当前版本只有车辆、雨声、风声和街道环境音。 |
 
 ## 1:1 范围
 
@@ -68,28 +70,19 @@ VIEWS=Face,Profile SCALE=78 SAMPLES=8 python3 source/portrait.py
 VIEWS=Driver,Roadster SAVE_SET=Roadster SAMPLES=6 python3 source/portrait.py
 ```
 
-如需重建高架绿化，在完成 ROUTE.md 的依赖安装和地图导出后执行 `PYTHONPATH=tools/survey/python python3 source/avenues.py`。如需重做两条原创器乐曲，执行 `python3 source/score.py`。预烘焙的街景反射可以运行 `python3 source/street_probe.py` 重建。
+如需重建高架绿化，在完成 ROUTE.md 的依赖安装和地图导出后执行 `PYTHONPATH=tools/survey/python python3 source/avenues.py`。预烘焙的街景反射可以运行 `python3 source/street_probe.py` 重建。
 
-## 影片验收
+## 历史影片验收
 
 [主片解码与校验值](verification/after-hours.json) · [轻量版解码与校验值](verification/compact.json) · [每五秒抽帧](images/AfterHours/Sequence.jpg) · [雨景](images/AfterHours/Rain.jpg) · [蓝调时刻](images/AfterHours/BlueHour.jpg) · [钟楼夜行](images/AfterHours/Nocturne.jpg)
 
 主片为 H.264、1280 × 720、24 fps。全部 2,880 张源图通过长度、尺寸和 SHA-256 唯一性检查，视频解码 2,880 帧。音频为 48 kHz 双声道 AAC，音画各 120.000 秒。FFmpeg ebur128 测得综合响度 −14.3 LUFS，真峰值约 −4.2 dBTP。轻量版沿用原音轨，码流哈希与主片一致，分辨率、帧数和时长相同。检查了各场景抽帧、相邻帧亮度变化和眨眼近景。软件渲染下发丝、树叶和远处灯窗仍有锯齿，近距离驾驶员特写另外开启了多重采样。
 
-逐帧的时间、速度、座舱视角和雨量存入 [after-hours.csv](../film/frames/after-hours.csv)。无需录制图像也能用 `mkdir -p review` 后接 `python3 source/soundtrack.py --csv film/frames/after-hours.csv` 重建影片混音。镜头和车身轨迹通过 [Tour.gd](../game/Tour.gd) 采样。为遵守成片发布约定，未将 MP4 推送至仓库。
+原 24 Hz 轨迹保存在 [after-hours.csv](../film/frames/after-hours.csv)。原影片与轻量版已保存在 [GitHub Release](https://github.com/HSUCHING/Scenario/releases/tag/huangpu-gt-after-hours)。新录制的画面与声音不会覆盖原文件。
 
 ## 两分钟演示录制
 
-录制使用真实图形上下文。无显示器的 Linux 可使用 Xvfb。关闭帧率限制，按指定的时间步逐帧保存，编码后固定 24 fps。CPU 录制采用 Godot Compatibility 和软件 OpenGL，使用街景球形反射贴图、单级阴影，驾驶员特写使用二倍多重采样。正常游戏默认 Forward+，会使用动态反射探针。实际硬件帧率和 macOS Metal 仍待实测。
-
-```bash
-LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=2 xvfb-run -a python3 source/tour_film.py record
-python3 source/tour_film.py encode
-# 需要更新文档展示图时，安装 ImageMagick 7 后运行
-python3 source/tour_film.py gallery
-```
-
-在原生图形环境中可用 `python3 source/tour_film.py record --forward`。用 `--range 120 216` 可单独重录驾驶员特写，区间含头不含尾。工作目录 review/production/ 中同一帧号的文件会被覆盖。重新开始整部影片时应使用空的工作目录，避免不同批次的音频轨迹重叠。每批同时写入车速、座舱状态及雨量。编码器检查全部图像的尺寸、文件尾和唯一性，生成 48 kHz 立体声混音，最后解码核对两路时长和帧数。输出在 build/HuangpuGT_AfterHours.mp4，仓库只留脚本、参数和截图。
+在已导入 Godot 工程、可使用 Forward+ 的图形环境中，先运行 `python3 source/tour_film.py stills`。检查关键画面后，运行 `python3 source/tour_film.py all`。只有显式传入 `--preview` 才使用 720p24 的预览环境。详见[录制与验收](CINEMA.md)和[无配乐混音说明](MUSIC.md)。
 
 ## 下一轮建议
 

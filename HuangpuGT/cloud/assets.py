@@ -58,9 +58,8 @@ def check_expansion():
     nodes = read_model("Driver.glb")
     for part in ["DriverHead", "DriverBody", "DriverArms"]:
         require(nodes.count(part) == 1, part)
-    music = [(ROOT / "game" / (name + ".ogg")).read_bytes() for name in ("Day", "Night")]
-    require(all(song.startswith(b"OggS") and b"vorbis" in song[:128] for song in music), "radio format")
-    require(music[0] != music[1], "duplicate tracks")
+    require(not list((ROOT/"game").glob("*.ogg")), "unexpected music in active game")
+    require((ROOT/"game/DriveSound.gd").is_file(), "missing road audio generator")
     road = json.loads((ROOT / "game/yanan.json").read_text(encoding="utf-8"))
     for direction, expected in (("west", 13580.59), ("east", 13613.78)):
         line = road[direction]
@@ -75,7 +74,7 @@ def check_expansion():
         require(pos == len(line)-1, direction + " end")
     plants = json.loads((ROOT / "game/avenues.json").read_text())
     require(len(plants) > 0 and all(len(t) == 4 and all(map(math.isfinite, t)) for t in plants), "plant data")
-    print("PASS driver morphs, radio, two Yan'an carriageways and", len(plants), "roadside trees")
+    print("PASS driver morphs, driving audio, two Yan'an carriageways and", len(plants), "roadside trees")
 
 
 def main():

@@ -17,10 +17,13 @@ version=$("$bin" --version)
 echo "$version"
 [[ $version == 4.7.2.stable.* ]] || { echo 'Expected Godot 4.7.2 stable' >&2; exit 1; }
 "$bin" --headless --path game --import >review/import.log 2>&1 || { tail -80 review/import.log; exit 1; }
+for script in master reference; do
+  "$bin" --headless --path game --script "../cloud/$script.gd" --check-only >"review/$script-check.log" 2>&1
+done
 "$bin" --headless --path game --quit-after 3 -- check 2>&1 | tee review/drive.log
-"$bin" --headless --path game --script ../cloud/tour_check.gd --quit-after 12 2>&1 | tee review/tour-check.log
+"$bin" --headless --path game --script ../cloud/tour_check.gd --quit-after 180 2>&1 | tee review/tour-check.log
 grep -q '^TOUR TEST shots 23 failures 0' review/tour-check.log
-if grep -E 'ERROR:|SCRIPT ERROR|Parse Error|Failed to load|Failed loading|Error importing|Cannot open file' review/{import,drive,tour-check}.log; then
+if grep -E 'ERROR:|SCRIPT ERROR|Parse Error|Failed to load|Failed loading|Error importing|Cannot open file' review/{import,drive,tour-check,master-check,reference-check}.log; then
   exit 1
 fi
 grep -Eq 'TEST [0-9]+ .*laps [1-9]' review/drive.log

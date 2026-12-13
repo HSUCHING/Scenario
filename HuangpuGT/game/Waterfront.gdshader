@@ -1,8 +1,11 @@
 shader_type spatial;
+// The archive GLB uses two-sided sheet geometry around the SWFC opening.
+render_mode cull_disabled;
 uniform vec3 pigment : source_color;
 uniform int kind;
 uniform bool distant;
 uniform float night;
+uniform sampler2D foliage : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 varying vec3 wp;
 varying vec3 norm;
 void vertex(){
@@ -29,6 +32,14 @@ void fragment(){
         float tint = random_cell(floor(bays*vec2(0.32,1.0)));
         float on = smoothstep(0.49,0.61,seed*0.57+tint*0.43);
         vec3 bulb=mix(vec3(1.0,0.42,0.127),vec3(0.51,0.81,1.0),kind==1 ? tint*0.32 : tint);
+        // Break the featureless ribbons on the return side into glazed bays.
+        if (distant && wp.x<335.0 && abs(norm.y)<.45) {
+            float divider=smoothstep(.425,.49,p.x)*cover;
+            vec3 cool=vec3(.069,.118,.166)+vec3(.078,.087,.096)*tint;
+            float floor_light=.68+.24*tint+.13*seed;
+            vec3 panels=mix(cool*floor_light,vec3(.29,.31,.32),divider);
+            color=mix(color,panels,kind==1 ? .88 : pane*.78);
+        }
         if (kind==1) {
             radiance=bulb*(0.05+0.65*on)*(0.63+0.37*pane);
         } else {
@@ -47,6 +58,11 @@ void fragment(){
                 plate*=mix(.86,course,cover);
                 color=mix(color,plate,(.18+glass*.7)*(1.0-night));
                 radiance+=plate*glass*.09*(1.0-night);
+                if(abs(wp.x-537.)<12.6 && abs(wp.z+88.)<25.0 && wp.y<223.0) {
+                    color=mix(color,vec3(.023,.069,.105)*(.79+.34*tint),.66);
+                    color+=vec3(.08,.11,.135)*smoothstep(.432,.48,p.x)*cover;
+                    radiance+=vec3(.27,.67,1.)*smoothstep(213.,214.,wp.y);
+                }
             }
             if (wp.x>335.0 && wp.y>100.0)
                 radiance+=vec3(0.014,0.094,0.24)*(0.36+0.64*abs(norm.x));
@@ -58,9 +74,17 @@ void fragment(){
         radiance = vec3(1.85,0.046,0.47)*(0.5+0.5*abs(norm.y));
     } else if (kind==5) {
         radiance = vec3(0.36,0.67,1.3);
+    } else if (kind==6) {
+        vec2 st=wp.xz+wp.y*vec2(.71,.48);
+        vec4 a=texture(foliage,st*.54);
+        vec4 b=texture(foliage,st.yx*vec2(-.166,.177));
+        float flecks=.5*(a.a+b.a);
+        color=mix(pigment*vec3(.37,.54,.55),vec3(.12,.175,.042),flecks);
+        color*=.77+.23*random_cell(floor(st*.85));
+        color*=.81+.19*max(0.,norm.y);
     }
     ALBEDO=color*(OUTPUT_IS_SRGB ? .78 : .95);
     METALLIC=kind<=2 ? 0.29 : 0.085;
-    ROUGHNESS=kind<=2 ? 0.28 : 0.51;
+    ROUGHNESS=kind<=2 ? 0.28 : (kind==6 ? .89 : .51);
     EMISSION=radiance*night;
 }

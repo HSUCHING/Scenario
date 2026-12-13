@@ -1,20 +1,40 @@
-# 浦江驾驶配乐
+# 车辆与环境原声
 
-两首原创器乐曲的音符、编曲和音色都定义在 [score.py](../source/score.py) 中。脚本以振荡器、调频合成、滤波噪声和随机生成的房间脉冲响应制作立体声，不需要外部录音、音色库或采样包。音符尾音、延迟和混响跨越循环边界。
+当前游戏和新录制的影片都没有背景音乐。游戏里按 **M** 切换静音，按 **P** 或 **Esc** 同时暂停驾驶与声音。日夜切换只改变照明和环境，不播放曲目。
 
-| 文件 | 编曲 | 速度 | 长度 | 综合响度 |
-| --- | --- | ---: | ---: | ---: |
-| [Day.ogg](../game/Day.ogg) | 电钢琴九和弦、切分贝斯、短促吉他扫弦 | 108 BPM | 71.111 秒 | −14.4 LUFS |
-| [Night.ogg](../game/Night.ogg) | D 小调旋律、半拍律动、双声道延迟与长音 | 84 BPM | 68.571 秒 | −14.5 LUFS |
+## 游戏
 
-## 重建
+[DriveSound.gd](../game/DriveSound.gd) 每秒生成 24,000 个立体声采样。发动机使用曲轴相位和不同燃烧阶次，负载改变排气声和进气噪声。速度控制轮胎滚动和风噪，驾驶席减弱外部声场。巡游车的距离和相对方向控制左右声道。高架有更强的风，湿路和正在落下的雨分别发声。游戏只创建一个引擎与环境声播放器。
 
-在项目根目录使用 Python 3、NumPy、SciPy 与支持 libvorbis 的 FFmpeg。游戏可直接使用现有的两首 Ogg Vorbis 文件。要重新生成并覆盖这两个文件，运行 `python3 source/score.py`。
+## 两分钟影片
 
-## 影片混音
+[混音程序](../source/soundtrack.py) 直接读每帧的时间、车速、座舱状态和雨量。使用 8 挡带回差的自动换挡模拟，保留换挡时的转速下落，避免低负载巡航一直维持高转速。桥面接缝按累计行车距离与 2.705 米轴距触发前后轮两次冲击。滨江远景在第 35 至 40 秒减弱引擎，保留远处车流。经过车辆的声像按剪辑安排。雨点、湿路喷溅和路面反射独立合成。
 
-准备 `review/trip.csv` 后运行 `python3 source/soundtrack.py`，输出 `review/drive120.wav`，时长 120 秒，48 kHz 双声道 16 位 PCM。可用 `--csv` 和 `--out` 指定其他路径。
+在 HuangpuGT 目录内执行以下命令。无需启动图形录制即可生成完整原声。第一步要求已安装 Godot 4.7.2。混音需要 NumPy 和 SciPy。
 
-每行用逗号分隔，依次为从零开始的时间（秒）、速度（米/秒）、驾驶席标记（0 或 1）、雨量（0 到 1）。不加表头，时间递增，帧率不限。请让轨迹覆盖整部影片。若时长不足，插值会沿用末帧值。
+```bash
+bash cloud/check.sh
+python3 source/soundtrack.py
+mkdir -p build
+ffmpeg -i review/drive-sound.wav -c:a aac -b:a 256k build/HuangpuGT_DriveSound.m4a
+```
 
-混音根据车速与加速度估计发动机负载和挡位。驾驶席会减弱外部风噪和反射，雨量控制湿路声。白天曲在第 67 秒开始淡出，夜晚曲在第 68 秒进入，约第 77 秒达到正常音量。片头和片尾另有整体淡入淡出。
+测试产生的 `review/tour60.csv` 包含 7,200 行。正式录制会独立核验全部图像与逐帧数据，再用对应的 `trip.csv` 混音。输出 PCM 48 kHz、16 位、立体声。影片与实时驾驶均采用程序合成，未使用实车录音。两者在采样率、换挡模型与空间反射上有区别。
+
+## 历史版本
+
+已发布的 [After Hours](https://github.com/HSUCHING/Scenario/releases/tag/huangpu-gt-after-hours) 保留当时的画面与配乐。两条历史音轨保存在 `art/archive/`，原合成脚本 [score.py](../source/score.py) 只向这个目录输出。游戏包与录制程序均不读取归档曲目。
+
+## 试听与验证
+
+[试听文件的音视频校验记录](verification/drive-sound.json)
+
+这轮用新轨迹生成 120 秒原声，转换为 48 kHz 双声道 AAC。FFmpeg ebur128 测得综合响度 −15.1 LUFS，真峰值 −6.0 dBTP。选听了外滩巡航、滨江远景和雨天驾驶席的片段。已经解码核对两份 720p24 试听文件，均为 2,880 帧、120.000 秒。两路原始视频流的 SHA-256 分别与更换音轨后的文件一致，证明试听用的画面没有被二次编码。
+
+手头有旧发布版时，可以只替换声音。以下命令假定已将旧视频放入 build 目录，并完成上面的原声生成步骤。该命令只写入试听副本。
+
+```bash
+ffmpeg -i build/HuangpuGT_AfterHours.mp4 -i build/HuangpuGT_DriveSound.m4a \
+  -map 0:v:0 -map 1:a:0 -c copy -map_metadata 0 -movflags +faststart \
+  build/HuangpuGT_AfterHours_SoundReview.mp4
+```

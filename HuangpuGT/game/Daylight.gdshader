@@ -25,6 +25,6 @@ void sky() {
         vec3 tint = mix(vec3(1.15,1.17,1.20),vec3(1.25,0.94,0.73),evening);
         COLOR = mix(local*tint,local*vec3(0.18,0.25,0.46),night)+0.15*sky;
     } else {
-        COLOR = mix(raw*mix(0.66,0.035,night),sky,smoothstep(-0.23,-0.015,EYEDIR.y));
+        COLOR = mix(raw*mix(1.21,0.035,max(night,storm*.64)),sky,smoothstep(-0.23,-0.015,EYEDIR.y));
     }
 }

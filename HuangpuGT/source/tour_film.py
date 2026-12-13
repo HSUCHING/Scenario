@@ -1,4 +1,4 @@
-"""Record, validate and encode the two-minute drive. Run from HuangpuGT/."""
+"""Record the 1440p60 Forward+ tour. --preview explicitly selects 720p24 OpenGL."""
 from pathlib import Path
 import argparse
 import csv
@@ -12,9 +12,9 @@ import sys
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / "review"
+WORK = ROOT / "review/preview"
 FRAMES = WORK / "production"
-MOVIE = ROOT / "build" / "HuangpuGT_AfterHours.mp4"
+MOVIE = ROOT / "build" / "HuangpuGT_Preview720p24.mp4"
 FPS = 24
 COUNT = FPS * 120
 CUTS = (0, 120, 216, 960, 2256, COUNT)
@@ -25,19 +25,16 @@ def need(value, message):
         raise RuntimeError(message)
 
 
-def record(start, stop, forward):
+def record_preview(start, stop):
     preferred = ROOT / ".cache/godot"
     binary = os.getenv("GODOT_BIN") or (str(preferred) if preferred.is_file() else shutil.which("godot"))
     need(binary and 0 <= start < stop <= COUNT, "Godot or recording interval missing")
     args = [binary, "--path", "game", "--audio-driver", "Dummy", "--disable-vsync",
             "--max-fps", "0", "--resolution", "1280x720"]
-    if not forward:
-        args.extend(["--rendering-method", "gl_compatibility", "--rendering-driver", "opengl3"])
-    args.append("--")
-    if not forward:
-        args.append("software")
-        if 120 <= start < stop <= 216:
-            args.append("still")
+    args.extend(["--rendering-method", "gl_compatibility", "--rendering-driver", "opengl3",
+                 "--", "software", "preview"])
+    if 120 <= start < stop <= 216:
+        args.append("still")
     args += ["tour", str(start), str(stop), str(FPS)]
     FRAMES.mkdir(parents=True, exist_ok=True)
     log = WORK / f"tour_{start:05}.log"
@@ -55,7 +52,7 @@ def record(start, stop, forward):
     need(len(trace.read_text().splitlines()) == stop-start, "incomplete Godot export")
 
 
-def verify():
+def verify_preview():
     rows = []
     for file in sorted(FRAMES.glob("sound_*.csv")):
         with file.open(newline="") as handle:
@@ -83,62 +80,75 @@ def verify():
     print("Validated", len(hashes), "unique images and samples", flush=True)
 
 
-def encode():
-    verify()
-    subprocess.run([sys.executable, "source/soundtrack.py"], cwd=ROOT, check=True)
-    MOVIE.parent.mkdir(exist_ok=True)
-    partial = MOVIE.with_suffix(".partial.mp4")
+def encode(work, frames, movie, fps):
+    subprocess.run([sys.executable, "source/soundtrack.py", "--csv", work/"trip.csv",
+                    "--out", work/"drive120.wav"], cwd=ROOT, check=True)
+    movie.parent.mkdir(exist_ok=True)
+    partial = movie.with_suffix(".partial.mp4")
+    mux(frames, work/"drive120.wav", partial, fps)
+    info = inspect(partial, fps)
+    partial.replace(movie)
+    (work / "verified.json").write_text(json.dumps(info, indent=2)+"\n")
+    print(json.dumps(info, indent=2))
+
+
+def mux(frames, wav, partial, fps, seconds=120):
+    master = fps==60
+    size = 26 if master else 14
     # Credit the map on-screen in the elevated sequence, as well as in metadata.
     filters = [
         "scale=in_range=full:out_range=tv:out_color_matrix=bt709",
         "format=yuv420p",
         "drawtext=text='© OpenStreetMap contributors   ·   www.openstreetmap.org/copyright':"
-        "font='DejaVu Sans':fontsize=14:fontcolor=white@0.88:shadowx=1:shadowy=1:"
-        "x=24:y=h-29:enable='between(t,40,93.999)'",
+        f"font='DejaVu Sans':fontsize={size}:fontcolor=white@0.88:shadowx=1:shadowy=1:"
+        f"x={size*2}:y=h-{size*2}:enable='between(t,40,93.999)'",
         "fade=t=in:st=0:d=0.5",
         "fade=t=out:st=118.75:d=1.25",
+        "setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
     ]
     subprocess.run([
-        "ffmpeg", "-nostdin", "-v", "warning", "-xerror", "-y", "-framerate", str(FPS),
-        "-i", str(FRAMES/"gt%05d.jpg"), "-i", str(WORK/"drive120.wav"), "-t", "120",
-        "-vf", ",".join(filters), "-c:v", "libx264", "-crf", "16", "-preset", "fast",
+        "ffmpeg", "-nostdin", "-v", "warning", "-xerror", "-y", "-framerate", str(fps),
+        "-i", str(frames/"gt%05d.jpg"), "-i", str(wav), "-t", str(seconds), "-fps_mode", "passthrough",
+        "-vf", ",".join(filters), "-c:v", "libx264", "-crf", "14" if master else "16",
+        "-preset", "medium" if master else "fast",
         "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_trc", "bt709", "-color_primaries", "bt709",
         "-metadata", "title=浦江昼行 · Huangpu GT | After Hours",
         "-metadata", "comment=Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
-        "-c:a", "aac", "-b:a", "224k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(partial)
+        "-c:a", "aac", "-b:a", "256k" if master else "224k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(partial)
     ], check=True)
-    info = inspect(partial)
-    partial.replace(MOVIE)
-    print(json.dumps(info, indent=2))
 
 
-def inspect(path):
+def inspect(path, fps, seconds=120):
+    import master
     data = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-count_frames", "-show_entries",
-        "stream=codec_name,codec_type,width,height,avg_frame_rate,nb_read_frames,duration,sample_rate,channels,pix_fmt",
+        "stream=codec_name,codec_type,width,height,avg_frame_rate,nb_read_frames,duration,sample_rate,channels,pix_fmt,color_space,color_primaries,color_transfer",
         "-of", "json", str(path)]))
     video, audio = data["streams"]
-    need(video["codec_name"] == "h264" and video["avg_frame_rate"] == "24/1" and
-         int(video["nb_read_frames"]) == COUNT and (video["width"],video["height"]) == (1280,720), "video")
+    need(video["codec_name"] == "h264" and video["avg_frame_rate"] == f"{fps}/1" and
+         int(video["nb_read_frames"]) == seconds*fps and
+         (video["width"],video["height"]) == (master.SIZE if fps==60 else (1280,720)), "video")
+    need(video["pix_fmt"]=="yuv420p" and all(video.get(k)=="bt709" for k in
+         ("color_space","color_primaries","color_transfer")), "color profile")
     need(audio["codec_name"] == "aac" and audio["channels"] == 2 and audio["sample_rate"] == "48000", "audio")
-    need(all(abs(float(s["duration"])-120)<.001 for s in (video,audio)), "timeline")
+    need(all(abs(float(s["duration"])-seconds)<.001 for s in (video,audio)), "timeline")
     data["bytes"] = path.stat().st_size
-    data["sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
-    (WORK / "after-hours.json").write_text(json.dumps(data, indent=2)+"\n")
+    data["sha256"] = master.digest(path)
     return data
 
 
-def gallery():
+def gallery(work, movie, fps):
     """Extract review frames from the decoded MP4, preserving map attribution."""
-    folder = ROOT / "docs/images/AfterHours"
+    inspect(movie, fps)
+    folder = work / "gallery"
     folder.mkdir(parents=True, exist_ok=True)
-    # Keep the dawn portrait and the two architecture studies as high-quality stills.
-    views = {"Dawn": 36, "Bund": 365, "Wheel": 502, "Elevated": 1028,
+    # Seconds measured against the original edit.
+    views = {"Driver": 180, "Dawn": 36, "Bund": 365, "Wheel": 502, "Elevated": 1028,
              "Rain": 1181, "BlueHour": 1799, "Pudong": 2410, "Nocturne": 2568}
     for name,frame in views.items():
         subprocess.run([
-            "ffmpeg", "-v", "error", "-y", "-ss", str(frame / FPS),
-            "-i", str(MOVIE), "-frames:v", "1", "-q:v", "1", str(folder / (name + ".jpg"))
+            "ffmpeg", "-v", "error", "-y", "-ss", str(frame / 24.0),
+            "-i", str(movie), "-frames:v", "1", "-q:v", "1", str(folder / (name + ".jpg"))
         ], check=True)
     subprocess.run(["magick", "montage", *[str(folder/(name+".jpg")) for name in
                     ("Driver","Dawn","Bund","Elevated","BlueHour","Pudong")],
@@ -148,17 +158,35 @@ def gallery():
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("task", choices=["record", "encode", "verify", "gallery", "all"])
-    cli.add_argument("--forward", action="store_true", help="use the game's Forward+ renderer")
-    cli.add_argument("--range", type=int, nargs=2, metavar=("START","STOP"))
+    cli.add_argument("task", choices=["record", "stills", "encode", "verify", "gallery", "all"])
+    modes = cli.add_mutually_exclusive_group()
+    modes.add_argument("--preview", action="store_true", help="isolated 720p24 OpenGL preview")
+    modes.add_argument("--forward", action="store_true", help="Forward+ master (default)")
+    cli.add_argument("--range", type=int, nargs=2, metavar=("START","STOP"), help="end excluded")
+    cli.add_argument("--frames", type=int, nargs="+", help="60 Hz sample numbers for stills")
+    cli.add_argument("--retake", action="store_true", help="re-render already verified master frames")
     options = cli.parse_args()
-    if options.task in ("record","all"):
-        spans = [options.range] if options.range else zip(CUTS, CUTS[1:])
-        for a,b in spans:
-            record(a,b,options.forward)
-    if options.task in ("encode","all"):
-        encode()
-    if options.task == "verify":
-        verify()
-    if options.task == "gallery":
-        gallery()
+    if options.range and options.task not in ("record","verify"):
+        cli.error("--range applies to record and verify only")
+    if options.frames and options.task!="stills":
+        cli.error("--frames requires stills")
+    if options.preview and (options.task=="stills" or options.retake or
+                            options.range and options.task=="verify"):
+        cli.error("stills, retakes and partial verification require the master profile")
+    if not options.preview:
+        import master
+        try:
+            master.run(options, encode, gallery)
+        except ValueError as error:
+            cli.exit(1, f"Master rejected: {error}\n")
+    else:
+        if options.task in ("record","all"):
+            spans = [options.range] if options.range else zip(CUTS, CUTS[1:])
+            for a,b in spans:
+                record_preview(a,b)
+        if options.task in ("encode","all","verify"):
+            verify_preview()
+        if options.task in ("encode","all"):
+            encode(WORK,FRAMES,MOVIE,FPS)
+        if options.task=="gallery":
+            gallery(WORK,MOVIE,FPS)

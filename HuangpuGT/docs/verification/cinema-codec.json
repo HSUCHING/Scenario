@@ -1,0 +1,72 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 2560,
+      "height": 1440,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "avg_frame_rate": "60/1",
+      "duration": "0.050000",
+      "nb_read_frames": "3"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "0.050000",
+      "nb_read_frames": "3"
+    }
+  ],
+  "bytes": 103570,
+  "sha256": "0f6bdd53d1e8a27948ecab7be5969bd4b8962e10a51e09ed4875b8efa5c22043",
+  "purpose": "Three-frame encode and decode test. No full-length master.",
+  "source": [
+    {
+      "source": "156dceaa9aa9cff5f0b7b650cc84b7dbba97339818428b345a7f0bf7dcade0a6",
+      "fps": 60,
+      "trace": [
+        "1948",
+        "32.466666667",
+        "14.0000",
+        "0",
+        "0.000000",
+        "6"
+      ],
+      "sha256": "d5279da37360d492ac37da7d9fcec0d6fc0cb98084be5b69c1337b547726e8e6"
+    },
+    {
+      "source": "156dceaa9aa9cff5f0b7b650cc84b7dbba97339818428b345a7f0bf7dcade0a6",
+      "fps": 60,
+      "trace": [
+        "1949",
+        "32.483333333",
+        "14.0000",
+        "0",
+        "0.000000",
+        "6"
+      ],
+      "sha256": "700a64310b657afa69ebfc179948323e98154d5425975074e6cf29ad30b0b415"
+    },
+    {
+      "source": "156dceaa9aa9cff5f0b7b650cc84b7dbba97339818428b345a7f0bf7dcade0a6",
+      "fps": 60,
+      "trace": [
+        "1950",
+        "32.500000000",
+        "14.0000",
+        "0",
+        "0.000000",
+        "6"
+      ],
+      "sha256": "4032377d798cca4c256fa5e75b4a0adcc4e7cef9821a8060862a94820de31750"
+    }
+  ]
+}

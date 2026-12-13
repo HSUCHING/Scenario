@@ -69,6 +69,7 @@ func set_night(amount:float):
 func plant_trees(city:Node3D):
     var cells:Dictionary={}
     var plants:Array=JSON.parse_string(FileAccess.get_file_as_string("res://avenues.json"))
+    road.beds(plants)
     for tree in plants:
         var cell:=Vector2i(floori(tree[0]/96.0),floori(tree[1]/96.0))
         if not cells.has(cell):cells[cell]=[]
@@ -89,5 +90,5 @@ func plant_trees(city:Node3D):
             grove.material_override=shade
             grove.visibility_range_end=199
             grove.visibility_range_end_margin=15
-            grove.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+            grove.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_ON
             add_child(grove)

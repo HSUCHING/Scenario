@@ -1,0 +1,57 @@
+{
+  "source": "review/tour60.csv",
+  "source_sha256": "6a8032e964f5caa57d9228e8eacc57d72a61a915b1b67dba801660a2f6b3a9e8",
+  "samples": 7200,
+  "integrated_lufs": -15.1,
+  "true_peak_dbtp": -6.0,
+  "reviews": {
+    "HuangpuGT_Compact_SoundReview.mp4": {
+      "original_and_review_video_sha256": "54dbcbef9df19ae4fc4b7466939b0a0810155a9f5df1c8bd0fe9c4ed30102ec1",
+      "audio_packet_sha256": "78420a1e6592a9c8de77159a864a4cc501b725976a2d55127bc5f5e6424ffb97",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "24/1",
+          "duration": "120.000000",
+          "nb_read_frames": "2880"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "avg_frame_rate": "0/0",
+          "duration": "120.000000",
+          "nb_read_frames": "5625"
+        }
+      ]
+    },
+    "HuangpuGT_AfterHours_SoundReview.mp4": {
+      "original_and_review_video_sha256": "8521999a6a9a1bd4c327157feebd4071f01c5ec5f92ce763cca6bd10a41aa28e",
+      "audio_packet_sha256": "78420a1e6592a9c8de77159a864a4cc501b725976a2d55127bc5f5e6424ffb97",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1280,
+          "height": 720,
+          "avg_frame_rate": "24/1",
+          "duration": "120.000000",
+          "nb_read_frames": "2880"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "sample_rate": "48000",
+          "channels": 2,
+          "avg_frame_rate": "0/0",
+          "duration": "120.000000",
+          "nb_read_frames": "5625"
+        }
+      ]
+    }
+  }
+}

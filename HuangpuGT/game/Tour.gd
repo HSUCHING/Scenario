@@ -3,13 +3,13 @@ extends RefCounted
 ## [start, location, station at cut, velocity, camera start/end, look start/end, fov]
 const SHOTS=[
  [0,0,28,7.2,Vector3(-3.62,1.03,-4.63),Vector3(-1.0,.79,-5.65),Vector3(0,.67,-.32),Vector3(0,.65,-.26),31],
- [5,0,71,7.4,Vector3(-.325,1.108,-.024),Vector3(-.025,1.101,.04),Vector3(-.389,1.085,.43),Vector3(-.367,1.053,.44),49],
+ [5,0,71,7.4,Vector3(-.293,1.113,-.063),Vector3(-.141,1.101,-.036),Vector3(-.397,1.07,.391),Vector3(-.379,1.06,.399),43],
  [9,0,101,9.1,Vector3(-5.83,1.31,4.32),Vector3(-5.85,.95,.04),Vector3(.0,1.88,.08),Vector3(.0,2.04,.08),47],
  [14,0,169,14,Vector3(3.8,1,6.8),Vector3(1.0,2.51,7.25),Vector3(-1.3,2.64,-1.45),Vector3(-.48,1.66,-2.5),57],
  [19,0,251,16,Vector3(-.395,1.079,.505),Vector3(-.394,1.079,.514),Vector3(-1.64,-.24,-7.8),Vector3(-.36,-.13,-7.4),67],
  [24,0,334,15,Vector3(1.52,1.04,5.92),Vector3(-.73,1.96,6.7),Vector3(.0,.82,-.53),Vector3(.0,.94,-1.87),40],
  [30,0,424,14,Vector3(-5.64,1.19,-4.67),Vector3(-5.82,2.37,2.36),Vector3(0,.87,0),Vector3(0,.87,.14),38],
- [35,0,141,17,Vector3(79,13,16),Vector3(145,23,-18),Vector3(-17,24,2),Vector3(-17,35,-20),33],
+ [35,0,141,17,Vector3(152,12,-3),Vector3(157,18,-32),Vector3(-17,32,-21),Vector3(-17,33,-24),29],
  [40,1,180,19.2,Vector3(-1.4,4.3,9.3),Vector3(.88,2.13,6.5),Vector3(.0,1.24,-5.0),Vector3(.0,1.23,-2.61),47],
  [46,1,370,21,Vector3(.85,.81,-5.98),Vector3(2.39,1.12,-5.29),Vector3(0,.75,-.54),Vector3(0,.7,-.08),34],
  [51,1,786,22,Vector3(-.395,1.079,.52),Vector3(-.395,1.081,.51),Vector3(-.35,.07,-7.5),Vector3(.36,.07,-7.5),68],
@@ -34,7 +34,7 @@ static func sample(g,t:float):
     var end:float=SHOTS[index+1][0] if index+1<SHOTS.size() else 120.0
     var u:float=(t-s[0])/(end-s[0])
     u=lerpf(u,smoothstep(0,1,u),.65)
-    var hour:=6.19+10.24*smoothstep(0,60,t)+3.2*smoothstep(56,85,t)+3.92*smoothstep(83,120,t)
+    var hour:=6.19+2.84*smoothstep(5,13,t)+7.4*smoothstep(10,60,t)+3.2*smoothstep(56,85,t)+3.92*smoothstep(83,120,t)
     var shower:=smoothstep(37,49,t)*(1-smoothstep(53,65,t))*.82
     shower+=smoothstep(74,83,t)*(1-smoothstep(88,103,t))*.63
     var wetness:=smoothstep(37,51,t)*(1-smoothstep(56,72,t))+.95*smoothstep(73,86,t)*(1-smoothstep(105,128,t))
