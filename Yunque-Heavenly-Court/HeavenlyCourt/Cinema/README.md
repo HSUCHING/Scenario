@@ -1,6 +1,10 @@
 # 云阙 · 霁光
 
-**[最新阶段 · 照雪 R10 至 R12](Pass/README.md)**　[手机 MP4](Pass/yunque-r12-mobile.mp4)　·　[五镜预演 MP4](Pass/yunque-r12.mp4)　·　[可编辑工程 R12](Pass/云阙_照雪_R12.blend)　·　[七张原图](Pass/关键帧.md)　·　[盲审原文](Pass/审片记录.md)
+**[最新阶段 · 晓霁 R13 至 R15](Dawn/README.md)**　[手机 MP4](Dawn/yunque-r15-mobile.mp4)　·　[五镜预演 MP4](Dawn/yunque-r15.mp4)　·　[可编辑工程 R15](Dawn/云阙_晓霁_R15.blend)　·　[七张原图](Dawn/关键帧.md)　·　[盲审原文](Dawn/审片记录.md)
+
+晓霁版保留五镜及完整历史工程，三轮盲审尚未通过。提供实时三维动作预演，未启动最终高清影片渲染。
+
+**[前期制作 · 照雪 R10 至 R12](Pass/README.md)**　[手机 MP4](Pass/yunque-r12-mobile.mp4)　·　[五镜预演 MP4](Pass/yunque-r12.mp4)　·　[可编辑工程 R12](Pass/云阙_照雪_R12.blend)　·　[七张原图](Pass/关键帧.md)　·　[盲审原文](Pass/审片记录.md)
 
 照雪版保留五镜及完整历史工程，三轮盲审尚未通过。提供实时三维动作预演，未启动最终高清影片渲染。
 

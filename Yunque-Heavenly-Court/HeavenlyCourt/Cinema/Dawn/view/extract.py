@@ -52,7 +52,7 @@ def posed(o):
     return dict(pos=pack(q),low=vec(bound),step=vec(span),size=len(g.vertices)*3,ind=pack(idx[order].astype('<u2')),
                 palette=col8(g)[ids].tolist(),counts=(cnt*3).tolist())
 birds=list(next(c for c in sc.collection.children if c.name.startswith('过云')).objects)
-extra=[o for o in sc.objects if o.type=='MESH' and (o.name.startswith(('拾级 •','桐油伞 •','禮佛 •','风幡 •','朝圣 •','提灯 •','烛焰 •','随风 •','行旅 •','风铎 •','祈带 •')))]
+extra=[o for o in sc.objects if o.type=='MESH' and (o.name.startswith(('拾级 •','桐油伞 •','禮佛 •','风幡 •','朝圣 •','提灯 •','烛焰 •','随风 •','行旅 •','风铎 •','祈带 •','栈客 •','过栈伞 •')))]
 actors=birds+extra
 meshes=[posed(o)for o in [birds[0]]+extra]
 mov=[dict(mesh=max(i-11,0),name=o.name,frames=[]) for i,o in enumerate(actors)]
@@ -62,9 +62,9 @@ for f in range(1,721):
     cams.append(vec([*M.translation,*M.col[0].xyz,*M.col[1].xyz,*(-M.col[2].xyz),c.data.lens/36,c.data.shift_y]))
     for o,data in zip(actors,mov):
         if o.hide_render:continue
-        if o.name.startswith(('拾级','桐油伞','祈带')) and f>264:continue
+        if o.name.startswith(('拾级','桐油伞','祈带','栈客','过栈伞')) and f>264:continue
         if o.name.startswith('烛焰') and not 265<=f<=360:continue
-        if not o.name.startswith(('拾级','桐油伞','随风','风铎','烛焰','祈带')) and f<361:continue
+        if not o.name.startswith(('拾级','桐油伞','随风','风铎','烛焰','祈带','栈客','过栈伞')) and f<361:continue
         if not data['frames']:data['start']=f
         state=vec([v for col in o.matrix_world.col for v in col])
         if o.data.shape_keys:

@@ -11,5 +11,5 @@ ffmpeg -n -nostdin -v error -i yunque-r${r}.mp4 -map 0:v:0 -map 0:a:0 \
   -metadata title="云阙 · 晓霁 R${r} | 五镜三维预演 · 轻量版" yunque-r${r}-mobile.mp4
 
 ffmpeg -n -nostdin -v error -i yunque-r${r}.mp4 -an -filter_complex_threads 2 \
-  -filter_complex "[0:v]select='between(n,25,72)+between(n,378,425)+between(n,577,624)',setpts=N/24/TB,fps=12,scale=384:216:flags=lanczos,split[aa][bb];[aa]palettegen=max_colors=220[palette];[bb][palette]paletteuse=dither=bayer:bayer_scale=3" \
+  -filter_complex "[0:v]select='between(n,158,205)+between(n,378,425)+between(n,577,624)',setpts=N/24/TB,fps=12,scale=384:216:flags=lanczos,split[aa][bb];[aa]palettegen=max_colors=220[palette];[bb][palette]paletteuse=dither=bayer:bayer_scale=3" \
   -loop 0 yunque-r${r}-sample.gif
