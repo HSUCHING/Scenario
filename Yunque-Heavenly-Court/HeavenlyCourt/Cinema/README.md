@@ -1,8 +1,12 @@
 # 云阙 · 霁光
 
+**[最新阶段 · 照雪 R10 至 R12](Pass/README.md)**　[手机 MP4](Pass/yunque-r12-mobile.mp4)　·　[五镜预演 MP4](Pass/yunque-r12.mp4)　·　[可编辑工程 R12](Pass/云阙_照雪_R12.blend)　·　[七张原图](Pass/关键帧.md)　·　[盲审原文](Pass/审片记录.md)
+
+照雪版保留五镜及完整历史工程，三轮盲审尚未通过。提供实时三维动作预演，未启动最终高清影片渲染。
+
 **[朝山 R9 · 直接下载手机 MP4](Ascent/yunque-r9-mobile.mp4)**　·　[原尺寸预演 MP4](Ascent/yunque-r9.mp4)　·　[六秒动图](Ascent/yunque-r9-sample.gif)
 
-**[最新制作 · 朝山 R7 至 R9](Ascent/README.md)**　[可编辑工程 R9](Ascent/云阙_朝山_R9.blend)　·　[五镜三维预演](Ascent/五镜三维预演.html)　·　[九张关键帧对照](Ascent/九帧审片.html)　·　[盲审记录](Ascent/审片记录.md)
+**[前期制作 · 朝山 R7 至 R9](Ascent/README.md)**　[可编辑工程 R9](Ascent/云阙_朝山_R9.blend)　·　[五镜三维预演](Ascent/五镜三维预演.html)　·　[九张关键帧对照](Ascent/九帧审片.html)　·　[盲审记录](Ascent/审片记录.md)
 
 朝山三轮盲审均未通过实拍标准，已停止迭代，未渲染高清成片。上方两份 MP4 都是 30 秒三维预演录屏。下载 HTML 后在新版桌面 Chrome 或 Edge 打开，可选镜、慢放、拖动画面、开启原声。下方 MP4 保留的是霁光 R3 的早期预演。
 
