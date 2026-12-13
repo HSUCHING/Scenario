@@ -1,5 +1,9 @@
 # 第一版验证记录
 
+新版 [云端测试记录](verification/cloud-after-hours.txt) · [120 秒主片参数](verification/after-hours.json) · [主片截图](images/AfterHours/Sequence.jpg)
+
+本页保留第一版记录。新版本的模型、昼夜天气、高架、120 秒影片及测试见 [After Hours](AFTER_HOURS.md)。
+
 [项目首页](../README.md) · [技术方法](TECHNIQUES.md) · [复现命令](BUILD.md)
 
 ## 首版游戏与成片

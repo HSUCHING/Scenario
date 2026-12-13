@@ -1,5 +1,7 @@
 # 《浦江昼行》是怎样做出来的
 
+本页保留第一版记录。新版本的模型、昼夜天气、高架、120 秒影片及测试见 [After Hours](AFTER_HOURS.md)。
+
 [返回项目](../README.md) · [制作对话](CONVERSATION.md) · [重建步骤](BUILD.md) · [验证证据](VERIFICATION.md)
 
 ## 从参考片到可驾驶的街道

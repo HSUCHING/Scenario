@@ -1,5 +1,7 @@
 # 运行、重建与影片输出
 
+本页保留第一版记录。新版本的模型、昼夜天气、高架、120 秒影片及测试见 [After Hours](AFTER_HOURS.md)。
+
 [首页](../README.md) · [技术方法](TECHNIQUES.md) · [验收记录](VERIFICATION.md)
 
 下列命令均从仓库中的 `HuangpuGT/` 目录执行。直接玩游戏只需 Godot 和 `game/`。修改建模脚本、重新生成纹理或录制影片时，请先保留一份工作副本。生成命令会覆盖同名 GLB、Blender 工程及两张轨迹表。

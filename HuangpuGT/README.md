@@ -1,14 +1,22 @@
 # 浦江昼行 · Huangpu GT
 
-驾驶一辆红色 Aston Martin Vantage Roadster，从外滩出发，经过汇丰大楼与海关钟楼，在能看到陆家嘴的江边入弯。全长约 987 米的封闭计时赛道，支持四个驾驶视角和十段机位组成的 30 秒自动演示。
+驾驶红色 Aston Martin Vantage Roadster，在外滩环线计时，或切换到延安高架路双向主线。新版本 **After Hours** 加入了驾驶员、重建的汇丰大楼与海关大楼、晨昏和降雨、夜景灯光、两首原创配乐。按 **F8** 可观看从清晨到深夜的 120 秒游戏演示。
 
-![游戏影片中的外滩驾驶画面](docs/images/Preview.jpg)
+[本轮改动与复现](docs/AFTER_HOURS.md) · [驾驶员模型](docs/DRIVER.md) · [高架来源与精度](docs/ROUTE.md) · [音乐](docs/MUSIC.md) · [原版渲染](docs/images/Preview.jpg)
+
+延安高架数据 © OpenStreetMap contributors，按 [ODbL 1.0](https://www.openstreetmap.org/copyright) 提供。主线平面里程按米制原比例生成，地形、立交和沿线建筑仍有简化。
+
+![昼夜驾驶游戏画面](docs/images/AfterHours/Preview.jpg)
 
 [制作对话 · 15 条原始消息](docs/CONVERSATION.md)　·　[模型、场景与算法](docs/TECHNIQUES.md)　·　[重建和测试](docs/BUILD.md)　·　[驾驶说明及素材出处](使用说明.md)　·　[验收记录](docs/VERIFICATION.md)
 
 ## 开始驾驶
 
-用 Godot 4.7.2 打开 [game/project.godot](game/project.godot)，等首次导入完成后按 F5。macOS 也可运行 [启动游戏.command](启动游戏.command)。进入游戏后按 **WASD** 驾驶，**空格** 手刹，**C** 切换追车、驾驶席、引擎盖和低位跟拍，**Tab** 播放或退出演示，**R** 回到起点。按住鼠标左键可在车外转动视角。
+用 Godot 4.7.2 打开 [game/project.godot](game/project.godot)，等首次导入完成后按 F5。macOS 也可运行 [启动游戏.command](启动游戏.command)。进入游戏后按 **WASD** 驾驶，**空格** 手刹，**C** 切换追车、驾驶席、引擎盖和低位跟拍，**Tab** 播放或退出演示，**R** 回到起点。按住鼠标左键可在车外转动视角。**V** 选择外滩、延安高架西行或东行。**T** 选时段，**Y** 让昼夜自动变化，**G** 切换天气，**B** 切换音乐。
+
+| Godot 驾驶员 | Blender 建筑正立面 |
+| --- | --- |
+| [![晨光](docs/images/AfterHours/Driver.jpg)](docs/images/AfterHours/Face.jpg) | [![外滩](docs/images/AfterHours/Elevation.jpg)](docs/images/AfterHours/Elevation.jpg) |
 
 ## 可编辑工程
 
@@ -17,11 +25,15 @@
 | [game/Drive.gd](game/Drive.gd) · [主场景](game/Main.tscn) | 驾驶、计时、三辆巡游车、相机、HUD、实时声音和逐帧输出 |
 | [art/car.blend](art/car.blend) · [车模 GLB](game/car.glb) | 车身、双座内饰、可转向的前轮与方向盘 |
 | [art/Bund.blend](art/Bund.blend) · [街景 GLB](game/Bund.glb) | 外滩建筑、对岸天际线、路面、路牌、照明与 209 棵树 |
+| [art/Driver.blend](art/Driver.blend) · [角色 GLB](game/Driver.glb) | 低马尾、面部、手臂、服装和表情形状键 |
+| [art/HSBC.blend](art/HSBC.blend) · [art/Customs.blend](art/Customs.blend) | 游戏加载时替换原版模型，原始街景保持可回溯 |
+| [game/Tour.gd](game/Tour.gd) · [影片脚本](source/tour_film.py) | 23 个镜头及昼夜、雨量和湿度曲线 |
+| [HuangpuGT_AfterHours.blend](HuangpuGT_AfterHours.blend) | 新版静态合成，含驾驶员、车辆、两栋新建筑和 26 张内嵌图片 |
 | [HuangpuGT.blend](HuangpuGT.blend) | 车辆和上海街景合成的静态场景 |
 | [HuangpuGT_Drive.blend](HuangpuGT_Drive.blend) | Blender 5.3 原生动画，60 fps，第 1 至 1800 帧。打开默认位于第 399 帧 |
 | [source](source) · [art](art) · [film/frames](film/frames) | 建模、植被数据、材质、动画转换、声音、编码和逐帧轨迹 |
 
-## 两种画面
+## 第一版归档画面
 
 | Godot 实时画面 | Blender Cycles 精渲 |
 | --- | --- |
@@ -29,7 +41,7 @@
 
 [主片逐秒预览](docs/images/MP4.jpg) · [轻量版抽帧](docs/images/portable.jpg) · [交互检查](docs/images/keys.jpg) · [建筑立面参考](docs/images/Bund.png)
 
-第一版连续影片由 Godot Forward+ 在 Metal 下逐帧输出。Cycles 路径追踪用于精渲静帧。原作者演示所用的 SmartImposter 分支未取得。赛道和地标经过艺术化压缩，车辆为非官方重建。车内仪表模型静态，动态读数由 HUD 显示。场景没有驾驶员、行人或开放道路网络。
+第一版连续影片由 Godot Forward+ 在 Metal 下逐帧输出。Cycles 路径追踪用于精渲静帧。原作者演示所用的 SmartImposter 分支未取得。赛道和地标经过艺术化压缩，车辆为非官方重建。车内仪表模型静态，动态读数由 HUD 显示。首版场景没有驾驶员、行人或开放道路网络。
 
 工程包含生成影片所需的脚本与轨迹。参考视频、两版成片、逐帧 JPEG、压缩包、本机导入缓存和第三方工具安装包均未收录。
 
@@ -44,4 +56,4 @@ bash cloud/setup.sh
 bash cloud/check.sh
 ```
 
-无窗口检查覆盖模型导入、整圈行驶、四个机位的相机位置和重置。光照、性能和画质需在图形环境另行验证。更详细的操作见[重建和测试](docs/BUILD.md)。
+无窗口检查覆盖模型导入、整圈行驶、两条高架全程、转向与眨眼、天气、音频、相机位置、重置和两分钟演示。光照、性能和画质需在图形环境另行验证。更详细的操作见[重建和测试](docs/BUILD.md)。

@@ -1,0 +1,25 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "120.000000",
+      "nb_read_frames": "2880"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "120.000000",
+      "nb_read_frames": "5625"
+    }
+  ],
+  "bytes": 78486831,
+  "sha256": "925ed4c76ea0e0757c0700a2ad6e472188ea9e8a0abf4bdc04eee06709f56616",
+  "audio_packets": "SHA256=ec254a1fc6f5523be3db2b5581a0f3ca88c53359d673fe4c4cde3f55266d9b5a"
+}
