@@ -15,6 +15,7 @@ python Pass/src/audit.py "$r"
 python Pass/src/flightcheck.py "$r"
 python Pass/src/contact.py "$r"
 python Pass/src/snowcheck.py "$r"
+if [ "$r" -ge 11 ]; then python Pass/src/gesture.py "$r"; fi
 blender -b -noaudio --factory-startup -t 4 --log 'render,cycles' --log-level info --python-exit-code 1 -P Pass/src/stills.py -- "$r"
 ```
 

@@ -59,7 +59,7 @@ bpy.app.handlers.render_stats.append(stats)
 sc.render.use_overwrite=False
 folder=base/'review'/f'R{rev}'
 folder.mkdir(parents=True,exist_ok=True)
-for f in {10:(192,314),11:(432,621),12:(192,314,621)}[rev]:
+for f in {10:(192,314),11:(192,621),12:(192,314,621)}[rev]:
     for col in sc.collection.children:
         tag=int(col.name[:2]) if col.name[:2].isdigit() else -1
         if tag<3:continue
