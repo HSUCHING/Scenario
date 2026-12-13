@@ -1,0 +1,49 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+/private/tmp/yunque-rebuild.VyQtLGoN/production/R4.py:110: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a=materials[m]=bpy.data.materials.new(m);a.use_nodes=True
+/private/tmp/yunque-rebuild.VyQtLGoN/production/R4.py:205: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w=sc.world=bpy.data.worlds.new('暮雪 · Snow Field');w.use_nodes=True
+/private/tmp/yunque-rebuild.VyQtLGoN/production/R4.py:214: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a=materials[m]=bpy.data.materials.new(m);a.use_nodes=True;tree=a.node_tree;tree.nodes.clear();node,wire=shader(tree)
+0.1 materials
+23:31:52 | INFO: Data are loaded, start creating Blender stuff
+23:31:52 | INFO: Blender create Mesh node coastal_cliff_02_a.002
+23:31:54 | INFO: glTF import finished in 1.33s
+23:31:54 | INFO: Data are loaded, start creating Blender stuff
+23:31:54 | INFO: Blender create Mesh node Plane
+23:31:54 | INFO: glTF import finished in 0.23s
+23:31:54 | INFO: Data are loaded, start creating Blender stuff
+23:31:54 | INFO: Blender create Mesh node drone_rock_02_10m
+23:31:54 | INFO: glTF import finished in 0.28s
+23:31:54 | INFO: Data are loaded, start creating Blender stuff
+23:31:54 | INFO: Blender create Mesh node drone_rock_01_5m.001
+23:31:55 | INFO: glTF import finished in 0.14s
+1797175901.1 terrain
+1797175902.4 carpentry
+23:31:58 | INFO: Data are loaded, start creating Blender stuff
+23:31:58 | INFO: Blender create Mesh node Object_3.007
+23:31:58 | INFO: Draco Decoder: Decode primitive Object_3.007
+23:31:59 | INFO: Blender create Mesh node Object_2.008
+23:31:59 | INFO: Draco Decoder: Decode primitive Object_2.008
+23:31:59 | INFO: Blender create Mesh node Object_0.010
+23:31:59 | INFO: Draco Decoder: Decode primitive Object_0.010
+23:31:59 | INFO: glTF import finished in 0.69s
+1797175903.3 scan 1973.85.a [-0.36056837 -0.3012663   0.3171956 ] [0.36032614 0.2708253  1.1707121 ]
+1797175903.3 scan 1973.85.b [-0.3435885   0.2721506   0.29777753] [0.33600426 0.3148526  1.3015757 ]
+1797175903.3 scan 1973.85.c [-0.44106826 -0.4489866  -0.2663773 ] [0.44599646 0.4404491  0.34060276]
+1797175903.5 altar
+1797175910.3 wind and trees
+1797175910.3 ready
+00:19.323  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/ethereal.remix/.thumbnails/large/blender_72891_a5be520e33dc9c80b330c099b855409a.png.png"
+Info: Packed 19 file(s)
+Info: Saved as "Snowbound_R4.blend"
+1797175910.8 SAVED Scene Collection | 金书 • 寺   雲   棲 | Verts:8,603,255 | Faces:8,620,008 | Tris:14,313,828 | Objects:1/217 | Duration: 00:30+00 (Frame 1/720) | Memory: 1009.8 MiB | 5.3.0
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+DracoDecoder | Decoded 86683 vertices, 451866 indices
+DracoDecoder | Decoded 63834 vertices, 369978 indices
+DracoDecoder | Decoded 82893 vertices, 399711 indices
+
+Blender quit

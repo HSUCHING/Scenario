@@ -1,0 +1,32 @@
+/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/production/build.py:99: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a=materials[m]=bpy.data.materials.new(m);a.use_nodes=True
+/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/production/build.py:170: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w=sc.world=bpy.data.worlds.new('暮雪 · Snow Field');w.use_nodes=True
+/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/production/build.py:178: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a=materials[m]=bpy.data.materials.new(m);a.use_nodes=True;tree=a.node_tree;tree.nodes.clear();node,wire=shader(tree)
+0.1 materials
+2.8 terrain
+4.2 carpentry
+22:06:36 | INFO: Data are loaded, start creating Blender stuff
+22:06:36 | INFO: Blender create Mesh node Object_3.007
+22:06:36 | INFO: Draco Decoder: Decode primitive Object_3.007
+22:06:36 | INFO: Blender create Mesh node Object_2.008
+22:06:36 | INFO: Draco Decoder: Decode primitive Object_2.008
+22:06:36 | INFO: Blender create Mesh node Object_0.010
+22:06:36 | INFO: Draco Decoder: Decode primitive Object_0.010
+22:06:36 | INFO: glTF import finished in 0.74s
+5.2 scan 1973.85.a [-0.36056837 -0.3012663   0.3171956 ] [0.36032614 0.2708253  1.1707121 ]
+5.2 scan 1973.85.b [-0.3435885   0.2721506   0.29777753] [0.33600426 0.3148526  1.3015757 ]
+5.3 scan 1973.85.c [-0.44106826 -0.4489866  -0.2663773 ] [0.44599646 0.4404491  0.34060276]
+5.4 altar
+7.2 wind and trees
+7.2 ready
+Info: Packed 19 file(s)
+Info: Saved as "Snowbound.blend"
+7.5 SAVED Scene Collection | 金书 • 寺   雲   棲 | Verts:2,932,900 | Faces:2,606,991 | Tris:4,874,913 | Objects:1/207 | Duration: 00:30+00 (Frame 1/720) | Memory: 299.0 MiB | 5.3.0
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+DracoDecoder | Decoded 86683 vertices, 451866 indices
+DracoDecoder | Decoded 63834 vertices, 369978 indices
+DracoDecoder | Decoded 82893 vertices, 399711 indices
+
+Blender quit

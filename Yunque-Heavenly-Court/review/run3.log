@@ -1,0 +1,15 @@
+00:00.544  blend            | Read blend: "/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/Snowbound.blend"
+DEVICE Apple M2 Max False
+DEVICE Apple M2 Max (GPU - 38 cores) True
+RENDER 64 01   雪中遗伞 16
+00:24.321  render           | Saved: '/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/review/R3/F0064.png'
+COMPLETED 64 22.87
+RENDER 432 03   残香 16
+00:54.449  render           | Saved: '/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/review/R3/F0432.png'
+COMPLETED 432 30.151
+RENDER 702 04   见佛 16
+01:16.907  render           | Saved: '/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/review/R3/F0702.png'
+COMPLETED 702 22.452
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

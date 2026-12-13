@@ -1,0 +1,12 @@
+00:00.418  blend            | Read blend: "/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/HeavenlyCourt/云阙_天宫精修.blend"
+DEVICE Apple M2 Max False
+DEVICE Apple M2 Max (GPU - 38 cores) True
+RENDER 621 05   须弥金身 20
+07:32.989  render           | Saved: '/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/HeavenlyCourt/review/Refined/F0621.png'
+COMPLETED 621 451.021
+RENDER 432 04   苍龙照壁 20
+10:03.923  render           | Saved: '/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/HeavenlyCourt/review/Refined/F0432.png'
+COMPLETED 432 150.867
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

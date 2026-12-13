@@ -1,0 +1,36 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+00:00.613  blend            | Read blend: "/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/Snowbound.blend"
+SETTINGS CYCLES 16 AgX 100 1920 1080 24 True 720
+PACKED 19 MISSING []
+STATS Scene Collection | 金书 • 寺   雲   棲 | Verts:2,932,900 | Faces:2,606,991 | Tris:4,874,913 | Objects:1/207 | Duration: 00:30+00 (Frame 1/720) | Memory: 260.6 MiB | 5.3.0
+CAMERAS [('01   雪中遗伞', 1), ('02   山门与长阶', 169), ('03   残香', 361), ('04   见佛', 505)]
+NEAREST 1 01   雪中遗伞 2.45 压陷的足迹
+NEAREST 32 01   雪中遗伞 3.165 压陷的足迹
+NEAREST 64 01   雪中遗伞 3.546 寒枝 · 山果
+NEAREST 108 01   雪中遗伞 11.092 东岭
+NEAREST 155 01   雪中遗伞 4.336 寒枝 · 山果.001
+NEAREST 168 01   雪中遗伞 4.163 寒枝 · 山果.001
+NEAREST 169 02   山门与长阶 13.921 柱架 • 斗拱 • 花格窗 • 1.002
+NEAREST 201 02   山门与长阶 12.983 柱架 • 斗拱 • 花格窗 • 1.002
+NEAREST 250 02   山门与长阶 13.624 柱架 • 斗拱 • 花格窗 • 1.002
+NEAREST 293 02   山门与长阶 17.302 西岭
+NEAREST 340 02   山门与长阶 12.044 东岭
+NEAREST 360 02   山门与长阶 13.955 东岭
+NEAREST 361 03   残香 2.935 鎏边铜炉 • 灰床与线香
+NEAREST 398 03   残香 2.783 鎏边铜炉 • 灰床与线香
+NEAREST 432 03   残香 2.01 榫卯供案
+NEAREST 476 03   残香 2.008 榫卯供案
+NEAREST 504 03   残香 2.011 榫卯供案
+NEAREST 505 04   见佛 4.674 柱架 • 斗拱 • 花格窗 • 1
+NEAREST 544 04   见佛 4.835 柱架 • 斗拱 • 花格窗 • 1
+NEAREST 589 04   见佛 12.496 寒枝 · 山果.003
+NEAREST 625 04   见佛 15.346 雪松 • 7.0 m
+NEAREST 661 04   见佛 13.98 雪松 • 9.5 m
+NEAREST 700 04   见佛 17.19 雪松 • 5.2 m.002
+NEAREST 720 04   见佛 17.266 雪松 • 5.2 m.002
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

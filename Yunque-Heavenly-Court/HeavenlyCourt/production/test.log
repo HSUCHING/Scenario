@@ -1,0 +1,32 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+00:00.575  blend            | Read blend: "/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/Snowbound_R4.blend"
+0.13 coastal_cliff_02 (-101, 222, -8)
+0.13 mountainside (-45, 88, 2)
+0.13 namaqualand_cliff_02 (96, 209, -5)
+0.13 namaqualand_cliff_01 (40, 88, -2)
+meshlib.py:94: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a=materials[m]=bpy.data.materials.new(m);a.use_nodes=True
+0.15 loaded 218
+0.81 lower city
+2.16 terraces
+2.58 architecture Scene Collection | 金书 • 寺   雲   棲 | Verts:8,603,255 | Faces:8,620,008 | Tris:14,313,828 | Objects:1/218 | Duration: 00:30+00 (Frame 1/720) | Memory: 1.03 GiB | 5.3.0
+2.59 figure 云上坐佛 · CMA 1973.85.a (14.114876747131348, 11.201370239257812, 16.71157455444336)
+2.59 figure 镂花背光 · CMA 1973.85.b (13.306201934814453, 0.836090087890625, 19.654035568237305)
+2.59 figure 鎏金莲座 · CMA 1973.85.c (17.5470027923584, 17.592529296875, 12.04393196105957)
+2.79 nimbus
+2.97 mural
+4.06 sculpture Scene Collection | 金书 • 寺   雲   棲 | Verts:8,603,255 | Faces:8,620,008 | Tris:14,313,828 | Objects:1/218 | Duration: 00:30+00 (Frame 1/720) | Memory: 1.09 GiB | 5.3.0
+5.4 offerings
+meshlib.py:150: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a=materials[m]=bpy.data.materials.new(m);a.use_nodes=True;tree=a.node_tree;tree.nodes.clear();node,wire=shader(tree)
+5.58 clouds
+5.64 BOUNDS 云上坐佛 · CMA 1973.85.a (-39.805, 210.435, 94.187) (39.238, 273.163, 187.771)
+5.64 BOUNDS 镂花背光 · CMA 1973.85.b (-37.943, 273.308, 92.057) (36.571, 277.99, 202.12)
+5.64 BOUNDS 鎏金莲座 · CMA 1973.85.c (-48.783, 194.101, 68.545) (48.778, 291.916, 95.523)
+5.64 SCENE 420 36 65
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

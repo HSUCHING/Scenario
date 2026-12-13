@@ -1,0 +1,35 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+00:00.581  blend            | Read blend: "/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/Snowbound_R4.blend"
+0.14 coastal_cliff_02 (-101, 222, -8)
+0.14 mountainside (-45, 88, 2)
+0.14 namaqualand_cliff_02 (96, 209, -5)
+0.14 namaqualand_cliff_01 (40, 88, -2)
+meshlib.py:94: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a=materials[m]=bpy.data.materials.new(m);a.use_nodes=True
+0.16 loaded 218
+0.88 lower city
+2.15 terraces
+3.63 architecture Scene Collection | 金书 • 寺   雲   棲 | Verts:8,603,255 | Faces:8,620,008 | Tris:14,313,828 | Objects:1/218 | Duration: 00:30+00 (Frame 1/720) | Memory: 1.07 GiB | 5.3.0
+3.64 figure 云上坐佛 · CMA 1973.85.a (14.114876747131348, 11.201370239257812, 16.71157455444336)
+3.64 figure 镂花背光 · CMA 1973.85.b (13.306201934814453, 0.836090087890625, 19.654035568237305)
+3.64 figure 鎏金莲座 · CMA 1973.85.c (17.5470027923584, 17.592529296875, 12.04393196105957)
+3.8 nimbus
+4.18 mural
+4.55 sculpture Scene Collection | 金书 • 寺   雲   棲 | Verts:8,603,255 | Faces:8,620,008 | Tris:14,313,828 | Objects:1/218 | Duration: 00:30+00 (Frame 1/720) | Memory: 1.13 GiB | 5.3.0
+5.39 offerings
+meshlib.py:150: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a=materials[m]=bpy.data.materials.new(m);a.use_nodes=True;tree=a.node_tree;tree.nodes.clear();node,wire=shader(tree)
+5.51 clouds
+5.52 BOUNDS 云上坐佛 · CMA 1973.85.a (-39.805, 210.435, 94.187) (39.238, 273.163, 187.771)
+5.52 BOUNDS 镂花背光 · CMA 1973.85.b (-37.943, 273.308, 92.057) (36.571, 277.99, 202.12)
+5.52 BOUNDS 鎏金莲座 · CMA 1973.85.c (-48.783, 194.101, 68.545) (48.778, 291.916, 95.523)
+5.52 SCENE 398 36 69
+00:08.790  image.write      | ERROR OpenImageIO write failed: Could not open file "/Users/ethereal.remix/.thumbnails/large/blender_63113_a5c71e6319ad33821f8d972ca6cacdb8.png.png"
+Info: Saved as "云阙_天宫精修.blend"
+6.18 SAVED /Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/HeavenlyCourt/云阙_天宫精修.blend Scene Collection | 金书 • 寺   雲   棲 | Verts:8,603,255 | Faces:8,620,008 | Tris:14,313,828 | Objects:1/218 | Duration: 00:30+00 (Frame 621/720) | Memory: 1.16 GiB | 5.3.0
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

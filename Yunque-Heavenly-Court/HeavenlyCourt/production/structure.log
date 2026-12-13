@@ -1,0 +1,18 @@
+ ArchWarn: ARCH_CACHE_LINE_SIZE != Arch_ObtainCacheLineSize()
+ Function: Arch_ValidateAssumptions
+     File: /Users/jonas/blender-dev-deps/build_darwin/deps_arm64/build/usd/src/external_usd/pxr/base/arch/assumptions.cpp
+     Line: 140
+00:00.681  blend            | Read blend: "/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/Snowbound_R4.blend"
+0.13 coastal_cliff_02 (-101, 222, -8)
+0.13 mountainside (-45, 88, 2)
+0.13 namaqualand_cliff_02 (96, 209, -5)
+0.13 namaqualand_cliff_01 (40, 88, -2)
+meshlib.py:94: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a=materials[m]=bpy.data.materials.new(m);a.use_nodes=True
+0.15 loaded 218
+0.83 lower city
+2.21 terraces
+2.61 architecture Scene Collection | 金书 • 寺   雲   棲 | Verts:8,603,255 | Faces:8,620,008 | Tris:14,313,828 | Objects:1/218 | Duration: 00:30+00 (Frame 1/720) | Memory: 1.03 GiB | 5.3.0
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+
+Blender quit

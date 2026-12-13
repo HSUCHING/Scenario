@@ -1,0 +1,44 @@
+/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/production/R4.py:110: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a=materials[m]=bpy.data.materials.new(m);a.use_nodes=True
+/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/production/R4.py:205: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w=sc.world=bpy.data.worlds.new('暮雪 · Snow Field');w.use_nodes=True
+/Users/ethereal.remix/Documents/Development/CodexProjects/Scenario/production/R4.py:214: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  a=materials[m]=bpy.data.materials.new(m);a.use_nodes=True;tree=a.node_tree;tree.nodes.clear();node,wire=shader(tree)
+0.1 materials
+22:25:00 | INFO: Data are loaded, start creating Blender stuff
+22:25:00 | INFO: Blender create Mesh node coastal_cliff_02_a.002
+22:25:01 | INFO: glTF import finished in 1.39s
+22:25:01 | INFO: Data are loaded, start creating Blender stuff
+22:25:01 | INFO: Blender create Mesh node Plane
+22:25:01 | INFO: glTF import finished in 0.26s
+22:25:01 | INFO: Data are loaded, start creating Blender stuff
+22:25:01 | INFO: Blender create Mesh node drone_rock_02_10m
+22:25:02 | INFO: glTF import finished in 0.30s
+22:25:02 | INFO: Data are loaded, start creating Blender stuff
+22:25:02 | INFO: Blender create Mesh node drone_rock_01_5m.001
+22:25:02 | INFO: glTF import finished in 0.14s
+1797171888.6 terrain
+1797171890.0 carpentry
+22:25:06 | INFO: Data are loaded, start creating Blender stuff
+22:25:06 | INFO: Blender create Mesh node Object_3.007
+22:25:06 | INFO: Draco Decoder: Decode primitive Object_3.007
+22:25:06 | INFO: Blender create Mesh node Object_2.008
+22:25:06 | INFO: Draco Decoder: Decode primitive Object_2.008
+22:25:07 | INFO: Blender create Mesh node Object_0.010
+22:25:07 | INFO: Draco Decoder: Decode primitive Object_0.010
+22:25:07 | INFO: glTF import finished in 0.71s
+1797171891.0 scan 1973.85.a [-0.36056837 -0.3012663   0.3171956 ] [0.36032614 0.2708253  1.1707121 ]
+1797171891.0 scan 1973.85.b [-0.3435885   0.2721506   0.29777753] [0.33600426 0.3148526  1.3015757 ]
+1797171891.0 scan 1973.85.c [-0.44106826 -0.4489866  -0.2663773 ] [0.44599646 0.4404491  0.34060276]
+1797171891.2 altar
+1797171898.4 wind and trees
+1797171898.5 ready
+Info: Packed 19 file(s)
+Info: Saved as "Snowbound_R4.blend"
+1797171899.3 SAVED Scene Collection | 金书 • 寺   雲   棲 | Verts:8,603,255 | Faces:8,620,008 | Tris:14,313,828 | Objects:1/217 | Duration: 00:30+00 (Frame 1/720) | Memory: 1009.8 MiB | 5.3.0
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:21)
+DracoDecoder | Decoded 86683 vertices, 451866 indices
+DracoDecoder | Decoded 63834 vertices, 369978 indices
+DracoDecoder | Decoded 82893 vertices, 399711 indices
+
+Blender quit

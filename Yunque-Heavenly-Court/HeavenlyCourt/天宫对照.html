@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>云阙 ｜ 从雪寺到天宫</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b151a;color:#e8e6dd;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:1470px;padding:32px 5vw 64px;margin:auto}header{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+h1,h2{font-family:"Songti SC",STSong,serif;letter-spacing:.065em;line-height:1.2;margin:12px 0;font-weight:500}h1{font-size:clamp(34px,5vw,70px)}h2{font-size:clamp(25px,3vw,36px)}section{margin-top:42px;border-top:1px solid #465253;padding:24px 0 0}a{color:#ebca8a;text-underline-offset:6px;text-decoration-thickness:1px}p{color:#b8c8ca;margin:.6em 0;max-width:60em}.sup{font:12px/1.75 ui-monospace,monospace;color:#d8b677;letter-spacing:.14em}a:hover{color:white}
+figure{margin:0;display:none}img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0a0f15}figcaption{font-size:14px;margin-top:10px;color:#b7c4c4}input{position:absolute;opacity:0;pointer-events:none}
+label{display:inline-block;color:#b9c7c9;padding:6px 13px;margin:7px 6px 13px 0;border:1px solid #3a535b;cursor:pointer;font-size:14px}input:checked+label{color:#201708;background:#dfc089;border-color:#dfc089}input:focus-visible+label{outline:2px solid #fff}
+input.a:checked~figure.a,input.b:checked~figure.b,input.c:checked~figure.c,input.d:checked~figure.d{display:block}
+details{margin-top:23px;border:1px solid #384a50;padding:13px 18px}summary{cursor:pointer;color:#ebca8a}summary:hover{color:white}
+.plan{display:grid;grid-template-columns:minmax(350px,1.2fr) 1fr;align-items:center;gap:2vw}svg{max-width:100%;width:100%;height:auto;display:block}svg text{fill:#e7e0d1;font-family:"PingFang SC",sans-serif;font-size:15px}svg .r{font:12px ui-monospace,monospace;fill:#98b6b8}
+dl{margin:0 auto}dt{color:#ebca8a;margin-top:12px}dd{margin:2px 0 12px;font-size:14px;color:#acbfc2}.meta{font-size:14px}
+@media(max-width:780px){.plan{grid-template-columns:100%}details{padding:10px}dl{margin:0}label{padding:6px 9px;margin-right:3px}section{margin-top:24px}}
+nav{font-size:clamp(14px,1.5vw,16px);display:flex;gap:8px 14px;flex-wrap:wrap}nav a{white-space:nowrap}footer{margin-top:36px;border-top:1px solid #465253;padding-top:14px}
+</style>
+<main><header><div><span class="sup">HEAVENLY COURT　/　山寺与天宫</span><h1>云阙</h1></div><div><span class="sup">BLENDER　 /　 CYCLES　 /　 AgX</span><p>30 秒运镜　·　5 个镜头　·　24 fps</p></div></header>
+<p>前两组可以切换天宫精修、初版与原片。第三组保留初版的崖阁机位。点击 720p 静帧查看原图。</p>
+<nav><a href="云阙_天宫精修.blend">精修工程</a><a href="preview/HeavenlyCourt_Blocking.mp4">简模运镜</a><a href="reference/vision.jpg">原片天宫分镜</a><a href="制作与盲审.md">制作与盲审</a></nav><details id="plan">
+<summary>展开三维场景平面图与机位索引</summary>
+<div class="plan">
+<svg viewBox="0 0 540 575" role="img" aria-labelledby="map-heading map-desc">
+<title id="map-heading">云阙建筑群的俯视示意图</title>
+<desc id="map-desc">以 Blender 空间坐标标出山门、礼佛坪、侧向照壁、九孔桥、主殿与六座塔。下方向上为正 Y 轴，金线为五段运镜。</desc>
+<defs>
+ <pattern id="g" width="40" height="40" x="270" y="514" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#33464b" stroke-width="1" fill="none"/></pattern>
+ <g id="pag" stroke="#89a9a8" fill="#172e35" stroke-width=".8"><path d="M-4 10L4 10L10 4V-4L4-10H-4L-10-4V4Z"/><circle r="6"/><circle r="2" fill="#abbdb3"/></g>
+ <g id="ridge"><rect x="10.2" y="26.4" width="10.4" height="7.5"/><rect x="12.2" y="30.7" width="12.3" height="6.4"/><rect x="16.5" y="34.1" width="9.6" height="7.1"/><rect x="17.4" y="38" width="13.8" height="6.8"/><rect x="22" y="41.3" width="10.4" height="7.8"/></g>
+</defs>
+<rect x="14" y="18" width="512" height="540" fill="url(#g)"/>
+<g transform="translate(270 514) scale(1.6 -1.6)" fill="#1b343b" stroke="#7c9b9d" stroke-width=".8" stroke-linejoin="round">
+ <path d="M0 -18V306" stroke-dasharray="2 4" stroke="#87a6af"/>
+ <rect x="-80.5" y="185" width="161" height="108" fill="#16272b"/>
+ <rect x="-64" y="187.68" width="128" height="92"/><rect x="-57" y="191.58" width="114" height="87"/>
+ <rect x="-49.5" y="197.98" width="99" height="77"/><rect x="-44" y="201.88" width="88" height="72"/>
+ <rect x="-39" y="208.28" width="78" height="62"/><rect x="-34" y="212.18" width="68" height="57"/>
+ <g stroke="#d6b17b" fill="#413829"><circle cy="243" r="48.7"/><circle cy="243" r="43"/><ellipse cy="243" rx="38.5" ry="30.4"/></g>
+ <path d="M-9.3 150V190H9.3V150Z"/><path d="M-7 155V187M7 155V187" stroke-dasharray="2.9 .8" stroke-width="2"/>
+ <rect x="-45" y="91.3" width="90" height="68.2"/>
+ <g fill="#25424a">
+ <rect x="-36" y="163.7" width="15.7" height="12.8"/><rect x="20.3" y="168.3" width="15.7" height="12.8"/>
+ <rect x="-53.7" y="176.6" width="17.8" height="12.8"/><rect x="35.8" y="181.2" width="17.8" height="12.8"/>
+ <rect x="-67.8" y="189.4" width="12.8" height="12.8"/><rect x="55" y="194" width="12.8" height="12.8"/>
+ </g>
+ <use href="#pag" transform="translate(-70 197) scale(1.1)"/><use href="#pag" transform="translate(80 224) scale(1.25)"/>
+ <use href="#pag" transform="translate(-91 253) scale(1.35)"/><use href="#pag" transform="translate(101 278) scale(1.5)"/>
+ <use href="#pag" transform="translate(-54 161) scale(.58)"/><use href="#pag" transform="translate(64 166) scale(.78)"/>
+ <path d="M-50 99Q-43 136 -50 171" fill="none" stroke="#70b5a8" stroke-width="4.7"/>
+ <path d="M-10 110V150M10 110V150M-16 118V150M16 118V150" stroke="#d6b17b" stroke-dasharray="1 2.6" stroke-width="2.1"/>
+ <use href="#ridge" transform="translate(0 1.82)"/><use href="#ridge" transform="scale(-1 1)"/>
+ <rect x="-9.3" y="27.9" width="18.6" height="8.2"/>
+ <path d="M-6 21H6V8H-6Z" fill="none" stroke-dasharray="2 1"/>
+ <path d="M-21.4 101.1l6.6 10.5M-6.8 94.6l10.55 14.2M.49 32.55l1.12 .37M3.92-1.72L.8 6.92M-.48-10.6L.93-7.14" stroke="#ffce7a" stroke-width="2.7" stroke-linecap="round"/>
+ <g fill="#ffce7a" stroke="#15242c" stroke-width=".7"><circle cx="-21.4" cy="101.1" r="2.8"/><circle cx="-6.8" cy="94.6" r="2.8"/><circle cx=".49" cy="32.55" r="2.8"/><circle cx="3.92" cy="-1.72" r="2.8"/><circle cx="-.48" cy="-10.6" r="2.8"/></g>
+</g>
+<g fill="none" stroke="#8aa9aa">
+ <path d="M48 92V43l-6 12m6-12 6 12M33 521h80m-80-4v8m80-8v8"/>
+ <path d="M369 179L424 194h66M458 69h19M284 247h60l12 20h44M342 310H400M195 297H143M215 448h-65"/>
+ <path d="M234 352l-43 36h-38M261 364l73 31h35M274 462l88-25h23M277 517l77-26h31M270 531h115" stroke="#caa478"/>
+</g>
+<text x="270" y="121" text-anchor="middle">坐佛与莲台</text>
+<text x="270" y="144" text-anchor="middle" class="r">Z 187.77 m</text>
+<text x="430" y="189">六重天殿</text><text x="480" y="74">浮图</text>
+<text x="407" y="272">九孔桥</text><text x="407" y="315">礼佛坪</text>
+<text x="71" y="302">苍龙照壁</text><text x="70" y="453">两翼崖阁</text>
+<text x="68" y="393">04　龙壁</text><text x="376" y="400">05　金身</text><text x="391" y="442">03　供案</text>
+<text x="391" y="496">02　崖楼</text><text x="391" y="536">01　雪径</text>
+<text x="40" y="110" class="r">+Y</text><text x="58" y="542" class="r">50 m</text>
+</svg>
+<div><span class="sup">01–05　/　机位与集合</span><p class="meta">金线标记镜头轨迹，圆点标记起点。各镜头之间有剪切。示意图按工程平面坐标绘制，隐去地形与小构件。竖向高度以工程零点为基准。</p>
+<dl>
+<dt>01　雪径　·　1–120 帧</dt><dd>从伞下起镜，抬头看崖壁间的山门。可在简模预演开头查看。</dd>
+<dt><a href="#shot192">02　崖楼</a>　·　121–264 帧</dt><dd>集合 19–20 包含雪寺正楼、悬挑栈阁、折返楼梯与跨楼桥。</dd>
+<dt>03　供案　·　265–360 帧</dt><dd>近距离横移，供案与香炉位于下院。精模物件沿用雪寺工程。</dd>
+<dt><a href="#shot432">04　龙壁</a>　·　361–528 帧</dt><dd>集合 26–28 可分别调整卷轴形山墙、龙与供灯。镜头沿礼佛坪西侧向右前方移动。</dd>
+<dt><a href="#shot621">05　金身</a>　·　529–720 帧</dt><dd>集合 21–25 为桥、殿、塔、金身与光轮。集合 29–30 控制云和光尘。</dd>
+</dl></div></div></details>
+<section id="shot621"><span class="sup">01　/　FRAME 0621　·　25.83 s</span><h2>云上金身</h2><p>六重殿宇托起莲台。借近处灯树与远处八角塔的尺寸差，让观者从人的高度见到整尊坐佛。</p><input type="radio" class="a" name="set0" id="key0a" checked><label for="key0a">天宫精修</label><input type="radio" class="d" name="set0" id="key0d" ><label for="key0d">天宫初版</label><input type="radio" class="b" name="set0" id="key0b" ><label for="key0b">原片</label><input type="radio" class="c" name="set0" id="key0c" ><label for="key0c">前版 R4</label><figure class="a"><a href="review/Refined/F0621.png"><img alt="云上金身 · 天宫精修" src="review/Refined/F0621.png"></a><figcaption>天宫精修 · Cycles 预览</figcaption></figure><figure class="d"><a href="review/Court/F0621.png"><img alt="云上金身 · 天宫初版" src="review/Court/F0621.png"></a><figcaption>天宫初版 · Cycles 预览</figcaption></figure><figure class="b"><a href="reference/c05.jpg"><img alt="云上金身 · 原片" src="reference/c05.jpg"></a><figcaption>原片约 18.03 秒 · 构图参考</figcaption></figure><figure class="c"><a href="../review/R4/F0702.png"><img alt="云上金身 · 前版 R4" src="../review/R4/F0702.png"></a><figcaption>R4 · 同题材的前版机位</figcaption></figure></section><section id="shot432"><span class="sup">02　/　FRAME 0432　·　17.96 s</span><h2>苍龙照壁</h2><p>将原片中展开的巨幅画壁转成一面弯曲的山墙。龙首、须髯与角枝伸出墙面，移镜时与远处宫阙产生视差。</p><input type="radio" class="a" name="set1" id="key1a" checked><label for="key1a">天宫精修</label><input type="radio" class="d" name="set1" id="key1d" ><label for="key1d">天宫初版</label><input type="radio" class="b" name="set1" id="key1b" ><label for="key1b">原片</label><figure class="a"><a href="review/Refined/F0432.png"><img alt="苍龙照壁 · 天宫精修" src="review/Refined/F0432.png"></a><figcaption>天宫精修 · Cycles 预览</figcaption></figure><figure class="d"><a href="review/Court/F0432.png"><img alt="苍龙照壁 · 天宫初版" src="review/Court/F0432.png"></a><figcaption>天宫初版 · Cycles 预览</figcaption></figure><figure class="b"><a href="reference/c03.jpg"><img alt="苍龙照壁 · 原片" src="reference/c03.jpg"></a><figcaption>原片约 15.33 秒 · 构图参考</figcaption></figure></section><section id="shot192"><span class="sup">03　/　FRAME 0192　·　7.96 s</span><h2>崖间重阁</h2><p>从雪阶向上看，前后错开的重檐、崖阁和栈梯将视线引向高处。</p><input type="radio" class="a" name="set2" id="key2a" checked><label for="key2a">天宫初版</label><input type="radio" class="b" name="set2" id="key2b" ><label for="key2b">原片</label><input type="radio" class="c" name="set2" id="key2c" ><label for="key2c">前版 R4</label><figure class="a"><a href="review/Court/F0192.png"><img alt="崖间重阁 · 天宫初版" src="review/Court/F0192.png"></a><figcaption>天宫初版 · Cycles 预览</figcaption></figure><figure class="b"><a href="reference/c08.jpg"><img alt="崖间重阁 · 原片" src="reference/c08.jpg"></a><figcaption>原片约 26.53 秒 · 构图参考</figcaption></figure><figure class="c"><a href="../review/R4/F0064.png"><img alt="崖间重阁 · 前版 R4" src="../review/R4/F0064.png"></a><figcaption>R4 · 同题材的前版机位</figcaption></figure></section><footer><p>原片时间与工程帧号独立。山寺、礼佛坪、桥、天殿与巨佛共用一个三维场景。人物、幻术和卷轴展开的动态效果未复现。</p></footer></main></html>
