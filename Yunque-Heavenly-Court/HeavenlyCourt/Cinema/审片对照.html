@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云阙 · 霁光 | 同机位审片</title>
+<style>
+:root{color-scheme:dark;--ink:#efe8dc;--gold:#dfb67b;--muted:#aaa99f;--rule:#343c3c}
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(14px,3vw,46px);max-width:1420px;background:#101719;color:var(--ink);font:16px/1.65 system-ui,"Noto Sans CJK SC",sans-serif}
+header,nav,footer,.bar,.scale{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+header{border-bottom:1px solid var(--rule);padding-bottom:20px}
+h1{font:400 clamp(28px,4vw,54px)/1.22 serif;letter-spacing:.1em;margin:5px 0}
+h2{font-size:18px;font-weight:450;margin:0}
+small,.meta,footer{font-size:13px;letter-spacing:.08em;color:var(--muted)}
+small,a{color:var(--gold)}
+a{text-underline-offset:5px}
+nav{margin:18px 0}
+button,select{font:inherit;border:1px solid var(--rule);background:#172022;color:var(--ink);padding:7px 14px;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:#d6ae76;color:#111a1b}
+button:hover,select:hover{border-color:var(--gold)}
+figure{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+img{width:100%;position:absolute;display:block;inset:0;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+#edge{position:absolute;height:100%;top:0;left:var(--at);border-left:1px solid #ffedc8;pointer-events:none}
+input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--gold);cursor:ew-resize}
+.scale{font-size:14px;color:var(--gold)}
+article{margin:24px 0;border-block:1px solid var(--rule);padding:16px 0}
+p{margin:.35em 0;color:#cccac1;max-width:70em}
+footer{justify-content:start;gap:20px}
+@media (max-width:680px){button,select{font-size:14px;padding:6px 8px} .bar{gap:6px}nav{gap:9px}}
+</style>
+<header><div><small>云阙　/　天宫审片</small><h1>霁光</h1></div>
+<div class="meta">CYCLES　·　AgX　 /　1280 × 720<br>第 4、5 镜　/　同机位静帧对照</div></header>
+<nav><div class="bar"><button data-f="0432">0432　苍龙照壁</button><button data-f="0621">0621　须弥金身</button></div>
+<div class="bar"><label>左 <select id="before"></select></label><label>右 <select id="after"></select></label></div></nav>
+<figure id="plate" style="--at:38%"><img id="right" alt="右侧审片图"><img id="left" alt="左侧审片图"><i id="edge"></i></figure>
+<input type="range" value="38" id="mix" aria-label="左右分界线">
+<div class="scale"><a id="lurl">左图</a><span class="meta">拖动分界线</span><a id="rurl">右图</a></div>
+<article><h2 id="heading"></h2><p id="body"></p><a id="ref">查看对应原片画面</a></article>
+<footer><a href="README.md">交付说明</a><a href="盲审与改进.md">独立盲审与改进</a><a href="接手与镜头分析.md">镜头分析</a><a href="../天宫对照.html">历史审片</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const rounds=[["天宫初版", "../review/Court"], ["天宫精修", "../review/Refined"], ["霁光 R1", "review/R1"], ["霁光 R2", "review/R2"]];
+let shot='0621';
+const caption={
+'0432':['苍龙照壁　19.2 mm　ƒ/6.3','检查左侧的眼眶、鼻翼与龙须。沿下颌向右可看莲台底部、承重环与顶层屋檐的关系。','c03'],
+'0621':['须弥金身　15.9 mm　ƒ/7.1','观察近处灯盏与塔楼之间的反差。沿中轴从桥头看向殿廊、仰莲、袍褶与天光。','c05']};
+for(const name of ['before','after'])for(const [label,dir] of rounds)$(name).add(new Option(label,dir));
+$('before').selectedIndex=1;$('after').selectedIndex=rounds.length-1;
+function update(){
+ for(const [sel,im,url] of [['before','left','lurl'],['after','right','rurl']]){
+    const s=$(sel),src=s.value+'/F'+shot+'.png';
+    $(im).src=$(url).href=src;$(url).textContent=s.selectedOptions[0].text+' ↗';
+ }
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===shot));
+ const [head,copy,ref]=caption[shot];
+ $('heading').textContent=head;$('body').textContent=copy;$('ref').href='../reference/'+ref+'.jpg';
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{shot=b.dataset.f;update()});
+$('before').onchange=$('after').onchange=update;
+const slide=()=>$('plate').style.setProperty('--at',$('mix').value+'%');
+$('mix').oninput=slide;
+$('plate').onpointerdown=e=>{$('plate').setPointerCapture(e.pointerId);move(e)};
+$('plate').onpointermove=e=>{if($('plate').hasPointerCapture(e.pointerId))move(e)};
+function move(e){const box=$('plate').getBoundingClientRect();$('mix').value=100*(e.clientX-box.left)/box.width;slide()}
+update();
+</script>
+</html>
