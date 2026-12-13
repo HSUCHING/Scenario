@@ -34,3 +34,7 @@ blender -b -noaudio --factory-startup -t 4 --log 'render,cycles' --log-level inf
 [静帧脚本](src/stills.py) 按 OptiX、CUDA、HIP、oneAPI、Metal、CPU 的顺序选择可用设备。当前 Linux 环境没有独立 GPU，使用 CPU 4 线程、内存上限 16 GiB。在内存中暂时关闭下院 03 至 20 组以控制开销，金身细分保持 1 级，雾体最大 88 步，步长倍率 7.2，最大反弹 4 次，启用 OpenImageDenoise。该临时设置会影响画面中的间接光与反射。审片仅针对上院。检验构图和造型时应注意样本数、取景及降噪的影响。
 
 需要离线比较时，在下载完整项目后进入 Cinema 执行 `python Crest/src/compare.py /tmp/zhongshan.html`，使用浏览器打开生成的单文件即可。
+
+### 序列核查
+
+从 R5 开始，回读脚本还对两组鹤逐只在镜头前段抽查一秒的局部形变，避免只测到滑翔片段。可运行 `python Crest/src/flightcheck.py 5` 对 720 帧检查显隐，在每只鹤身上固定五个采样顶点，依次追踪尾根、腿尾、喙、左右翼的帧间连线。飞鹤和体积从静态碰撞目标中剔除。报告记录相交线段、帧和命中对象，不等价于完整的连续体碰撞求解。图像中的可见性仍取决于取景方向和遮挡。R4 的两帧上限 12 采样，R5 上限 16 采样。

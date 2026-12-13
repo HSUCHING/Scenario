@@ -64,7 +64,24 @@ def vertices():
 v1=vertices()
 s.frame_set(425)
 report['wing_displacement_m']=round(max((a-b).length for a,b in zip(v1,vertices())),3)
-assert report['wing_displacement_m']>.1
+# The first bird can glide through 418–425. Also test all 12 birds over
+# a full second, separately in each shot, in object space (no flight translation).
+if r>=5:
+    peaks={}
+    for initial in (380,549):
+        s.frame_set(initial)
+        for ob in [b for b in flock.objects if not b.hide_render]:
+            s.frame_set(initial)
+            v1=vertices()
+            peak=0
+            for f in range(initial+2,initial+25,2):
+                s.frame_set(f)
+                peak=max(peak,max((a-b).length for a,b in zip(v1,vertices())))
+            peaks[ob.name]=round(peak,4)
+    assert len(peaks)==12 and min(peaks.values())>.1
+    report['peak_local_deformation_m']=peaks
+else:
+    assert report['wing_displacement_m']>.1
 report['architecture']={}
 for o in s.objects:
     if o.type=='MESH' and o.users_collection[0].name[:2].isdigit() and int(o.users_collection[0].name[:2])>=39:

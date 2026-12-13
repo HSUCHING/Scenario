@@ -1,0 +1,554 @@
+{
+  "frames_checked": 720,
+  "traces": 10860,
+  "hits": [
+    [
+      361,
+      "掠壁 · 2",
+      3,
+      "mountainside"
+    ],
+    [
+      367,
+      "掠壁 · 3",
+      2,
+      "mountainside"
+    ],
+    [
+      368,
+      "掠壁 · 3",
+      4,
+      "mountainside"
+    ],
+    [
+      371,
+      "掠壁 · 3",
+      0,
+      "mountainside"
+    ],
+    [
+      371,
+      "掠壁 · 3",
+      3,
+      "mountainside"
+    ],
+    [
+      373,
+      "掠壁 · 3",
+      1,
+      "mountainside"
+    ],
+    [
+      373,
+      "掠壁 · 3",
+      2,
+      "mountainside"
+    ],
+    [
+      375,
+      "掠壁 · 3",
+      4,
+      "mountainside"
+    ],
+    [
+      376,
+      "掠壁 · 3",
+      3,
+      "mountainside"
+    ],
+    [
+      377,
+      "掠壁 · 3",
+      0,
+      "mountainside"
+    ],
+    [
+      378,
+      "掠壁 · 3",
+      1,
+      "mountainside"
+    ],
+    [
+      365,
+      "掠壁 · 4",
+      2,
+      "mountainside"
+    ],
+    [
+      365,
+      "掠壁 · 4",
+      4,
+      "mountainside"
+    ],
+    [
+      367,
+      "掠壁 · 4",
+      0,
+      "mountainside"
+    ],
+    [
+      367,
+      "掠壁 · 4",
+      4,
+      "mountainside"
+    ],
+    [
+      368,
+      "掠壁 · 4",
+      4,
+      "mountainside"
+    ],
+    [
+      369,
+      "掠壁 · 4",
+      1,
+      "mountainside"
+    ],
+    [
+      369,
+      "掠壁 · 4",
+      2,
+      "mountainside"
+    ],
+    [
+      369,
+      "掠壁 · 4",
+      4,
+      "mountainside"
+    ],
+    [
+      370,
+      "掠壁 · 4",
+      2,
+      "mountainside"
+    ],
+    [
+      370,
+      "掠壁 · 4",
+      3,
+      "mountainside"
+    ],
+    [
+      370,
+      "掠壁 · 4",
+      4,
+      "mountainside"
+    ],
+    [
+      371,
+      "掠壁 · 4",
+      2,
+      "mountainside"
+    ],
+    [
+      371,
+      "掠壁 · 4",
+      4,
+      "mountainside"
+    ],
+    [
+      372,
+      "掠壁 · 4",
+      0,
+      "mountainside"
+    ],
+    [
+      373,
+      "掠壁 · 4",
+      0,
+      "mountainside"
+    ],
+    [
+      373,
+      "掠壁 · 4",
+      1,
+      "mountainside"
+    ],
+    [
+      373,
+      "掠壁 · 4",
+      3,
+      "mountainside"
+    ],
+    [
+      374,
+      "掠壁 · 4",
+      0,
+      "mountainside"
+    ],
+    [
+      374,
+      "掠壁 · 4",
+      1,
+      "mountainside"
+    ],
+    [
+      374,
+      "掠壁 · 4",
+      3,
+      "mountainside"
+    ],
+    [
+      375,
+      "掠壁 · 4",
+      1,
+      "mountainside"
+    ],
+    [
+      375,
+      "掠壁 · 4",
+      3,
+      "mountainside"
+    ],
+    [
+      394,
+      "掠壁 · 4",
+      4,
+      "石青卷壁与如意云纹"
+    ],
+    [
+      395,
+      "掠壁 · 4",
+      4,
+      "石青卷壁与如意云纹"
+    ],
+    [
+      400,
+      "掠壁 · 4",
+      4,
+      "石青卷壁与如意云纹"
+    ],
+    [
+      374,
+      "掠壁 · 5",
+      2,
+      "mountainside"
+    ],
+    [
+      376,
+      "掠壁 · 5",
+      0,
+      "mountainside"
+    ],
+    [
+      376,
+      "掠壁 · 5",
+      1,
+      "mountainside"
+    ],
+    [
+      376,
+      "掠壁 · 5",
+      3,
+      "mountainside"
+    ],
+    [
+      377,
+      "掠壁 · 5",
+      1,
+      "mountainside"
+    ],
+    [
+      378,
+      "掠壁 · 5",
+      0,
+      "mountainside"
+    ],
+    [
+      379,
+      "掠壁 · 5",
+      0,
+      "mountainside"
+    ],
+    [
+      379,
+      "掠壁 · 5",
+      4,
+      "mountainside"
+    ],
+    [
+      380,
+      "掠壁 · 5",
+      1,
+      "mountainside"
+    ],
+    [
+      381,
+      "掠壁 · 5",
+      2,
+      "mountainside"
+    ],
+    [
+      382,
+      "掠壁 · 5",
+      3,
+      "mountainside"
+    ],
+    [
+      382,
+      "掠壁 · 5",
+      4,
+      "mountainside"
+    ],
+    [
+      383,
+      "掠壁 · 5",
+      0,
+      "mountainside"
+    ],
+    [
+      384,
+      "掠壁 · 5",
+      1,
+      "mountainside"
+    ],
+    [
+      529,
+      "归云 · 5",
+      3,
+      "drone_rock_01"
+    ],
+    [
+      530,
+      "归云 · 5",
+      4,
+      "drone_rock_01"
+    ],
+    [
+      531,
+      "归云 · 5",
+      0,
+      "drone_rock_01"
+    ],
+    [
+      532,
+      "归云 · 5",
+      1,
+      "drone_rock_01"
+    ],
+    [
+      534,
+      "归云 · 5",
+      2,
+      "drone_rock_01"
+    ],
+    [
+      536,
+      "归云 · 5",
+      2,
+      "drone_rock_01"
+    ],
+    [
+      536,
+      "归云 · 5",
+      3,
+      "drone_rock_01"
+    ],
+    [
+      537,
+      "归云 · 5",
+      0,
+      "drone_rock_01"
+    ],
+    [
+      537,
+      "归云 · 5",
+      4,
+      "drone_rock_01"
+    ],
+    [
+      538,
+      "归云 · 5",
+      0,
+      "drone_rock_01"
+    ],
+    [
+      538,
+      "归云 · 5",
+      1,
+      "drone_rock_01"
+    ],
+    [
+      538,
+      "归云 · 5",
+      2,
+      "drone_rock_01"
+    ],
+    [
+      538,
+      "归云 · 5",
+      4,
+      "drone_rock_01"
+    ],
+    [
+      539,
+      "归云 · 5",
+      0,
+      "drone_rock_01"
+    ],
+    [
+      539,
+      "归云 · 5",
+      1,
+      "drone_rock_01"
+    ],
+    [
+      539,
+      "归云 · 5",
+      4,
+      "drone_rock_01"
+    ],
+    [
+      540,
+      "归云 · 5",
+      0,
+      "drone_rock_01"
+    ],
+    [
+      540,
+      "归云 · 5",
+      1,
+      "drone_rock_01"
+    ],
+    [
+      540,
+      "归云 · 5",
+      2,
+      "drone_rock_01"
+    ],
+    [
+      540,
+      "归云 · 5",
+      3,
+      "drone_rock_01"
+    ],
+    [
+      540,
+      "归云 · 5",
+      4,
+      "drone_rock_01"
+    ],
+    [
+      541,
+      "归云 · 5",
+      0,
+      "drone_rock_01"
+    ],
+    [
+      541,
+      "归云 · 5",
+      1,
+      "drone_rock_01"
+    ],
+    [
+      541,
+      "归云 · 5",
+      3,
+      "drone_rock_01"
+    ],
+    [
+      542,
+      "归云 · 5",
+      0,
+      "drone_rock_01"
+    ],
+    [
+      542,
+      "归云 · 5",
+      1,
+      "drone_rock_01"
+    ],
+    [
+      542,
+      "归云 · 5",
+      3,
+      "drone_rock_01"
+    ],
+    [
+      542,
+      "归云 · 5",
+      4,
+      "drone_rock_01"
+    ],
+    [
+      543,
+      "归云 · 5",
+      1,
+      "drone_rock_01"
+    ]
+  ],
+  "birds": {
+    "掠壁 · 1": {
+      "start": 361,
+      "end": 528,
+      "tail_track_m": 94.79,
+      "min_camera_m": 18.09
+    },
+    "掠壁 · 2": {
+      "start": 361,
+      "end": 528,
+      "tail_track_m": 103.86,
+      "min_camera_m": 21.78
+    },
+    "掠壁 · 3": {
+      "start": 361,
+      "end": 528,
+      "tail_track_m": 84.95,
+      "min_camera_m": 15.09
+    },
+    "掠壁 · 4": {
+      "start": 361,
+      "end": 528,
+      "tail_track_m": 109.17,
+      "min_camera_m": 21.36
+    },
+    "掠壁 · 5": {
+      "start": 361,
+      "end": 528,
+      "tail_track_m": 91.5,
+      "min_camera_m": 19.06
+    },
+    "归云 · 1": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 95.97,
+      "min_camera_m": 38.17
+    },
+    "归云 · 2": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 103.35,
+      "min_camera_m": 40.87
+    },
+    "归云 · 3": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 88.66,
+      "min_camera_m": 33.91
+    },
+    "归云 · 4": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 113.65,
+      "min_camera_m": 47.45
+    },
+    "归云 · 5": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 83.58,
+      "min_camera_m": 31.8
+    },
+    "归云 · 6": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 121.04,
+      "min_camera_m": 49.11
+    },
+    "归云 · 7": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 125.79,
+      "min_camera_m": 53.04
+    }
+  }
+}
