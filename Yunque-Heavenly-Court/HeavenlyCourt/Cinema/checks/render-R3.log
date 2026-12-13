@@ -1,0 +1,16 @@
+Device CPU [('CPU', 'AMD EPYC 9V74 80-Core Processor')]
+RENDER 432 04   苍龙照壁 16
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+00:11.077  cycles           | System memory statistics after full device sync:
+                            |   Peak: 2,160,964,872 (2.01G)
+00:23.402  cycles           | System memory statistics after full device sync:
+                            |   Peak: 2,160,964,872 (2.01G)
+03:04.159  cycles           | Total render time: 178.897
+03:04.345  render           | Saved: 'review/R3/F0432.png'
+COMPLETED 432 179.519
+RENDER 621 05   须弥金身 16
+03:06.227  cycles           | System memory statistics after full device sync:
+                            |   Peak: 2,267,893,296 (2.11G)
+05:26.088  cycles           | Total render time: 141.699
+05:26.197  render           | Saved: 'review/R3/F0621.png'
+COMPLETED 621 141.841

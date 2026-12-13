@@ -1,0 +1,32 @@
+{
+  "verified": true,
+  "origin": "云阙_天宫精修.blend",
+  "revision": 3,
+  "isolated_environment": true,
+  "rendered": false,
+  "compared_fields": [
+    "blender",
+    "counts",
+    "engine",
+    "external",
+    "frames_checked",
+    "geometry",
+    "libraries",
+    "packed",
+    "project",
+    "rays",
+    "resolution",
+    "saved_frame",
+    "shots",
+    "shutter",
+    "stats",
+    "timeline",
+    "transform"
+  ],
+  "excluded": [
+    "size",
+    "sha256",
+    "memory usage"
+  ],
+  "method": "scripts/build.py 3 + scripts/audit.py 3, structural report comparison only"
+}

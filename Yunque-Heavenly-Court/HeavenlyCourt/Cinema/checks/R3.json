@@ -1,0 +1,193 @@
+{
+  "project": "云阙_霁光_R3.blend",
+  "sha256": "8052a6aa98f8b02de19946ad77ff19411139a115ad97738ac5490aebd4adddbb",
+  "size": 378411866,
+  "blender": "5.3.1",
+  "saved_frame": 621,
+  "engine": "CYCLES",
+  "transform": "AgX",
+  "resolution": [
+    1920,
+    1080,
+    100
+  ],
+  "timeline": [
+    1,
+    720,
+    24.0
+  ],
+  "shutter": 0.47999998927116394,
+  "packed": 31,
+  "external": [],
+  "libraries": [],
+  "counts": {
+    "LIGHT": 77,
+    "MESH": 397,
+    "CAMERA": 5
+  },
+  "stats": "Scene Collection | 金书 • 寺   雲   棲 | Verts:12,520,130 | Faces:11,851,413 | Tris:21,197,242 | Objects:1/479 | Duration: 00:30+00 (Frame 621/720) | Memory: 1.19 GiB | 5.3.1",
+  "shots": [
+    {
+      "frame": 1,
+      "camera": "01   雪路初见",
+      "lens": 23.0,
+      "fstop": 4.5,
+      "min_m": 2.007,
+      "at_frame": 73,
+      "hit": "四十骨 · 搁落的油纸伞"
+    },
+    {
+      "frame": 121,
+      "camera": "02   入云栈",
+      "lens": 19.2,
+      "fstop": 6.3,
+      "min_m": 5.301,
+      "at_frame": 166,
+      "hit": "雪松 • 8.4 m.001"
+    },
+    {
+      "frame": 265,
+      "camera": "03   一炷香",
+      "lens": 50.0,
+      "fstop": 3.5,
+      "min_m": 1.993,
+      "at_frame": 322,
+      "hit": "榫卯供案"
+    },
+    {
+      "frame": 361,
+      "camera": "04   苍龙照壁",
+      "lens": 18.5,
+      "fstop": 6.3,
+      "min_m": 6.766,
+      "at_frame": 528,
+      "hit": "长明灯树 · 外阵 -1"
+    },
+    {
+      "frame": 529,
+      "camera": "05   须弥金身",
+      "lens": 15.9,
+      "fstop": 7.1,
+      "min_m": 10.274,
+      "at_frame": 662,
+      "hit": "灯阵 -1 · 1"
+    }
+  ],
+  "geometry": {
+    "云上坐佛 · CMA 1973.85.a": {
+      "bounds": [
+        [
+          -39.805,
+          210.435,
+          94.187
+        ],
+        [
+          39.238,
+          273.163,
+          187.771
+        ]
+      ]
+    },
+    "螭吻 • 頜骨、鼻翼、眶緣": {
+      "bounds": [
+        [
+          -39.627,
+          143.96,
+          41.483
+        ],
+        [
+          -24.671,
+          152.303,
+          53.523
+        ]
+      ],
+      "boundary_edges": 0,
+      "nonmanifold": 0,
+      "signed_volume": 413.29
+    },
+    "金剛座 • 穿樓石心、環柱與托檐": {
+      "bounds": [
+        [
+          -37.45,
+          205.55,
+          17.27
+        ],
+        [
+          37.45,
+          280.45,
+          94.65
+        ]
+      ]
+    },
+    "翻瓣 • 1": {
+      "bounds": [
+        [
+          -35.48,
+          207.67,
+          76.548
+        ],
+        [
+          35.661,
+          278.348,
+          81.683
+        ]
+      ],
+      "boundary_edges": 0,
+      "nonmanifold": 0,
+      "signed_volume": 539.82
+    },
+    "翻瓣 • 2": {
+      "bounds": [
+        [
+          -40.306,
+          202.84,
+          78.982
+        ],
+        [
+          40.629,
+          283.271,
+          86.926
+        ]
+      ],
+      "boundary_edges": 0,
+      "nonmanifold": 0,
+      "signed_volume": 1309.57
+    },
+    "翻瓣 • 3": {
+      "bounds": [
+        [
+          -43.142,
+          199.971,
+          82.262
+        ],
+        [
+          43.811,
+          286.186,
+          92.621
+        ]
+      ],
+      "boundary_edges": 0,
+      "nonmanifold": 0,
+      "signed_volume": 1819.45
+    },
+    "翻瓣 • 4": {
+      "bounds": [
+        [
+          -43.092,
+          200.705,
+          86.922
+        ],
+        [
+          42.029,
+          285.517,
+          96.663
+        ]
+      ],
+      "boundary_edges": 0,
+      "nonmanifold": 0,
+      "signed_volume": 1662.8
+    }
+  },
+  "frames_checked": 720,
+  "rays": 3600
+}

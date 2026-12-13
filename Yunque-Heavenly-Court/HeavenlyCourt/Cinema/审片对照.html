@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>云阙 · 霁光 | 同机位审片</title>
+<title>云阙 · 霁光 | 逐轮审片</title>
 <style>
 :root{color-scheme:dark;--ink:#efe8dc;--gold:#dfb67b;--muted:#aaa99f;--rule:#343c3c}
 *{box-sizing:border-box}
@@ -22,7 +22,7 @@ figure{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;background:#
 img{width:100%;position:absolute;display:block;inset:0;pointer-events:none}
 #left{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
 #edge{position:absolute;height:100%;top:0;left:var(--at);border-left:1px solid #ffedc8;pointer-events:none}
-input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--gold);cursor:ew-resize}
+figure{touch-action:pan-y;cursor:ew-resize}input[type=range]{width:100%;margin:10px 0 0;accent-color:var(--gold);cursor:ew-resize}
 .scale{font-size:14px;color:var(--gold)}
 article{margin:24px 0;border-block:1px solid var(--rule);padding:16px 0}
 p{margin:.35em 0;color:#cccac1;max-width:70em}
@@ -30,7 +30,7 @@ footer{justify-content:start;gap:20px}
 @media (max-width:680px){button,select{font-size:14px;padding:6px 8px} .bar{gap:6px}nav{gap:9px}}
 </style>
 <header><div><small>云阙　/　天宫审片</small><h1>霁光</h1></div>
-<div class="meta">CYCLES　·　AgX　 /　1280 × 720<br>第 4、5 镜　/　同机位静帧对照</div></header>
+<div class="meta">CYCLES　·　AgX　 /　1280 × 720<br>第 4、5 镜　/　逐轮静帧对照</div></header>
 <nav><div class="bar"><button data-f="0432">0432　苍龙照壁</button><button data-f="0621">0621　须弥金身</button></div>
 <div class="bar"><label>左 <select id="before"></select></label><label>右 <select id="after"></select></label></div></nav>
 <figure id="plate" style="--at:38%"><img id="right" alt="右侧审片图"><img id="left" alt="左侧审片图"><i id="edge"></i></figure>
@@ -40,10 +40,10 @@ footer{justify-content:start;gap:20px}
 <footer><a href="README.md">交付说明</a><a href="盲审与改进.md">独立盲审与改进</a><a href="接手与镜头分析.md">镜头分析</a><a href="../天宫对照.html">历史审片</a></footer>
 <script>
 const $=id=>document.getElementById(id);
-const rounds=[["天宫初版", "../review/Court"], ["天宫精修", "../review/Refined"], ["霁光 R1", "review/R1"], ["霁光 R2", "review/R2"]];
+const rounds=[["天宫初版", "../review/Court"], ["天宫精修", "../review/Refined"], ["霁光 R1", "review/R1"], ["霁光 R2", "review/R2"], ["霁光 R3", "review/R3"]];
 let shot='0621';
 const caption={
-'0432':['苍龙照壁　19.2 mm　ƒ/6.3','检查左侧的眼眶、鼻翼与龙须。沿下颌向右可看莲台底部、承重环与顶层屋檐的关系。','c03'],
+'0432':['苍龙照壁　ƒ/6.3','本镜早期使用 19.2 mm，霁光 R3 改为 18.5 mm 并上移取景。检查左侧的眼眶、鼻翼与龙须。沿下颌向右可看莲台底部、承重环与顶层屋檐的关系。','c03'],
 '0621':['须弥金身　15.9 mm　ƒ/7.1','观察近处灯盏与塔楼之间的反差。沿中轴从桥头看向殿廊、仰莲、袍褶与天光。','c05']};
 for(const name of ['before','after'])for(const [label,dir] of rounds)$(name).add(new Option(label,dir));
 $('before').selectedIndex=1;$('after').selectedIndex=rounds.length-1;
