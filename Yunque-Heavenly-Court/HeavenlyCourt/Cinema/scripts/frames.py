@@ -31,9 +31,9 @@ sc.render.image_settings.color_mode='RGB'
 sc.render.image_settings.color_depth='8'
 sc.render.threads_mode='FIXED'
 sc.render.threads=4
-sc.cycles.samples=10
+sc.cycles.samples=10 if rev==1 else 16
 sc.cycles.use_adaptive_sampling=True
-sc.cycles.adaptive_threshold=.077
+sc.cycles.adaptive_threshold=.077 if rev==1 else .058
 sc.cycles.adaptive_min_samples=4
 sc.cycles.max_bounces=4
 sc.cycles.volume_step_rate=6.4
