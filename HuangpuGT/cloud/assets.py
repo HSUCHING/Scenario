@@ -29,6 +29,15 @@ def read_model(name):
             require(view.get("byteOffset", 0) + view["byteLength"] <= packed, name + " buffer bounds")
     triangles = sum(data["accessors"][piece["indices"]]["count"] // 3
                     for mesh in data["meshes"] for piece in mesh["primitives"])
+    if name == "Driver.glb":
+        images = {i["name"] for i in data["images"]}
+        require(all(any(term in name for name in images) for term in ("skin", "chestnut", "iris")), "portrait textures")
+        head = next(m for m in data["meshes"] if m["name"] == "DriverHead")
+        require(head["extras"]["targetNames"] == ["Blink"], "eye animation")
+        require(all("TEXCOORD_0" in p["attributes"] for m in data["meshes"] for p in m["primitives"]), "driver UV")
+        arms = next(m for m in data["meshes"] if m["name"] == "DriverArms")
+        require(arms["extras"]["targetNames"] == ["SteerLeft", "SteerRight"], "hand morphs")
+        require(all(len(p["targets"]) == 2 for p in arms["primitives"]), "arm primitives")
     print(name, len(data["meshes"]), "meshes,", triangles, "triangles before instancing")
     return [node.get("name", "") for node in data["nodes"]]
 
@@ -43,7 +52,34 @@ def read_replay(name, columns):
     return rows
 
 
+def check_expansion():
+    for model in ("HSBC.glb", "Customs.glb"):
+        require(len(read_model(model)) > 0, model)
+    nodes = read_model("Driver.glb")
+    for part in ["DriverHead", "DriverBody", "DriverArms"]:
+        require(nodes.count(part) == 1, part)
+    music = [(ROOT / "game" / (name + ".ogg")).read_bytes() for name in ("Day", "Night")]
+    require(all(song.startswith(b"OggS") and b"vorbis" in song[:128] for song in music), "radio format")
+    require(music[0] != music[1], "duplicate tracks")
+    road = json.loads((ROOT / "game/yanan.json").read_text(encoding="utf-8"))
+    for direction, expected in (("west", 13580.59), ("east", 13613.78)):
+        line = road[direction]
+        steps = [math.dist(a, b) for a, b in zip(line, line[1:])]
+        require(all(3.9 < d < 4.1 for d in steps), direction + " discontinuity")
+        require(abs(sum(steps) - expected) < 0.1, direction + " scale")
+        sections = road[direction + "_segments"]
+        pos = 0
+        for section in sections:
+            require(pos == section["start"] < section["end"], direction + " segments")
+            pos = section["end"]
+        require(pos == len(line)-1, direction + " end")
+    plants = json.loads((ROOT / "game/avenues.json").read_text())
+    require(len(plants) > 0 and all(len(t) == 4 and all(map(math.isfinite, t)) for t in plants), "plant data")
+    print("PASS driver morphs, radio, two Yan'an carriageways and", len(plants), "roadside trees")
+
+
 def main():
+    check_expansion()
     car = read_model("car.glb")
     for node in ("Vantage", "WheelFL", "WheelFR", "WheelRL", "WheelRR", "Steering"):
         require(car.count(node) == 1, "missing or duplicate " + node)

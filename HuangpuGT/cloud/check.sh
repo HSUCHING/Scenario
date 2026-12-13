@@ -9,13 +9,18 @@ if [[ -z "$bin" || ! -x "$bin" ]]; then
   echo 'First run bash cloud/setup.sh' >&2
   exit 1
 fi
-mkdir -p review
+mkdir -p review .cache/test-home
+# Do not depend on a writable login directory or read a player's saved lap.
+export HOME="$root/.cache/test-home"
+export XDG_DATA_HOME="$HOME/.local/share" XDG_CONFIG_HOME="$HOME/.config" XDG_CACHE_HOME="$HOME/.cache"
 version=$("$bin" --version)
 echo "$version"
 [[ $version == 4.7.2.stable.* ]] || { echo 'Expected Godot 4.7.2 stable' >&2; exit 1; }
 "$bin" --headless --path game --import >review/import.log 2>&1 || { tail -80 review/import.log; exit 1; }
 "$bin" --headless --path game --quit-after 3 -- check 2>&1 | tee review/drive.log
-if grep -E 'SCRIPT ERROR|Parse Error|Failed to load|Failed loading|Error importing|Cannot open file' review/{import,drive}.log; then
+"$bin" --headless --path game --script ../cloud/tour_check.gd --quit-after 12 2>&1 | tee review/tour-check.log
+grep -q '^TOUR TEST shots 23 failures 0' review/tour-check.log
+if grep -E 'ERROR:|SCRIPT ERROR|Parse Error|Failed to load|Failed loading|Error importing|Cannot open file' review/{import,drive,tour-check}.log; then
   exit 1
 fi
 grep -Eq 'TEST [0-9]+ .*laps [1-9]' review/drive.log

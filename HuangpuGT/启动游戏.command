@@ -9,7 +9,6 @@ if [[ -z "$engine" ]]; then
     echo "需要 Godot 4.7，请用编辑器打开 game/project.godot。"
     exit 1
 fi
-if [[ ! -d game/.godot/imported || game/car.glb -nt game/car.glb.import || game/Bund.glb -nt game/Bund.glb.import ]]; then
-    "$engine" --headless --path game --import
-fi
+# Let Godot detect all changed resources, including linked maps and new GLBs.
+"$engine" --headless --path game --import
 exec "$engine" --path game --rendering-driver metal "$@"

@@ -1,0 +1,110 @@
+extends SceneTree
+## Run after --import. Deliberately keep the game in interactive mode for input tests.
+var game
+var failures:=0
+
+func _initialize():
+    call_deferred("check")
+
+func expect(ok:bool,description:String):
+    if not ok:
+        printerr("FAIL ",description)
+        failures+=1
+
+func key(code:int):
+    var e:=InputEventKey.new()
+    e.pressed=true
+    e.keycode=code
+    game._input(e)
+
+func check():
+    game=load("res://Main.tscn").instantiate()
+    root.add_child(game)
+    game.set_process(false)
+    expect(game.arms.get_blend_shape_count()==2 and game.left_hand>=0 and game.right_hand>=0,"driver hand rig")
+    game.update_scene(6.73)
+    expect(game.blink_shape>=0 and game.driver_head.get_blend_shape_value(game.blink_shape)>.99,"blink")
+    game.update_scene(6.88)
+    expect(game.driver_head.get_blend_shape_value(game.blink_shape)<.001,"open eyes")
+    expect(game.landmarks.replaced==26 and game.landmarks.shaders.size()>=30,"bund restorations")
+    key(KEY_C)
+    expect(not game.driver_head.visible and not game.driver_body.visible and game.arms.visible,"clear cockpit")
+    game.steer=.10
+    game.pose()
+    expect(game.arms.get_blend_shape_value(game.left_hand)>.99,"left lock")
+    game.steer=-.04
+    game.pose()
+    expect(is_equal_approx(game.arms.get_blend_shape_value(game.right_hand),.48),"right steering")
+    key(KEY_C)
+    expect(game.driver_head.visible,"driver visible")
+    key(KEY_T)
+    key(KEY_T)
+    game.update_radio(3)
+    expect(game.weather.night>.99 and game.radio[1].volume_linear>.5,"automatic night score")
+    key(KEY_B)
+    game.update_radio(3)
+    expect(game.radio[0].volume_linear>.5 and game.radio[1].volume_linear<.001,"change score")
+    key(KEY_M)
+    game.update_radio(3)
+    expect(game.radio[0].volume_linear<.001 and game.motor.volume_db< -70,"master mute")
+    key(KEY_M)
+    key(KEY_G)
+    key(KEY_G)
+    for j in 68:game._process(.10)
+    expect(game.weather.rain>.99 and game.weather.wet>.99 and game.weather.drops.visible,"rain and retention")
+    expect(game.weather.beams[0].visible and game.weather.lamps[0].visible,"headlights and street lights")
+    key(KEY_P)
+    var seconds:float=game.scene_time
+    game._process(.10)
+    expect(is_equal_approx(seconds,game.scene_time) and game.radio[0].stream_paused,"pause audio and weather")
+    key(KEY_P)
+    key(KEY_G)
+    for j in 30:game._process(.10)
+    expect(game.weather.rain<.01 and game.weather.wet>.55,"rain dries gradually")
+    key(KEY_Y)
+    var before:float=game.weather.calendar
+    game._process(.05)
+    expect(game.weather.calendar>before,"automatic clock")
+    key(KEY_Y)
+    print("PASS cabin, steering, audio, clock, lamps and precipitation checks, failures ",failures)
+    for i in [1,2]:
+        key(KEY_V)
+        expect(game.high and game.road_id==i and not game.bund.visible,"road selection")
+        var path=game.track
+        var target:float=13580.59 if i==1 else 13613.78
+        expect(absf(target-path.length)<.1,"route length")
+        var safe:=true
+        for j in path.points.size():
+            var d:float=path.stations[j]
+            var e:Vector2=path.limits(d)
+            var side:float=path.lane(d,1)
+            safe=safe and e.x+side>1.26 and e.y-side>1.26 and absf(path.curvature(d))<.035
+            safe=safe and path.pos(d,side,.006).is_finite() and is_finite(path.heading(d))
+        expect(safe,"lane clearance")
+        # Traverse the entire direction via the normal physics integrator.
+        game.testing=true
+        var steps:=0
+        while steps<50000 and not game.finished:
+            game.drive(1.0/60)
+            steps+=1
+        game.testing=false
+        expect(game.finished and game.speed==0 and game.laps==0,"open road finish")
+        print("ROAD ",i," length ",path.length," steps ",steps," finish ",game.meter," safe ",safe)
+        key(KEY_R)
+        expect(game.meter==28 and not game.finished,"highway reset")
+    key(KEY_V)
+    expect(game.road_id==0 and game.bund.visible and not game.freeway.visible,"return to Bund")
+    key(KEY_F8)
+    var shots:={}
+    for f in 2880:
+        game.demo_time=f/24.0
+        game._process(.00001)
+        shots[game.prev_shot]=true
+        if not game.camera.position.is_finite() or not game.vehicle.position.is_finite():
+            expect(false,"tour transforms")
+            break
+    expect(shots.size()==23 and game.weather.calendar>23.4,"complete tour")
+    key(KEY_F8)
+    expect(not game.long_demo and not game.high and game.speed==0,"exit tour")
+    print("TOUR TEST shots ",shots.size()," failures ",failures)
+    quit(1 if failures else 0)

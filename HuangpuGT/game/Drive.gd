@@ -58,16 +58,69 @@ var style_font := SystemFont.new()
 var digits := SystemFont.new()
 var distance_record := 0.0
 var prev_shot := -1
+var cut_age := 0.0
 var test_state := 0
 var rivals: Array[Node3D] = []
 var rivals_wheels := []
 var trace: FileAccess
 var views: FileAccess
 var probe: ReflectionProbe
+const Tour = preload("res://Tour.gd")
+var weather = preload("res://Weather.gd").new()
+var freeway
+var bund: Node3D
+var road_id := 0
+var high := false
+var track
+var driver_head: MeshInstance3D
+var driver_body: MeshInstance3D
+var blink_shape: int
+const BLINKS := [2.38, 6.66, 12.04, 15.71, 21.8, 25.02, 29.8]
+var arms: MeshInstance3D
+var left_hand := -1
+var right_hand := -1
+var cabin := false
+var radio: Array[AudioStreamPlayer] = []
+var station := 0
+var muted := false
+var weather_mode := 0
+var hour_mode := 1
+var target_rain := 0.0
+var landmarks = preload("res://Landmarks.gd").new()
+var saved_climate:=Vector3.ZERO
+var scene_time := 0.0
+var tour := "tour" in arg
+var cpu := "software" in arg
+var tour_fps := 24
+var last_frame := 0
+var picks := PackedInt32Array()
+var trip: FileAccess
+var timetable := [6.0,10.0,17.9,20.0,23.5]
+var dash: Label3D
+var last_speed := -1
+var finished := false
+var cycle := false
+var long_demo := false
 
 func _ready():
     var city: Node3D = load("res://Bund.glb").instantiate()
+    bund=city
     add_child(city)
+    if cpu:
+        RenderingServer.directional_shadow_atlas_set_size(1536,true)
+        get_viewport().msaa_3d=Viewport.MSAA_2X if "still" in arg else Viewport.MSAA_DISABLED
+    if tour:
+        capture=true
+        warmup=3
+        frame=int(arg[arg.find("tour")+1])
+        last_frame=int(arg[arg.find("tour")+2])
+        tour_fps=int(arg[arg.find("tour")+3])
+        if "pick" in arg:
+            for number in arg[arg.find("pick")+1].split(","):picks.append(int(number))
+            frame=picks[0]
+        out_path+="tour/" if "pick" in arg else "production/"
+        DirAccess.make_dir_recursive_absolute(out_path)
+        trip=FileAccess.open(out_path+"sound_%06d.csv"%frame,FileAccess.WRITE)
     for item in city.find_children("*","MeshInstance3D",true,false):
         var surf: StandardMaterial3D = item.get_active_material(0)
         if not surf: continue
@@ -80,7 +133,11 @@ func _ready():
             surf.roughness = 0.77
             item.visibility_range_end = 192.0
             item.visibility_range_end_margin = 12.0
-            item.lod_bias = 4.0
+            item.lod_bias = 0.8 if cpu else 4.0
+            if cpu:item.visibility_range_end=94.0
+        if "bark" in surf.resource_name.to_lower():
+            item.visibility_range_end=94.0 if cpu else 192.0
+            item.visibility_range_end_margin=12.0
         if surf.resource_name=="Tarmac":
             surf.albedo_color = Color(0.78,0.81,0.88)
             surf.roughness = 0.73
@@ -95,9 +152,6 @@ func _ready():
     env.background_mode = Environment.BG_SKY
     env.sky = Sky.new()
     var sky := ShaderMaterial.new()
-    sky.shader = Shader.new()
-    sky.shader.code = "shader_type sky; uniform sampler2D photo : source_color, filter_linear_mipmap, repeat_enable; void sky(){ vec3 pixel=textureLod(photo, SKY_COORDS, 0.0).rgb; COLOR=min(pixel,vec3(2.25))*1.21; }"
-    sky.set_shader_parameter("photo",load("res://day.hdr"))
     env.sky.sky_material = sky
     env.sky_rotation = Vector3(0,0.4,0)
     env.background_energy_multiplier = 1.15
@@ -114,7 +168,7 @@ func _ready():
     env.ssao_intensity = 2.0
     env.ssao_power = 1.25
     env.ssao_light_affect = 0.38
-    env.glow_enabled = true
+    env.glow_enabled = not cpu
     env.glow_intensity = 0.13
     env.glow_bloom = 0.055
     env.glow_hdr_threshold = 1.54
@@ -139,6 +193,9 @@ func _ready():
     sunshine.directional_shadow_split_1 = 0.08
     sunshine.directional_shadow_split_2 = 0.225
     sunshine.directional_shadow_split_3 = 0.54
+    if cpu:
+        sunshine.directional_shadow_mode=DirectionalLight3D.SHADOW_ORTHOGONAL
+        sunshine.directional_shadow_max_distance=41
     add_child(sunshine)
     sunshine.look_at(Vector3(-0.82,-0.99,-0.53))
     vehicle = load("res://car.glb").instantiate()
@@ -202,7 +259,18 @@ func _ready():
     probe.enable_shadows = true
     probe.box_projection = true
     probe.intensity = 0.74
+    probe.visible=not cpu
     add_child(probe)
+    add_child(motor)
+    setup_driver()
+    add_child(weather)
+    weather.configure(env,sunshine,city,vehicle,cpu)
+    city.add_child(landmarks)
+    if "baseline" not in arg:landmarks.build(city)
+    for i in 38:
+        for s in [-1,1]:weather.bund_points.append(point((i+.4)*LAP/38,s*8.69,7.52))
+    weather.add_glow(weather.lamp_root,weather.bund_points,Vector3(1.0,.62,.28),6.0)
+    weather.apply(timetable[hour_mode],0,0)
     probe.position = point(START,2,8.5)
     camera.near = 0.043
     camera.far = 1360
@@ -215,7 +283,10 @@ func _ready():
     layer.add_child(ui)
     ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     ui.draw.connect(paint_hud)
-    if capture:
+    if tour:
+        ui.visible=false
+        Tour.sample(self,frame/float(tour_fps))
+    elif capture:
         if "film" in arg:
             get_window().content_scale_size=Vector2i(2560,1440)
             get_window().content_scale_mode=Window.CONTENT_SCALE_MODE_VIEWPORT
@@ -236,16 +307,18 @@ func _ready():
         pose()
         view(1.0,true)
         if not testing:
+            setup_radio()
             var stream := AudioStreamGenerator.new()
             stream.mix_rate = 24000
             stream.buffer_length = 0.16
             motor.stream = stream
-            add_child(motor)
             motor.play()
             exhaust = motor.get_stream_playback()
+    if not tour:update_scene(0)
     print("STAGE ready. ",arg," wheels ",wheels.size()," / ",vehicle.name)
 
 func point(d: float,x: float=0,h: float=0) -> Vector3:
+    if high:return track.pos(d,x,h)
     d=fposmod(d,LAP)
     var s:=1.0
     if d>=HALF:
@@ -257,10 +330,12 @@ func point(d: float,x: float=0,h: float=0) -> Vector3:
     return Vector3(-RADIUS+s*(RADIUS+x)*cos(a),h,-s*(LENGTH/2+(RADIUS+x)*sin(a)))
 
 func angle(d: float) -> float:
+    if high:return track.heading(d)
     d=fposmod(d,LAP)
     return (PI if d>=HALF else 0.0)+clampf((fposmod(d,HALF)-LENGTH)/RADIUS,0,PI)
 
 func curve(d: float) -> float:
+    if high:return track.curvature(d)
     return 1.0/RADIUS if fposmod(d,HALF)>=LENGTH else 0.0
 
 func pose():
@@ -269,6 +344,9 @@ func pose():
     for i in 4:
         wheels[i].basis = Basis(Vector3.UP,steer if i<2 else 0.0)*Basis(Vector3.RIGHT,-spin)
     steering.basis = steering_base*Basis(Vector3.BACK,steer*6.0)
+    var hand_angle:=clampf(steer*12.0,-1,1)
+    arms.set_blend_shape_value(left_hand,maxf(0,hand_angle))
+    arms.set_blend_shape_value(right_hand,maxf(0,-hand_angle))
     if tail: tail.emission_energy_multiplier=5.1 if brake else 1.25
     if (probe.position-vehicle.position).length()>35.0:
         probe.position = point(meter+5,side,8.5)
@@ -277,17 +355,33 @@ func pose():
         var d: float = [119.0+time*15.7,89.0-time*10.0,493.0-time*12.5][i]
         var x: float = [5.35,-2.32,-5.32][i]
         var actor: Node3D = rivals[i]
+        if high:
+            # Cruise in adjoining lanes. In a cinematic take avoid crossing the camera.
+            var pace:float=[16.4,19.7,23.6][i]
+            var lead:float=[74.0,139.0,258.0][i]
+            d=START+lead+time*pace
+            if tour or long_demo:
+                d=meter+[41,85,139][i]+sin(time*.23+i)*14.0
+            x=track.lane(d,i%2)
+            if d>track.length-3:
+                actor.visible=false
+                continue
+        elif tour or long_demo:
+            if i==0:d=meter+48+12*sin(time*.2)
+            elif prev_shot in [20,21]:d=meter+[0,81,115][i]-(speed+13)*cut_age
+            else:d=meter+[0,179,218][i]-(speed+10)*cut_age
         actor.position=point(d,x,0.006)
         actor.visible=actor.position.distance_to(vehicle.position)<203
-        actor.rotation.y=angle(d)+(PI if i>0 else 0.0)
+        actor.rotation.y=angle(d)+(PI if i>0 and not high else 0.0)
         for wheel in rivals_wheels[i]:
             wheel.rotation.x=-absf(d-[119,89,493][i])/.351
-        if not capture and not demonstration and actor.visible and absf(wrapf(d-meter,-LAP/2,LAP/2))<4.52 and absf(side-x)<1.95:
+        if not capture and not demonstration and not long_demo and actor.visible and absf(d-meter if high else wrapf(d-meter,-LAP/2,LAP/2))<4.52 and absf(side-x)<1.95:
             speed=clampf(speed*0.68,0,8)
             side=clampf(x+(1.98 if side>x else -1.98),-6.34,6.34)
             flash=0.32
 
 func view(dt: float,snap: bool=false):
+    cockpit(cam_index==1)
     var a := angle(meter)+yaw*.64
     var body := vehicle.global_transform
     var where: Vector3
@@ -316,7 +410,10 @@ func view(dt: float,snap: bool=false):
 
 func restart():
     meter=START
-    side=2.2
+    side=track.lane(START,1) if high else 2.2
+    finished=false
+    if long_demo:weather.apply(saved_climate.x,saved_climate.y,saved_climate.z)
+    long_demo=false
     speed=0
     drive_time=0
     yaw=0
@@ -349,8 +446,29 @@ func _input(event):
             KEY_R:restart()
             KEY_P,KEY_ESCAPE:pause_drive=not pause_drive
             KEY_H:hide_ui=not hide_ui
-            KEY_M:motor.volume_db=0 if motor.volume_db<0 else -75
+            KEY_M:
+                muted=not muted
+                motor.volume_db=-80 if muted else 0
+            KEY_B:station=(station+1)%4
+            KEY_T:
+                cycle=false
+                hour_mode=(hour_mode+1)%timetable.size()
+                weather.apply(timetable[hour_mode],weather.rain,weather.wet)
+            KEY_Y:cycle=not cycle
+            KEY_G:
+                weather_mode=(weather_mode+1)%3
+                target_rain=[0.0,0.48,1.0][weather_mode]
+            KEY_V:
+                select_road((road_id+1)%3)
+                restart()
+            KEY_F8:
+                var was_playing=long_demo
+                if not was_playing:saved_climate=Vector3(weather.calendar,weather.rain,weather.wet)
+                select_road(0)
+                restart()
+                long_demo=not was_playing
             KEY_TAB:
+                select_road(0)
                 if demonstration: restart()
                 else:
                     restart()
@@ -364,6 +482,8 @@ func _input(event):
         rise=clampf(rise+event.relative.y*.012,-.44,3.55)
 
 func drive(dt: float):
+    if finished:return
+    var grip:float=1.0-.24*weather.wet
     var accel := Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)
     var slow := Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)
     var turn := float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))-float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))
@@ -380,8 +500,8 @@ func drive(dt: float):
     if drive_time>0 or accel or slow:
         drive_time+=dt
         timer+=dt
-    if hand:speed=move_toward(speed,0,dt*16)
-    elif slow:speed=move_toward(speed,-7.0,dt*(13.7 if speed>0 else 3.9))
+    if hand:speed=move_toward(speed,0,dt*16*grip)
+    elif slow:speed=move_toward(speed,-7.0,dt*grip*(13.7 if speed>0 else 3.9))
     elif accel:speed=move_toward(speed,55.0,dt*(8.45-absf(speed)*.114))
     else:speed=move_toward(speed,0.0,dt*(1.53+speed*speed*.0014))
     var force:=clampf(turn,-1,1)
@@ -390,22 +510,29 @@ func drive(dt: float):
     var target:=assist+force*(.43/(1+speed*speed*.0058))
     steer=move_toward(steer,target,dt*1.5)
     var rate:=speed*tan(steer)/wheelbase
-    var lateral:=clampf(rate*speed,-17.0,17.0)
+    var lateral:=clampf(rate*speed,-17.0*grip,17.0*grip)
     if absf(speed)>.1: rate=lateral/speed
     slip=lerpf(slip,rate,1-exp(-dt*(5 if hand else 14)))
     var travel:=speed*dt*cos(yaw)/(1+radius*side)
     yaw=clampf(yaw+slip*dt-travel*radius,-.85,.85)
     yaw*=exp(-dt*(.75 if hand else (2.87 if absf(force)<.04 else 1.27)))
     side-=speed*dt*sin(yaw)
-    if absf(side)>6.34:
-        side=signf(side)*6.31
+    var edges:Vector2=track.limits(meter) if high else Vector2(7.6,7.6)
+    if side<1.26-edges.x or side>edges.y-1.26:
+        side=clampf(side,1.29-edges.x,edges.y-1.29)
         yaw=signf(side)*.065
         speed*=.67
         flash=.36
     meter+=travel
     spin+=speed*dt/.351
     distance_record=maxf(distance_record,meter-START)
-    if meter>=START+(laps+1)*LAP:
+    if high:
+        if meter>=track.length-6:
+            finished=true
+            speed=0
+        if meter<6:speed=maxf(0,speed)
+        meter=clampf(meter,6,track.length-6)
+    elif meter>=START+(laps+1)*LAP:
         result=timer
         if best==0 or timer<best:
             best=timer
@@ -449,22 +576,31 @@ func paint_hud():
     var sz:=ui.size
     var white:=Color(1,.995,.969)
     var mint:=Color(.68,1,.83)
-    if pause_drive or (drive_time==0 and not demonstration):
+    if high:
+        label(Vector2(36,sz.y-8),"© OpenStreetMap contributors  ·  ODbL  ·  www.openstreetmap.org/copyright",15,white)
+    if long_demo:return
+    var sky_label=["晴","阵雨","大雨"][weather_mode]
+    var music_label=["自动","白昼","夜曲","关"][station]
+    var hour:=int(weather.calendar)
+    if not hide_ui and not demonstration:
+        label(Vector2(sz.x-398,82),"%02d:%02d    %s    /    音乐  %s"%[hour,int(weather.calendar*60)%60,sky_label,"静音" if muted else music_label],22,white)
+    if pause_drive or finished or (drive_time==0 and not demonstration):
+        var location=["THE BUND","YAN’AN  /  WEST","YAN’AN  /  EAST"][road_id]
         var y:=sz.y-228
         for i in 330:
             ui.draw_rect(Rect2(0,sz.y-i,sz.x,1.1),Color(.005,.016,.018,.86*pow(1.0-i/330.0,1.28)))
-        label(Vector2(76,y+20),"SHANGHAI    /    THE BUND      31°14′ N    121°29′ E",19,mint,true)
-        label(Vector2(72,y+100),"HUANGPU  GT" if not pause_drive else "PAUSED",72,white)
+        label(Vector2(76,y+20),"SHANGHAI    /    "+location,19,mint,true)
+        label(Vector2(72,y+100),"到达终点   "+clocktext(timer) if finished else ("HUANGPU  GT" if not pause_drive else "PAUSED"),72,white)
         label(Vector2(78,y+150),"W  加速     S  刹车 / 倒车     A D  转向     空格  手刹     C  切换视角     拖动  环视     Tab  演示     P  暂停     R  重置",22,white)
-        label(Vector2(78,y+191),"外滩计时赛     /     过弯前减速至 80 km/h 左右。完成一圈，刷新个人最佳。",19,mint)
+        label(Vector2(78,y+184),"V  外滩 / 延安高架双向    T  时段    Y  自动昼夜    G  天气    B  换曲    M  静音    F8  两分钟演示",19,mint)
         return
     if hide_ui or demonstration:return
     var d:=fposmod(meter-START,LAP)
     ui.draw_rect(Rect2(55,55,350,113),Color(.012,.024,.03,.64))
     ui.draw_rect(Rect2(55,55,4,113),mint)
-    label(Vector2(81,91),"LAP  %02d     %04d / %04d m"%[laps+1,int(d),int(LAP)],19,mint,true)
+    label(Vector2(81,91),("%s   %05d / %05d m"%["WEST" if road_id==1 else "EAST",int(meter),int(track.length)] if high else "LAP  %02d     %04d / %04d m"%[laps+1,int(d),int(LAP)]),19,mint,true)
     label(Vector2(78,143),clocktext(timer),38,white,true)
-    if best>0:label(Vector2(65,202),"BEST   "+clocktext(best),22,white,true)
+    if best>0 and not high:label(Vector2(65,202),"BEST   "+clocktext(best),22,white,true)
     var p:=Vector2(sz.x-178,sz.y-158)
     ui.draw_circle(p,101,Color(.01,.026,.031,.60))
     ui.draw_arc(p,93,PI*.77,PI*2.23,80,Color(1,1,1,.25),5,true)
@@ -472,7 +608,7 @@ func paint_hud():
     label(p+Vector2(-95,18),str(roundi(absf(speed)*3.6)),62,white,true,HORIZONTAL_ALIGNMENT_CENTER,190)
     label(p+Vector2(-95,53),"KM/H   "+("R" if speed<0 else "D"+str(gear)),19,mint,true,HORIZONTAL_ALIGNMENT_CENTER,190)
     var gap:=LENGTH-fposmod(meter,HALF)
-    if gap>0 and gap<maxf(38,speed*3.6):
+    if not high and gap>0 and gap<maxf(38,speed*3.6):
         label(Vector2(sz.x/2-190,108),"↰   左弯    %d m"%roundi(gap),32,Color(1,.81,.39),false,HORIZONTAL_ALIGNMENT_CENTER,380)
     if flash>0:ui.draw_rect(Rect2(0,0,sz.x,sz.y),Color(1,.17,.03,flash*.56),false,18)
     if result>0 and timer<4:
@@ -575,9 +711,13 @@ func film_frame(f: int):
         var dir:Vector3=-camera.basis.z
         views.store_line("%d,%.6f,%.6f,%.6f,%.7f,%.7f,%.7f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f"%[f,loc.x,-loc.z,loc.y,dir.x,-dir.z,dir.y,field,tx.origin.x,-tx.origin.z,tx.origin.y,angle(meter)+yaw,spin,steer,vehicle.rotation.x])
     prev_shot=shot
+    cockpit(shot in [3,6])
 
 func _process(delta):
     if done: return
+    if tour:
+        record_tour()
+        return
     if capture:
         if warmup>0:
             warmup-=1
@@ -645,7 +785,12 @@ func _process(delta):
             get_tree().quit()
             return
     if not pause_drive:
-        if demonstration:
+        scene_time+=delta
+        if long_demo:
+            demo_time=fmod(demo_time+delta,120)
+            Tour.sample(self,demo_time)
+            rpm=rpm_for(speed)
+        elif demonstration:
             demo_time=fmod(demo_time+delta,30.0)
             film_frame(int(demo_time*FPS))
             rpm=rpm_for(speed)
@@ -653,5 +798,155 @@ func _process(delta):
             var iter:=ceili(minf(delta,.12)*120)
             for i in iter:drive(minf(delta,.12)/iter)
             view(delta)
+        if not long_demo:
+            var hour:float=weather.calendar+delta*.15 if cycle else weather.calendar
+            var rain:=move_toward(float(weather.rain),target_rain,delta*.4)
+            var wet:=move_toward(float(weather.wet),minf(1,rain*1.6),delta*(.23 if rain>.3 else .036))
+            weather.apply(hour,rain,wet)
+            update_scene(scene_time)
+    update_radio(delta)
     sound()
     ui.queue_redraw()
+
+func setup_driver():
+    var person=load("res://Driver.glb").instantiate()
+    vehicle.add_child(person)
+    driver_head=person.find_child("DriverHead",true,false)
+    driver_body=person.find_child("DriverBody",true,false)
+    blink_shape=driver_head.find_blend_shape_by_name("Blink")
+    arms=person.find_child("DriverArms",true,false)
+    left_hand=arms.find_blend_shape_by_name("SteerLeft")
+    right_hand=arms.find_blend_shape_by_name("SteerRight")
+    for piece in person.find_children("*","MeshInstance3D",true,false):
+        piece.layers=6
+        piece.lod_bias=5.0
+        for surface in piece.mesh.get_surface_count():
+            var base:=piece.get_active_material(surface) as StandardMaterial3D
+            if not base:continue
+            if base.resource_name.begins_with("Chestnut fibre"):
+                var strand:=ShaderMaterial.new()
+                strand.shader=preload("res://Flyaways.gdshader")
+                strand.set_shader_parameter("pigment",base.albedo_color)
+                piece.set_surface_override_material(surface,strand)
+                continue
+            if not (base.resource_name.begins_with("Porcelain") or base.resource_name=="Apricot"):continue
+            var material:=ShaderMaterial.new()
+            material.shader=preload("res://Complexion.gdshader")
+            material.set_shader_parameter("head",piece==driver_head)
+            material.set_shader_parameter("pigment",base.albedo_color)
+            if base.albedo_texture:material.set_shader_parameter("skin",base.albedo_texture)
+            piece.set_surface_override_material(surface,material)
+    # Soft reflected light from the open cabin. Exclude paint and scenery.
+    var bounce:=OmniLight3D.new()
+    bounce.light_cull_mask=4
+    bounce.light_color=Color("ffe2c9")
+    bounce.light_specular=.26
+    bounce.light_energy=.16
+    bounce.omni_range=.96
+    bounce.position=Vector3(-.285,1.29,-.116)
+    vehicle.add_child(bounce)
+    # Cover the old fixed centre 'S' on the physical instrument binnacle.
+    var screen:=MeshInstance3D.new()
+    var panel:=QuadMesh.new()
+    panel.size=Vector2(.070,.039)
+    var black:=StandardMaterial3D.new()
+    black.albedo_color=Color("06090f")
+    panel.material=black
+    screen.mesh=panel
+    screen.layers=2
+    screen.rotation.x=-.226
+    screen.position=Vector3(-.395,.851,-.215)+screen.basis.z*.029
+    vehicle.add_child(screen)
+    dash=Label3D.new()
+    dash.pixel_size=.00031
+    dash.font_size=75
+    dash.outline_size=0
+    dash.modulate=Color("c6faff")
+    dash.position.z=.0012
+    screen.add_child(dash)
+
+func cockpit(on:bool):
+    cabin=on
+    driver_head.visible=not on
+    driver_body.visible=not on
+
+func select_road(index:int):
+    if road_id==index:return
+    road_id=index
+    high=index!=0
+    if high and not freeway:
+        freeway=preload("res://Expressway.gd").new()
+        add_child(freeway)
+        freeway.build(weather,bund)
+    if high:track=freeway.routes[index-1]
+    bund.visible=not high
+    if freeway:freeway.visible=high
+    probe.position=point(START,0,8.5)
+
+func update_scene(t:float):
+    weather.follow(vehicle,camera,t,speed,high)
+    if high:freeway.set_night(weather.night)
+    else:landmarks.set_night(weather.night)
+    var km:=roundi(absf(speed)*3.6)
+    if km!=last_speed:
+        dash.text=str(km)
+        last_speed=km
+    driver_head.rotation.y=clampf(steer*1.55,-.21,.21)+.022*sin(1.61*t)
+    driver_head.rotation.x=.009*sin(t*3.07)+.006*sin(t*1.82+.48)
+    # Reproducible at any capture rate, including random-access stills.
+    if blink_shape>=0 and not cabin:
+        var close:=0.0
+        var clock:=fposmod(t,32.75)
+        for start in BLINKS:
+            var elapsed:float=clock-start
+            if elapsed>=0 and elapsed<.19:
+                close=smoothstep(0,.07,elapsed)*(1-smoothstep(.07,.19,elapsed))
+                break
+        driver_head.set_blend_shape_value(blink_shape,close)
+
+func setup_radio():
+    for file in ["res://Day.ogg","res://Night.ogg"]:
+        var channel:=AudioStreamPlayer.new()
+        var song:AudioStreamOggVorbis=load(file)
+        song.loop=true
+        channel.stream=song
+        channel.volume_db=-80
+        add_child(channel)
+        channel.play()
+        radio.append(channel)
+
+func update_radio(dt:float):
+    for i in radio.size():
+        var channel:=radio[i]
+        var mix_level:float=weather.night
+        if station==1:mix_level=0.0
+        if station==2:mix_level=1.0
+        var target:=sin(mix_level*PI*.5) if i==1 else cos(mix_level*PI*.5)
+        if station==3 or muted:target=0
+        channel.stream_paused=pause_drive
+        channel.volume_linear=move_toward(channel.volume_linear,target*.54,dt*.29)
+
+func record_tour():
+    if warmup>0:
+        warmup-=1
+        return
+    await RenderingServer.frame_post_draw
+    var img:=get_viewport().get_texture().get_image()
+    if img.save_jpg(out_path+"gt%05d.jpg"%frame,.968)!=OK:
+        done=true
+        get_tree().quit(2)
+        return
+    trip.store_line("%.8f,%.3f,%d,%.4f"%[frame/float(tour_fps),speed,int(cabin),weather.rain])
+    if frame%24==0 or not picks.is_empty():
+        print("TOUR ",frame," / ",prev_shot," ",Time.get_ticks_msec())
+        trip.flush()
+    if not picks.is_empty():
+        picks.remove_at(0)
+        frame=picks[0] if picks.size()>0 else last_frame
+    else:frame+=1
+    if frame>=last_frame:
+        done=true
+        trip.close()
+        get_tree().quit()
+        return
+    Tour.sample(self,frame/float(tour_fps))
