@@ -1,8 +1,10 @@
 # 云阙 · 霁光
 
+**[朝山 R9 · 直接下载手机 MP4](Ascent/yunque-r9-mobile.mp4)**　·　[原尺寸预演 MP4](Ascent/yunque-r9.mp4)　·　[六秒动图](Ascent/yunque-r9-sample.gif)
+
 **[最新制作 · 朝山 R7 至 R9](Ascent/README.md)**　[可编辑工程 R9](Ascent/云阙_朝山_R9.blend)　·　[五镜三维预演](Ascent/五镜三维预演.html)　·　[九张关键帧对照](Ascent/九帧审片.html)　·　[盲审记录](Ascent/审片记录.md)
 
-朝山三轮盲审均未通过实拍标准，已停止迭代，未渲染高清成片。可离线播放 30 秒的三维动作。下载 HTML 后在新版桌面 Chrome 或 Edge 打开，可选镜、慢放、拖动画面、开启原声。下方 MP4 保留的是霁光 R3 的早期预演。
+朝山三轮盲审均未通过实拍标准，已停止迭代，未渲染高清成片。上方两份 MP4 都是 30 秒三维预演录屏。下载 HTML 后在新版桌面 Chrome 或 Edge 打开，可选镜、慢放、拖动画面、开启原声。下方 MP4 保留的是霁光 R3 的早期预演。
 
 **[后续制作 · 钟山 R4 至 R6](Crest/README.md)**　[可编辑工程 R6](Crest/云阙_钟山_R6.blend)　·　[离线三维动作检查](Crest/动作检查.html)　·　[六张关键帧与独立盲审](Crest/审片记录.md)
 
