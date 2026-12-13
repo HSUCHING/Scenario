@@ -82,6 +82,30 @@ if r>=5:
     report['peak_local_deformation_m']=peaks
 else:
     assert report['wing_displacement_m']>.1
+if r>=6:
+    import numpy as np
+    flags=[ob for ob in s.objects if ob.name.startswith('风幡 • ')]
+    assert len(flags)==6
+    measures={o.name:{'max_pin_shift_m':0.,'max_hem_shift_m':0.,'sampled_frames':0} for o in flags}
+    start={}
+    for f in range(361,721,3):
+        s.frame_set(f)
+        deps=bpy.context.evaluated_depsgraph_get()
+        for ob in flags:
+            e=ob.evaluated_get(deps)
+            vertices=e.data.vertices
+            q=np.empty((len(vertices),3),'f')
+            vertices.foreach_get('co',q.ravel())
+            # The solidify modifier adds a second surface. Check the first perimeter.
+            a=q[:(32+1)*(93+1)].reshape(94,33,3)
+            ref=start.setdefault(ob.name,a.copy())
+            travel=np.linalg.norm(a-ref,axis=2)
+            d=measures[ob.name]
+            for ix,label in [(0,'max_pin_shift_m'),(-1,'max_hem_shift_m')]:
+                d[label]=max(d[label],round(float(travel[ix].max()),5))
+            d['sampled_frames']+=1
+    assert all(row['max_pin_shift_m']<.01 and row['max_hem_shift_m']>.25 for row in measures.values()),measures
+    report['banner_motion']=measures
 report['architecture']={}
 for o in s.objects:
     if o.type=='MESH' and o.users_collection[0].name[:2].isdigit() and int(o.users_collection[0].name[:2])>=39:

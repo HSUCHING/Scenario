@@ -15,7 +15,7 @@ text=(cin/'审片对照.html').read_text().replace('云阙 · 霁光','云阙 ·
 text=text.replace('第 4、5 镜　/　逐轮静帧对照','两镜离线对照　/　静帧可保存')
 text=text.replace('本镜早期使用 19.2 mm，霁光 R3 改为 18.5 mm 并上移取景。检查左侧的眼眶、鼻翼与龙须。沿下颌向右可看莲台底部、承重环与顶层屋檐的关系。','取景有调整，左右轮廓不能完全重合。沿眼眶与龙须观察下颌、远处莲瓣和楼檐之间的空隙。')
 text=text.replace('观察近处灯盏与塔楼之间的反差。沿中轴从桥头看向殿廊、仰莲、袍褶与天光。','从莲台下缘往下看，检查侧墩、悬钟与拱券是否交代清楚。再比较天空亮度与佛面阴影。')
-text=text.replace('selectedIndex=1','selectedIndex=0')
+text=text.replace('selectedIndex=1','selectedIndex=0').replace('苍龙照壁　ƒ/6.3','苍龙照壁')
 data={}
 for label,folder in rounds:
     for f in ('0432','0621'):

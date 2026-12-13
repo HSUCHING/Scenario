@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云阙 · 风与飞鹤 | R6 动作检查</title>
+<style>
+*{box-sizing:border-box}
+body{color-scheme:dark;margin:0 auto;max-width:1340px;padding:clamp(13px,4vw,42px);font:15px/1.6 system-ui,sans-serif;color:#edece2;background:#111b20}
+header,nav,#controls,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{justify-content:space-between}
+header{border-bottom:1px solid #33454c;padding-bottom:16px}
+h1{font:400 clamp(28px,4.6vw,46px)/1.28 serif;margin:5px 0 0;letter-spacing:.13em}
+small,footer,p{font-size:14px;line-height:1.7;color:#aebdc2}
+small{letter-spacing:.1em;color:#e7ba76}
+nav{margin:18px 0 12px}
+button,select{font:inherit;color:#eedfc4;background:transparent;border-radius:4px;border:1px solid #5d696e;padding:6px 15px;cursor:pointer}
+select option{background:#192933}
+button[aria-pressed=true],#play{background:#e7c694;color:#18252a;border-color:#e7c694}
+button:hover{border-color:#d5be94}
+#box{position:relative;background:radial-gradient(ellipse at 48% 37%,#809fa7,#476672 63%,#314b55);overflow:hidden}
+canvas{width:100%;height:min(55vh,640px);min-height:260px;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+output{font:14px monospace;letter-spacing:.05em;color:#f3e6cb}
+#label,#note{position:absolute;text-shadow:0 2px 6px #203039;pointer-events:none}
+#label{left:15px;top:12px;letter-spacing:.08em}
+#note{right:14px;bottom:9px;font-size:13px}
+#controls{margin:15px 0 10px}
+input{accent-color:#e1b677;flex:1;min-width:100px}
+footer{padding-top:12px;border-top:1px solid #34454b}
+#msg{background:#603c23;color:white;padding:12px}
+@media(max-width:620px){button,select{padding:6px 10px}#track{order:8;flex:100%}footer,p{font-size:13px}}
+</style>
+<header><div><small>云阙　 /　 钟山 R6</small><h1>风与飞鹤</h1></div><output id="frame">F0361</output></header>
+<nav><button data-mode="0">追踪单鹤</button><button data-mode="1">鹤群队形</button><button data-mode="2">檐下风幡</button><button id="next">下一只</button><button id="home">重置视角</button></nav>
+<div id="msg" hidden>此页需要支持 WebGL 2 的浏览器。也可在 Blender 工程中查看「过云」和「雨后」集合。</div>
+<div id="box"><canvas id="view" aria-label="可旋转的三维动作检查视图"></canvas><div id="label"></div><div id="note">拖动旋转　 /　 滚轮缩放</div></div>
+<div id="controls"><button id="play">暂停</button><input id="track" type="range" min="361" max="720" step="1" value="361" aria-label="动画帧">
+<select id="rate" aria-label="播放速度"><option value=".25">¼ 倍</option><option value=".5">½ 倍</option><option value="1" selected>原速</option></select></div>
+<p id="hint"></p>
+<footer><span>工程原始网格与逐帧形态键　 /　 24 帧每秒</span><span>独立观察机位 · 简化照明 · 仅展示运动构件</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const model=/*KEYED_MESHES*/null;
+const canvas=$('view'), gl=canvas.getContext('webgl2',{alpha:true,antialias:true});
+if(!gl||!model){$('msg').hidden=false;throw Error('WebGL2 or motion data unavailable')}
+const [meshes,objects]=model;
+const program=gl.createProgram();
+function shader(type,src){
+ const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
+ if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)
+}
+shader(gl.VERTEX_SHADER,`#version 300 es
+layout(location=0) in vec3 pt;
+uniform mat4 M;
+uniform vec3 aim,eye,rightV,upV;
+uniform float dist,ratio;
+out vec3 vp;
+void main(){
+ vec3 p=(M*vec4(pt,1)).xyz-aim;
+ vp=vec3(dot(p,rightV),dot(p,upV),dot(p,eye)-dist);
+ gl_Position=vec4(3.05*vp.x/ratio,3.05*vp.y,-vp.z*1.0001-.06,-vp.z);
+}`);
+shader(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;
+in vec3 vp;
+uniform vec3 rgb;
+out vec4 col;
+void main(){
+ vec3 N=normalize(cross(dFdx(vp),dFdy(vp)));
+ vec3 V=normalize(-vp); if(dot(N,V)<0.)N=-N;
+ vec3 L=normalize(vec3(-.64,.78,.49));
+ vec3 tint=vec3(.24,.30,.36)+.11*N.y+vec3(1.08,.88,.69)*max(0.,dot(N,L));
+ vec3 c=rgb*tint+vec3(.069,.087,.098)*pow(1.-clamp(dot(N,V),0.,1.),3.);
+ c+=vec3(1.,.81,.6)*.08*pow(max(0.,dot(normalize(V+L),N)),26.);
+ col=vec4(pow(max(vec3(0.),c),vec3(.4545)),1.);
+}`);
+gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
+const loc={};for(const k of ['M','aim','eye','rightV','upV','dist','ratio','rgb'])loc[k]=gl.getUniformLocation(program,k);
+function decode(s,T){return new T(Uint8Array.from(atob(s),ch=>ch.charCodeAt(0)).buffer)}
+for(const m of meshes){
+ m.v=decode(m.v,Float32Array);m.pos=new Float32Array(m.l);
+ m.el=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.el);
+ gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,decode(m.i,Uint16Array),gl.STATIC_DRAW);
+}
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);
+function draw(actor,frame){
+ const m=meshes[actor.mesh],v=m.v,a=m.pos;
+ a.set(v.subarray(0,m.l));
+ for(let k=16;k<frame.length;k+=2){
+  const o=m.l*frame[k],w=frame[k+1];
+  for(let j=0;j<m.l;++j)a[j]+=w*(v[o+j]-v[j]);
+ }
+ gl.uniformMatrix4fv(loc.M,false,frame.slice(0,16));
+ gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.el);
+ let offset=0;
+ for(let i=0;i<m.n.length;i++){
+  gl.uniform3fv(loc.rgb,m.c[i]);gl.drawElements(gl.TRIANGLES,m.n[i],gl.UNSIGNED_SHORT,offset);
+  offset+=m.n[i]*2;
+ }
+}
+let selected=0,mode=0,az=.54,el=.19,zoom=1,frame=361,playing=true,clock=0,last=0;
+function paint(){
+ const d=Math.min(2,window.devicePixelRatio||1),w=Math.round(canvas.clientWidth*d),h=Math.round(canvas.clientHeight*d);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ const aspect=w/h;
+ gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const x=Math.sin(az),y=Math.cos(az),z=Math.sin(el),k=Math.cos(el);
+ gl.uniform3f(loc.eye,x*k,-y*k,z);gl.uniform3f(loc.rightV,y,x,0);gl.uniform3f(loc.upV,-x*z,y*z,k);gl.uniform1f(loc.ratio,aspect);
+ const visible=[];
+ for(const o of objects){
+  const a=o.frames.length===1?o.frames[0]:o.frames[frame-o.first];
+  if(a&&((mode===2)?[[1,2,7,8],[3,4,9,10],[5,11],[6,12]][selected%4].includes(o.mesh):o.mesh===0))visible.push([o,a]);
+ }
+ if(mode===0){const chosen=visible[selected%visible.length];visible.splice(0,visible.length,chosen)}
+ let center=[0,0,0],distance=4.35;
+ for(const [,v] of visible)for(let j=0;j<3;j++)center[j]+=v[j+12]/visible.length;
+ if(mode===1){
+  let span=0;
+  for(const [,v]of visible)span=Math.max(span,Math.hypot(...center.map((x,j)=>x-v[j+12])));
+  distance=Math.max(23,3.56*(span+1.35));
+ }
+ if(mode===2){center=[[-16.5,171.45,33.12],[16.46,171.48,33.54],[20.48,173,54.37],[-18.8,173,54.9]][selected%4];distance=selected%4<2 ? 34.2 : 23.6}
+ gl.uniform3fv(loc.aim,center);
+ gl.uniform1f(loc.dist,distance*zoom*Math.max(1,(mode===2 ? .61 : 1)/aspect));
+ for(const [o,v]of visible)draw(o,v);
+ $('frame').textContent='F'+String(frame).padStart(4,'0')+'  /  0720';
+ $('label').textContent=mode===2?['西侧双幡','东侧双幡','上层东幡','上层西幡'][selected%4]:(frame<529?'第四镜　掠壁':'第五镜　归云')+(mode===1?'　·　'+visible.length+' 只':'　·　第 '+visible[0][0].name.slice(-1)+' 只');
+ $('track').value=frame;
+}
+function reset(){zoom=1;az=[.6,.78,.23][mode];el=[.21,.61,.03][mode];paint()}
+function show(m){
+ mode=m;selected=0;
+ $('next').hidden=mode===1;$('next').textContent=mode===0?'下一只':'下一组';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===mode));
+ $('hint').textContent=['视角跟随选中的鹤，观察振翅、收翼与滑翔。第 529 帧切换至第二组鹤。','视角跟随鹤群中心，随队形大小调整观察距离。两组分别为 5 只与 7 只。','可切换上下两层共六幅挂幡。顶边固定在杆上，布面随风起伏。'][mode];reset()
+}
+function loop(t){
+ if(playing&&last){
+  clock+=Math.min(t-last,150)*.024*Number($('rate').value);
+  const delta=Math.floor(clock);
+  if(delta){clock-=delta;frame=361+(frame-361+delta)%360;paint()}
+ }
+ last=t;requestAnimationFrame(loop)
+}
+$('next').onclick=()=>{selected=(selected+1)%(mode===2?4:(frame<529?5:7));paint()};
+function play(b){playing=b;$('play').textContent=playing?'暂停':'播放'}
+$('play').onclick=()=>play(!playing);$('home').onclick=reset;
+$('track').oninput=e=>{play(false);frame=+e.target.value;paint()};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>show(+b.dataset.mode));
+let prev;
+canvas.onpointerdown=e=>{prev=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){
+ az-=(e.clientX-prev[0])*.008;el=Math.min(1.49,Math.max(-1.49,el+(e.clientY-prev[1])*.008));
+ prev=[e.clientX,e.clientY];paint()
+}};
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.38,Math.min(4,zoom*Math.exp(e.deltaY*.001)));paint()},{passive:false});
+window.onresize=paint;show(0);requestAnimationFrame(loop);
+</script>
+</html>
