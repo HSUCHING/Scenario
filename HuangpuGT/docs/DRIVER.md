@@ -1,5 +1,7 @@
 # 驾驶员 Lian
 
+[面部投影版](PORTRAIT.md) 收录了新头模、原图取色、眨眼检查和独立游戏包的导出方法。下文保留基础版的制作方法。
+
 模型使用米制单位，原点和车辆一致。在 Blender 中车头朝 +Y，在 Godot 中车头朝 −Z。将 [Driver.glb](../game/Driver.glb) 作为车辆子节点，局部变换保持单位矩阵。若在 Blender 中工作，用「追加」载入 [Driver.blend](../art/Driver.blend) 的 Driver 和它的三个子对象，再把 Driver 挂到 Vantage 下。
 
 | 节点 | 内容与使用方式 |

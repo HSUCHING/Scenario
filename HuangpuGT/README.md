@@ -2,7 +2,7 @@
 
 驾驶红色 Aston Martin Vantage Roadster，在外滩环线计时，或切换到延安高架路双向主线。新版本 **After Hours** 加入了驾驶员、重建的汇丰大楼与海关大楼、晨昏和降雨、夜景灯光和随车速、路况变化的立体声原声。按 **F8** 可观看从清晨到深夜的 120 秒游戏演示。
 
-[首版同机位对照与 1440p60 录制](docs/CINEMA.md) · [After Hours](docs/AFTER_HOURS.md) · [驾驶员模型](docs/DRIVER.md) · [高架来源与精度](docs/ROUTE.md) · [车辆与环境原声](docs/MUSIC.md) · [原版渲染](docs/images/Preview.jpg)
+[首版同机位对照与 1440p60 录制](docs/CINEMA.md) · [After Hours](docs/AFTER_HOURS.md) · [驾驶员模型](docs/DRIVER.md) · [原图贴图版与实渲对照](docs/PORTRAIT.md) · [高架来源与精度](docs/ROUTE.md) · [车辆与环境原声](docs/MUSIC.md) · [原版渲染](docs/images/Preview.jpg)
 
 延安高架数据 © OpenStreetMap contributors，按 [ODbL 1.0](https://www.openstreetmap.org/copyright) 提供。主线平面里程按米制原比例生成，地形、立交和沿线建筑仍有简化。
 

@@ -6,7 +6,10 @@ from mathutils import Vector
 root=Path(__file__).resolve().parents[1]
 bpy.ops.wm.open_mainfile(filepath=str(root/'HuangpuGT.blend'),load_ui=False,use_scripts=False)
 s=bpy.context.scene
-with bpy.data.libraries.load(str(root/'art/Driver.blend'),link=False) as (lib,instance):
+fitted=os.environ.get('DRIVER_VARIANT')=='portrait'
+model=root/('art/Portrait/Driver.blend' if fitted else 'art/Driver.blend')
+prefix='Portrait_' if fitted else 'Cycles_'
+with bpy.data.libraries.load(str(model),link=False) as (lib,instance):
     instance.objects=lib.objects
 for ob in instance.objects:
     s.collection.objects.link(ob)
@@ -64,12 +67,12 @@ for title,y,eye,target,lens,stop in [
     cam.data.lens=lens
     cam.data.dof.focus_distance=(Vector(eye)-Vector((-.395,-.358,1.081))).length if title in ('Face','Driver','Profile') else (.74 if title=='Wheel' else Vector(eye).length)
     cam.data.dof.aperture_fstop=stop
-    s.render.filepath=str(root/'review'/('Cycles_'+title+'.jpg'))
+    s.render.filepath=str(root/'review'/(prefix+title+'.jpg'))
     if os.environ.get('SAVE_SET') == title:
         (root/'build').mkdir(exist_ok=True)
         bpy.context.preferences.filepaths.save_version=0
         bpy.ops.file.pack_all()
-        bpy.ops.wm.save_as_mainfile(filepath=str(root/'build/HuangpuGT_AfterHours.blend'),compress=True,copy=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(root/'build'/('HuangpuGT_Portrait.blend' if fitted else 'HuangpuGT_AfterHours.blend')),compress=True,copy=True)
     if not os.environ.get('NO_RENDER'):
         (root/'review').mkdir(exist_ok=True)
         bpy.ops.render.render(write_still=True)
