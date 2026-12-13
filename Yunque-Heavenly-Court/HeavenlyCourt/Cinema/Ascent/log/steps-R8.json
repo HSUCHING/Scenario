@@ -1,0 +1,22 @@
+{
+  "拾级 • 1": {
+    "stance_range_mm": [
+      2.2494,
+      8.0014
+    ],
+    "stance_drift_per_frame_mm": 0.0014,
+    "swing_min_mm": -56.0787,
+    "swing_stone_penetrations": 23,
+    "swing_worst_frame": 37
+  },
+  "拾级 • 2": {
+    "stance_range_mm": [
+      2.3866,
+      8.0023
+    ],
+    "stance_drift_per_frame_mm": 0.0019,
+    "swing_min_mm": -60.7724,
+    "swing_stone_penetrations": 23,
+    "swing_worst_frame": 181
+  }
+}

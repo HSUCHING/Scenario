@@ -1,0 +1,18 @@
+Device CPU [('CPU', 'AMD EPYC 9V74 80-Core Processor')]
+RENDER 314 03   一炷香 10
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+                            |   Peak: 2,464,464,502 (2.29G)
+                            |   Peak: 2,464,464,502 (2.29G)
+02:10.375  cycles           | Total render time: 123.554
+02:10.552  render           | Saved: 'review/R8/F0314.png'
+COMPLETED 314 125.695
+RENDER 192 02   入云栈 10
+                            |   Peak: 2,571,882,622 (2.39G)
+03:31.552  cycles           | Total render time: 80.9107
+03:31.849  render           | Saved: 'review/R8/F0192.png'
+COMPLETED 192 81.365
+RENDER 432 04   苍龙照壁 10
+                            |   Peak: 2,571,882,622 (2.39G)
+05:07.851  cycles           | Total render time: 94.7985
+05:07.949  render           | Saved: 'review/R8/F0432.png'
+COMPLETED 432 95.866

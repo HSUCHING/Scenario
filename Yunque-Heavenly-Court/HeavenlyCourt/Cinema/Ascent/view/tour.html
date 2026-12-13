@@ -28,8 +28,8 @@ footer{border-top:1px solid #293940;padding-top:9px}
 <main>
 <header><div><small>五镜三维预演　/　朝山 RVER</small><h1>云阙</h1></div><output id="time">00 : 00 : 00　 /　 00 : 30</output></header>
 <figure><canvas id="film" width="1152" height="648" aria-label="交互式三维运镜"></canvas><figcaption id="shot"></figcaption><div id="notice">正在解压三维场景…</div></figure>
-<section><button id="play">暂停</button><input id="seek" aria-label="时间轴" type="range" min="1" max="720" value="1" step="1"><select id="rate" aria-label="速度"><option value=".25">¼ 倍</option><option value=".5">½ 倍</option><option value="1" selected>原速</option></select><button id="reset">恢复机位</button><button id="full">全屏</button></section>
-<nav id="shots"></nav>
+<section><button id="play">暂停</button><input id="seek" aria-label="时间轴" type="range" min="1" max="720" value="1" step="1"><select id="rate" aria-label="速度"><option value=".25">¼ 倍</option><option value=".5">½ 倍</option><option value="1" selected>原速</option></select><button id="sound" aria-pressed="false">开启原声</button><button id="reset">恢复机位</button><button id="full">全屏</button></section>
+<audio id="score" preload="none" loop src="data:audio/mpeg;base64,/*SCORE*/"></audio><nav id="shots"></nav>
 <footer><span>拖动画面微调观察角度 · 滚轮变焦 · 空格播放或暂停</span><span>Blender 动作和机位　/　实时简化网格与光照</span></footer>
 </main>
 <script>
@@ -260,11 +260,24 @@ function loop(t){
  if(playing&&last){
    const prev=Math.floor(time);
    time=1+(time-1+.024*Math.min(180,t-last)*Number($('rate').value))%720;
+   if(audible&&!$('score').paused)time=1+Math.min(719.999,$('score').currentTime*24);
    if(Math.floor(time)!==prev)paint()
  }
  last=t;requestAnimationFrame(loop)
 }
-function play(v){playing=v;$('play').textContent=v?'暂停':'播放'}
+let audible=false;
+function resync(){
+ const audio=$('score');
+ if(audible&&playing){
+  audio.currentTime=(time-1)/24;audio.playbackRate=Number($('rate').value);
+  audio.play().catch(()=>{if(playing){audible=false;audioState()}})
+ }else audio.pause()
+}
+function audioState(){
+ $('sound').textContent=audible?'关闭原声':'开启原声';
+ $('sound').setAttribute('aria-pressed',audible)
+}
+function play(v){playing=v;resync();$('play').textContent=v?'暂停':'播放'}
 function reset(){az=el=0;zoom=1;paint()}
 async function startup(){
  if(!g||!window.DecompressionStream)throw Error('请用支持 WebGL 2 和流解压的新版浏览器打开此文件。');
@@ -283,6 +296,8 @@ async function startup(){
   for(let i=0;i<codes.length;i++)m.vec[i]=m.low[i%3]+m.step[i%3]*codes[i]/65535;
   m.tris=buffer(await unpack(m.ind,Uint16Array),g.ELEMENT_ARRAY_BUFFER);m.ind=null;m.pos=null
  }
+ $('sound').onclick=()=>{audible=!audible;audioState();resync()};
+ $('rate').onchange=resync;
  $('play').onclick=()=>play(!playing);$('reset').onclick=reset;
  $('seek').oninput=e=>{play(false);time=+e.target.value;paint()};
  $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.querySelector('main').requestFullscreen();
