@@ -1,12 +1,15 @@
 """Fit Lian's existing mesh in place in memory, write an independent portrait asset."""
 import bpy
-import json, sys
+import json, sys, os
 import numpy as np
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
-OUT=ROOT/'art'/'Portrait'
+sys.path.insert(0,str(HERE))
+import riviera
+new=os.environ.get('DRIVER_VARIANT')=='riviera'
+OUT=ROOT/'art'/('Riviera' if new else 'Portrait')
 # The clean character sheet supplies the neutral fit. Retain the more
 # compact midface and softer smile measured in the seated figure.
 
@@ -102,6 +105,9 @@ materials={m.name.split(' •')[0]:i for i,m in enumerate(mesh.materials)}
 layers={}
 for name in ('Porcelain','Sclera','Reference','Catchlight','Kohl'):
     layers[name]=np.array(sorted({i for f in mesh.polygons if f.material_index==materials[name] for i in f.vertices}))
+if new:
+    crown={i for i,m in enumerate(mesh.materials) if m.name.startswith('Chestnut')}
+    layers['Crown']=np.array(sorted({i for f in mesh.polygons if f.material_index in crown for i in f.vertices}))
 def soften_jaw(pts):
     # Smooth only where the coarse loops turn from cheek to mandible.
     x,y,z=pts.T
@@ -110,7 +116,7 @@ def soften_jaw(pts):
     edge=np.array([e.vertices[:] for e in mesh.edges if max(e.vertices)<len(pts)])
     i,j=np.vstack((edge,edge[:,::-1])).T
     degree=np.bincount(i,minlength=len(pts)).clip(1)[:,None]
-    for _ in range(3):
+    for _ in range(5 if new else 3):
         near=np.zeros_like(pts)
         np.add.at(near,i,pts[j])
         pts+=.38*weight[:,None]*(near/degree-pts)
@@ -121,7 +127,7 @@ for block in keys:
     coords=read(block.data)
     for name,indices in layers.items():
         patch=coords[indices].astype(float)*1000-pivot
-        shape(patch,name)
+        (riviera.sculpt if new else shape)(patch,name)
         if name=='Porcelain':
             assert np.array_equal(indices,np.arange(len(indices)))
             soften_jaw(patch)
@@ -142,12 +148,13 @@ def fine_brows():
     vertices,faces,uvs=[],[],[]
     rng=np.random.default_rng(103)
     def arch(u):
+        if new: return np.interp(u,[9,16,26,34,39,45,49],[14.65,16.3,17.5,18.7,18.9,17.1,14.5])
         return np.interp(u,[9,15,25,35,39,43,48],[12.1,14.7,16.1,17.3,17.6,16.6,14.1])
     for side in (-1,1):
         for _ in range(215):
-            u=rng.uniform(11,45)
+            u=rng.uniform(11,47 if new else 45)
             taper=np.interp(u,[11,16,35,39,45],[.5,1,.93,.71,.12])
-            radius=rng.uniform(.035,.078)
+            radius=rng.uniform(.049,.11) if new else rng.uniform(.035,.078)
             width=rng.uniform(1.1,3.45)*np.interp(u,[11,20,41,45],[.55,1,1,.67])
             start=rng.uniform(-2.68,1.49)*taper
             lift=rng.uniform(.3,1.67)*taper+1.27*smooth((21-u)/10)
@@ -170,7 +177,7 @@ def fine_brows():
     for i,loop in enumerate(hairs.loops): uv.data[i].uv=uvs[loop.vertex_index]
     m=bpy.data.materials.new('Sable')
     m.use_nodes=True
-    m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.118,.043,.021,1)
+    m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.048,.017,.008,1) if new else (.118,.043,.021,1)
     m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.69
     hairs.materials.append(m)
     ob=bpy.data.objects.new('Brows',hairs)
@@ -178,11 +185,20 @@ def fine_brows():
     ob.parent=head
 
 fine_brows()
+if new:
+    riviera.sweep(head,pivot)
+    riviera.oral_cavity(head,pivot)
+    for name,rough,spec in [('Chestnut',.62,.32),('Porcelain',.46,.34),('Reference',.33,.19)]:
+        shader=mesh.materials[materials[name]].node_tree.nodes['Principled BSDF']
+        shader.inputs['Roughness'].default_value=rough
+        shader.inputs['Specular IOR Level'].default_value=spec
+    shader=mesh.materials[materials['Sclera']].node_tree.nodes['Principled BSDF']
+    shader.inputs['Base Color'].default_value=(.459,.348,.294,1)
+
 OUT.mkdir(parents=True,exist_ok=True)
 if '--' in sys.argv:
-    sys.path.insert(0,str(HERE))
     import bake
-    bake.apply(head,materials,sys.argv[sys.argv.index('--')+1],OUT)
+    bake.apply(head,materials,sys.argv[sys.argv.index('--')+1],OUT,new)
 else:
     # Rebuild offline with the baked assets, without the original picture.
     for name,file in [('Porcelain','lian_skin.png'),('Reference','lian_iris.png')]:

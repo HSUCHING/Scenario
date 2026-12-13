@@ -1,5 +1,5 @@
 """Regression checks against the unmodified driver. Run with Python + NumPy."""
-import hashlib, json, struct
+import argparse, hashlib, json, struct
 from pathlib import Path
 import numpy as np
 
@@ -52,23 +52,47 @@ def load(path):
             for action,delta in zip(keys,p.get('targets',[])):
                 pieces[part,name,action]=positions(delta['POSITION'])
     if 'Brows' in nodes:
-        assert [doc['nodes'][i]['name'] for i in nodes['DriverHead']['children']]==['Brows']
+        children={doc['nodes'][i]['name'] for i in nodes['DriverHead']['children']}
+        assert children==({'Brows','Parting','InnerLip'} if 'Parting' in nodes else {'Brows'})
+        if 'Parting' in nodes:
+            lip=doc['meshes'][nodes['InnerLip']['mesh']]['primitives'][0]
+            assert 'TEXCOORD_0' in lip['attributes']
+            assert doc['materials'][lip['material']]['name']=='Inner lip'
+            # In head space, this wall must cover the seam seen by the
+            # 5-9 s tracking camera without protruding through the lips.
+            wall=positions(lip['attributes']['POSITION'])[:,[0,2,1]]*[1000,-1000,1000]-[0,-21,137]
+            wall=np.unique(wall,axis=0)  # flat shaded edges split attribute tuples
+            assert wall.shape==(50,3)
+            wall=wall[wall[:,0].argsort()].reshape(25,2,3)
+            x=wall[:,:,0]
+            assert np.allclose(x[:,0],x[:,1],atol=.0001)
+            assert np.max(np.diff(x[:,0]))<2 and x.min()<-22 and x.max()>22
+            assert np.allclose(wall[:,:,1],124-.022*x*x,atol=.01)
+            height=wall[:,:,2]+60-.005*x*x
+            assert np.all(height.min(axis=1)<-4) and np.all(height.max(axis=1)>4)
+            hair=doc['meshes'][nodes['Parting']['mesh']]['primitives']
+            assert len(hair)==6
+            for part in hair:
+                assert 'TEXCOORD_0' in part['attributes']
+                assert doc['materials'][part['material']]['name'].startswith('Chestnut')
+                positions(part['attributes']['POSITION'])
         strands=doc['meshes'][nodes['Brows']['mesh']]['primitives'][0]
         assert doc['accessors'][strands['indices']]['count']==430*4*6
         positions(strands['attributes']['POSITION'])
     return pieces,images,nodes
 
-def check():
+def check(riviera=False):
+    folder=ROOT/'art'/('Riviera' if riviera else 'Portrait')
     old,tex,nodes=load(ROOT/'game/Driver.glb')
-    new,after,newnodes=load(ROOT/'art/Portrait/Driver.glb')
-    assert 'Brows' in newnodes
+    new,after,newnodes=load(folder/'Driver.glb')
+    assert 'Brows' in newnodes and ('Parting' in newnodes)==riviera
     for name in nodes:
         for key in ('translation','rotation','scale','matrix'):
             assert nodes[name].get(key)==newnodes[name].get(key)
     assert len(tex)==3
     expected={'driver_chestnut':tex['driver_chestnut']}
     for name in ('lian_skin','lian_iris'):
-        expected[name]=hashlib.sha256((ROOT/'art/Portrait'/(name+'.png')).read_bytes()).hexdigest()
+        expected[name]=hashlib.sha256((folder/(name+'.png')).read_bytes()).hexdigest()
     assert after==expected,after
 
     assert old.keys()==new.keys()
@@ -76,12 +100,20 @@ def check():
     for key,v in old.items():
         part,mat=key[:2]
         assert v.shape==new[key].shape
-        if part!='DriverHead' or mat.startswith(('Chestnut','Vermeil')):
+        if riviera and mat.startswith('Chestnut') and len(key)==2:
+            # Positive Blender Y maps to negative Z in glTF.
+            stable=(v[:,1]<=.156)|(v[:,2]>=-.021)
+            assert np.array_equal(v[stable],new[key][stable])
+        elif part!='DriverHead' or mat.startswith(('Chestnut','Vermeil')):
             assert np.array_equal(v,new[key]),key
         elif mat.startswith('Porcelain') and len(key)==2:
             delta=np.linalg.norm(v-new[key],axis=1).max()*1000
     assert 2<delta<18,delta
-    print('PASS embedded UV textures, hair, earrings, body, hands, steering and head hierarchy')
+    if riviera:
+        print('PASS curved inner lip behind mouth, upper hair and side part attached to head')
+    print('PASS embedded UV textures, ponytail, earrings, body, hands, steering and head hierarchy')
     print('PASS 430 brow strands, Blink, maximum facial vertex displacement %.2f mm'%delta)
 if __name__=='__main__':
-    check()
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--riviera',action='store_true')
+    check(cli.parse_args().riviera)

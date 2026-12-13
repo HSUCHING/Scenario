@@ -47,7 +47,7 @@ cam.data.ortho_scale=.28
 cam.data.clip_start=.01
 blink=bpy.data.objects['DriverHead'].data.shape_keys.key_blocks['Blink']
 for name in args[3:]:
-    yaw,v={'front':(0,0),'turn':(29,0),'profile':(90,0),'blink':(14,1),'half':(10,.5),'other':(-34,0)}[name]
+    yaw,v={'studio':(-7,0),'front':(0,0),'turn':(29,0),'profile':(90,0),'reverse':(-90,0),'blink':(14,1),'half':(10,.5),'other':(-34,0)}[name]
     angle=math.radians(yaw)
     p=Vector((-.395,-.45,1.11))
     cam.location=p+Vector((math.sin(angle),math.cos(angle),0))

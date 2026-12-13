@@ -6,9 +6,9 @@ from mathutils import Vector
 root=Path(__file__).resolve().parents[1]
 bpy.ops.wm.open_mainfile(filepath=str(root/'HuangpuGT.blend'),load_ui=False,use_scripts=False)
 s=bpy.context.scene
-fitted=os.environ.get('DRIVER_VARIANT')=='portrait'
-model=root/('art/Portrait/Driver.blend' if fitted else 'art/Driver.blend')
-prefix='Portrait_' if fitted else 'Cycles_'
+variant={'portrait':'Portrait','riviera':'Riviera'}.get(os.environ.get('DRIVER_VARIANT'),'')
+model=root/'art'/variant/'Driver.blend'
+prefix=(variant or 'Cycles')+'_'
 with bpy.data.libraries.load(str(model),link=False) as (lib,instance):
     instance.objects=lib.objects
 for ob in instance.objects:
@@ -61,7 +61,11 @@ for title,y,eye,target,lens,stop in [
     if os.getenv('VIEWS') and title not in os.getenv('VIEWS').split(','): continue
     car.location=(2.12,y,.006)
     for part in ('DriverHead','DriverBody'):
-        bpy.data.objects[part].hide_render=title=='Wheel'
+        obj=bpy.data.objects[part]
+        # Blender's per-object render flag does not hide the hair, brows
+        # and mouth insert parented to the driver in the wheel camera.
+        for piece in (obj,*obj.children_recursive):
+            piece.hide_render=title=='Wheel'
     cam.location=car.location+Vector(eye)
     cam.rotation_euler=(Vector(target)-Vector(eye)).to_track_quat('-Z','Y').to_euler()
     cam.data.lens=lens
@@ -72,7 +76,7 @@ for title,y,eye,target,lens,stop in [
         (root/'build').mkdir(exist_ok=True)
         bpy.context.preferences.filepaths.save_version=0
         bpy.ops.file.pack_all()
-        bpy.ops.wm.save_as_mainfile(filepath=str(root/'build'/('HuangpuGT_Portrait.blend' if fitted else 'HuangpuGT_AfterHours.blend')),compress=True,copy=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(root/'build'/('HuangpuGT_'+(variant or 'AfterHours')+'.blend')),compress=True,copy=True)
     if not os.environ.get('NO_RENDER'):
         (root/'review').mkdir(exist_ok=True)
         bpy.ops.render.render(write_still=True)

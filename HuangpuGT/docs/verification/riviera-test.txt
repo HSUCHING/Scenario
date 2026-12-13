@@ -1,0 +1,44 @@
+PASS curved inner lip behind mouth, upper hair and side part attached to head
+PASS embedded UV textures, ponytail, earrings, body, hands, steering and head hierarchy
+PASS 430 brow strands, Blink, maximum facial vertex displacement 15.12 mm
+HSBC.glb 46 meshes, 461196 triangles before instancing
+Customs.glb 15 meshes, 161784 triangles before instancing
+Driver.glb 6 meshes, 364264 triangles before instancing
+PASS driver morphs, driving audio, two Yan'an carriageways and 2848 roadside trees
+car.glb 12 meshes, 230239 triangles before instancing
+Bund.glb 300 meshes, 494620 triangles before instancing
+PASS vehicle nodes, 209 trees, sky, 1800 replay samples and 10 cuts
+4.7.2.stable.official.ed1daf0bf
+4.7.2.stable.official.ed1daf0bf
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BUND replacement meshes 26 materials 33
+STAGE ready. ["check"] wheels 4 / car
+TEST 25 m 28.8108746821384 v 3.57600962359237 x 2.18792562663536 laps 0
+TEST 298 m 115.915463457013 v 32.1474422782338 x 2.29526448391548 laps 0
+TEST 358 m 141.709628340267 v 19.0634637998432 x 2.29527003705567 laps 0
+TEST 1291 m 448.016271885654 v 20.0368974192955 x 2.54284717521438 laps 0
+TEST 2450 m 832.08414820213 v 19.9698505390632 x 2.29572742114762 laps 0
+TEST 3699 m 1241.17711667416 v 20.069488224604 x 2.29607181719695 laps 1
+TEST PASS true reset 28.0 0.0
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+BUND replacement meshes 26 materials 33
+STAGE ready. [] wheels 4 / car
+PASS cabin, steering, audio, clock, lamps and precipitation checks, failures 0
+ROAD 1 length 13580.5878853798 steps 40615 finish 13574.5878853798 safe true
+ROAD 2 length 13613.7830319405 steps 40980 finish 13607.7830319405 safe true
+TOUR TEST shots 23 failures 0
+PASS Godot project import, driving loop, camera checks and reset
+3a58e06e482f840bdb086d71ce46910c4a342295d9ba2b1f9effa9cc7ba3a3a4  game/Driver_lian_skin.png
+27e8efdca1c2f2c332cbae614fb65eefeac4f6313e123593a69cf35fba37f478  game/Driver_lian_iris.png
+MASTER 450 cut 1 (2560, 1440) 278675
+MASTER 320 cut 1 (2560, 1440) 299879
+MASTER 521 cut 1 (2560, 1440) 323048
+MASTER OK forward_plus 2560x1440 60 MSAA4 FXAA 3
+WARNING: 7 RIDs of type "Texture" were leaked.
+PASS Blender Wheel and Face visibility for original, Portrait and Riviera.
+PASS offline GLB rebuild with only the two baked maps and the base driver.
+195d29beee140bf687ff04896854dc846dea3dfc04d069add3a538f0fec27db4  art/Riviera/Driver.glb
+3a58e06e482f840bdb086d71ce46910c4a342295d9ba2b1f9effa9cc7ba3a3a4  art/Riviera/lian_skin.png
+27e8efdca1c2f2c332cbae614fb65eefeac4f6313e123593a69cf35fba37f478  art/Riviera/lian_iris.png

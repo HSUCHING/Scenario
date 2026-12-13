@@ -32,13 +32,21 @@ def main():
     parser.add_argument('model',type=Path)
     parser.add_argument('output',type=Path)
     parser.add_argument('renders',type=Path,nargs='+')
-    parser.add_argument('--seated',type=Path,help='optional private original of the seated figure')
+    picture=parser.add_mutually_exclusive_group()
+    picture.add_argument('--riviera',type=Path,help='optional private studio reference')
+    picture.add_argument('--seated',type=Path,help='optional private original of the seated figure')
     args=parser.parse_args()
     if hashlib.sha256(args.model.read_bytes()).hexdigest()!=WEIGHTS:raise ValueError('unexpected landmark model')
     opts=mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path=str(args.model)),
                     num_faces=1, min_face_detection_confidence=.4)
     with mp.tasks.vision.FaceLandmarker.create_from_options(opts) as det:
-        if args.seated:
+        if args.riviera:
+            from riviera import SHA
+            if hashlib.sha256(args.riviera.read_bytes()).hexdigest()!=SHA:
+                raise ValueError('Unexpected studio reference')
+            ref=extract(det,Image.open(args.riviera).crop((914,201,1126,413)))
+            label='studio portrait [914,201,1126,413]'
+        elif args.seated:
             # Only take the central, seated face. Avoid the five faces behind it.
             image=Image.open(args.seated)
             if image.size!=(1122,1402):raise ValueError('reference layout changed')

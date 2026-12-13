@@ -1,7 +1,8 @@
-"""Project the seated figure in the reference sheet onto the *model* in Blender.
+"""Project a registered portrait onto the *model* in Blender.
 Input image is used unchanged by image texture nodes. Emit bakes exclude scene light.
 """
 from pathlib import Path
+import riviera
 import hashlib
 import bpy
 import numpy as np
@@ -44,7 +45,7 @@ def projection(x,y,z):
     weight*=1-.82*smooth((533-px)/8)*smooth((-z-33)/14)
     return (px,py,mirror,py,covered,np.clip(weight*safe,0,.89))
 
-def bake_one(head,slot,reference,output,iris=False):
+def bake_one(head,slot,reference,output,new,iris=False):
     src=head.data
     polys=[f for f in src.polygons if f.material_index==slot]
     loops=[i for f in polys for i in f.loop_indices]
@@ -64,21 +65,33 @@ def bake_one(head,slot,reference,output,iris=False):
         a,b=native.T
         px=579.96+(a-.5)*8.3
         py=481.42-(b-.5)*8.3
-        mirror=px
+        if new:
+            px=1040+(a-.5)*9.15
+            py=306.25-(b-.5)*8.92
+        mirror,my=px,py
         covered=px*0
-        weight=.48*smooth((.51-np.hypot(a-.5,b-.5))/.15)
+        weight=(.68 if new else .48)*smooth((.51-np.hypot(a-.5,b-.5))/.15)
         side=128
     else:
         xyz=verts[[v.vertex_index for v in proxy.loops]]*1000-[0,-21,137]
-        px,py,mirror,_,covered,weight=projection(*xyz.T)
+        px,py,mirror,my,covered,weight=(riviera.project if new else projection)(*xyz.T)
         side=2048
     def layer(name,coords):
         uv=proxy.uv_layers.new(name=name)
         uv.data.foreach_set('uv',np.asarray(coords,dtype=np.float32).ravel())
+    w,h=reference.size
     layer('Target',native)
-    layer('Portrait',np.column_stack(((px+.5)/1122,1-(py+.5)/1402)))
-    layer('Temple',np.column_stack(((mirror+.5)/1122,1-(py+.5)/1402)))
+    layer('Portrait',np.column_stack(((px+.5)/w,1-(py+.5)/h)))
+    layer('Temple',np.column_stack(((mirror+.5)/w,1-(my+.5)/h)))
     layer('Influence',np.column_stack((covered,weight)))
+    if new and not iris:
+        x,y,z=xyz.T
+        # Feather the lower skin into the constant neck pigment. Only
+        # the underside is affected. Never sample the source backdrop.
+        seam=smooth((-z-53)/20)*smooth((101-y)/24)
+        # Neutralise the strong vermilion in the legacy lip layer.
+        lip=smooth((y-104)/11)*np.exp(-(x/19)**4-((z+60)/9)**4)
+        layer('Neck',np.column_stack((seam,lip)))
     proxy.uv_layers.active_index=0
     proxy.uv_layers[0].active_render=True
     mat=bpy.data.materials.new('Albedo projection')
@@ -109,7 +122,20 @@ def bake_one(head,slot,reference,output,iris=False):
     link(uv('Influence'),masks.inputs[0])
     colour=blend(sample(reference,'Portrait'),sample(reference,'Temple'),masks.outputs[0])
     emission=make('ShaderNodeEmission')
-    link(blend(sample(diffuse.image,'Target'),colour,masks.outputs[1]),emission.inputs[0])
+    skin=blend(sample(diffuse.image,'Target'),colour,masks.outputs[1])
+    if new and not iris:
+        neck=make('ShaderNodeRGB')
+        neck.outputs[0].default_value=(.795,.454,.307,1)
+        m=make('ShaderNodeSeparateXYZ')
+        link(uv('Neck'),m.inputs[0])
+        skin=blend(skin,neck.outputs[0],m.outputs[0])
+        pigment=make('ShaderNodeHueSaturation')
+        pigment.inputs['Saturation'].default_value=.94
+        pigment.inputs['Value'].default_value=.96
+        link(m.outputs[1],pigment.inputs['Fac'])
+        link(skin,pigment.inputs['Color'])
+        skin=pigment.outputs[0]
+    link(skin,emission.inputs[0])
     link(emission.outputs[0],tree.nodes['Material Output'].inputs[0])
     image=bpy.data.images.new(output.name,side,side,alpha=False)
     target=make('ShaderNodeTexImage')
@@ -131,17 +157,17 @@ def bake_one(head,slot,reference,output,iris=False):
     bpy.data.materials.remove(mat)
     if not old.users:bpy.data.images.remove(old)
 
-def apply(head,slots,source,dest):
+def apply(head,slots,source,dest,new=False):
     source=Path(source).resolve()
-    if hashlib.sha256(source.read_bytes()).hexdigest()!=REFERENCE_SHA:
-        raise ValueError('Expected the original seated portrait layout. Recalibrate before using a different sheet.')
+    if hashlib.sha256(source.read_bytes()).hexdigest()!=(riviera.SHA if new else REFERENCE_SHA):
+        raise ValueError('Unexpected reference. Recalibrate before using a different sheet.')
     scene=bpy.context.scene
     scene.render.engine='CYCLES'
     scene.cycles.device='CPU'
     scene.cycles.samples=1
     scene.cycles.use_denoising=False
     reference=bpy.data.images.load(str(source))
-    assert tuple(reference.size)==(1122,1402)
-    bake_one(head,slots['Porcelain'],reference,dest/'lian_skin.png')
-    bake_one(head,slots['Reference'],reference,dest/'lian_iris.png',iris=True)
+    assert tuple(reference.size)==((1672,941) if new else (1122,1402))
+    bake_one(head,slots['Porcelain'],reference,dest/'lian_skin.png',new)
+    bake_one(head,slots['Reference'],reference,dest/'lian_iris.png',new,iris=True)
     bpy.data.images.remove(reference)
