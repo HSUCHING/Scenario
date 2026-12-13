@@ -8,7 +8,7 @@
 
 [![福州路 · 新版游戏实渲](docs/images/Cinema/Now0385.jpg)](docs/CINEMA.md)
 
-上图为首版轨迹第 385 帧在新版中的实渲。当前录制默认使用 Forward+、2560 × 1440、60 Hz 时间步。游戏和影片均已移除背景音乐。原 720p24 Release 保留历史版本，1440p60 两分钟成片尚未完成。
+上图为首版轨迹第 385 帧在新版中的实渲。当前录制默认使用 Forward+、2560 × 1440、60 Hz 时间步。游戏和影片均已移除背景音乐。原 720p24 Release 保留历史版本，1440p60 两分钟成片正在录制，交付 MP4 [上限为 800 MB](docs/CINEMA.md#两分钟成片的-800-mb-上限)。
 
 [制作对话 · 15 条原始消息](docs/CONVERSATION.md)　·　[模型、场景与算法](docs/TECHNIQUES.md)　·　[重建和测试](docs/BUILD.md)　·　[驾驶说明及素材出处](使用说明.md)　·　[验收记录](docs/VERIFICATION.md)
 

@@ -9,6 +9,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +19,17 @@ MOVIE = ROOT / "build" / "HuangpuGT_Preview720p24.mp4"
 FPS = 24
 COUNT = FPS * 120
 CUTS = (0, 120, 216, 960, 2256, COUNT)
+
+# Decimal MB. The ceiling applies to the complete MP4, including audio
+# and the fast-start index. Reserve 1% for muxing and rate-control drift.
+MAX_BYTES = 800_000_000
+AUDIO_BPS = 256_000
+MASTER_SECONDS = 120
+
+
+def video_budget(limit):
+    available = (limit * 99 // 100) * 8 // MASTER_SECONDS - AUDIO_BPS
+    return available // 100_000 * 100_000
 
 
 def need(value, message):
@@ -85,18 +97,22 @@ def encode(work, frames, movie, fps):
                     "--out", work/"drive120.wav"], cwd=ROOT, check=True)
     movie.parent.mkdir(exist_ok=True)
     partial = movie.with_suffix(".partial.mp4")
-    mux(frames, work/"drive120.wav", partial, fps)
+    attempts = mux(frames, work/"drive120.wav", partial, fps)
     info = inspect(partial, fps)
+    if fps == 60:
+        import master
+        info["quality"] = compare_frames(frames, partial, master.COUNT, master.CUTS)
+        info["delivery"] = {"limit_bytes": MAX_BYTES, "audio_bps": AUDIO_BPS,
+                            "encoder": "libx264 slow two-pass", "attempts": attempts}
     partial.replace(movie)
     (work / "verified.json").write_text(json.dumps(info, indent=2)+"\n")
     print(json.dumps(info, indent=2))
 
 
-def mux(frames, wav, partial, fps, seconds=120):
-    master = fps==60
-    size = 26 if master else 14
+def video_filters(fps):
+    size = 26 if fps == 60 else 14
     # Credit the map on-screen in the elevated sequence, as well as in metadata.
-    filters = [
+    return ",".join([
         "scale=in_range=full:out_range=tv:out_color_matrix=bt709",
         "format=yuv420p",
         "drawtext=text='© OpenStreetMap contributors   ·   www.openstreetmap.org/copyright':"
@@ -105,21 +121,79 @@ def mux(frames, wav, partial, fps, seconds=120):
         "fade=t=in:st=0:d=0.5",
         "fade=t=out:st=118.75:d=1.25",
         "setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
-    ]
-    subprocess.run([
-        "ffmpeg", "-nostdin", "-v", "warning", "-xerror", "-y", "-framerate", str(fps),
-        "-i", str(frames/"gt%05d.jpg"), "-i", str(wav), "-t", str(seconds), "-fps_mode", "passthrough",
-        "-vf", ",".join(filters), "-c:v", "libx264", "-crf", "14" if master else "16",
-        "-preset", "medium" if master else "fast",
-        "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_trc", "bt709", "-color_primaries", "bt709",
+    ])
+
+
+def mux(frames, wav, partial, fps, seconds=MASTER_SECONDS):
+    """Always read original images. No lossy intermediate or size-based cut."""
+    source = ["ffmpeg", "-nostdin", "-v", "warning", "-xerror", "-y",
+              "-framerate", str(fps), "-i", str(frames/"gt%05d.jpg")]
+    shared = ["-t", str(seconds), "-map", "0:v:0", "-fps_mode", "passthrough",
+              "-vf", video_filters(fps), "-c:v", "libx264", "-pix_fmt", "yuv420p",
+              "-colorspace", "bt709", "-color_trc", "bt709", "-color_primaries", "bt709"]
+    audio = ["-i", str(wav)]
+    output = [
+        "-map", "1:a:0",
         "-metadata", "title=浦江昼行 · Huangpu GT | After Hours",
         "-metadata", "comment=Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
-        "-c:a", "aac", "-b:a", "256k" if master else "224k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(partial)
-    ], check=True)
+        "-c:a", "aac", "-b:a", str(AUDIO_BPS if fps == 60 else 224_000),
+        "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(partial)
+    ]
+    if fps != 60:
+        subprocess.run(source + audio + shared + ["-crf", "16", "-preset", "fast"] + output,
+                       check=True)
+        return []
+    rate = video_budget(MAX_BYTES)
+    attempts = []
+    for attempt in range(3):
+        need(rate > 0, "insufficient video budget")
+        print(f"Master two-pass attempt {attempt+1}, video {rate} bps", flush=True)
+        with tempfile.TemporaryDirectory(dir=partial.parent, prefix=".x264-") as scratch:
+            video = shared + ["-preset", "slow", "-threads:v", "4", "-b:v", str(rate),
+                              "-passlogfile", str(Path(scratch)/"pass")]
+            subprocess.run(source + video + ["-pass", "1", "-an", "-f", "null", os.devnull],
+                           check=True)
+            subprocess.run(source + audio + video + ["-pass", "2"] + output, check=True)
+        size = partial.stat().st_size
+        attempts.append({"video_bps": rate, "mp4_bytes": size})
+        if size <= MAX_BYTES:
+            return attempts
+        # A rerun gets its own statistics. Keep the same 7,200 frames and PCM mix.
+        rate = rate * MAX_BYTES * 99 // (100 * size)
+    raise RuntimeError(f"Master too large after three attempts: {attempts}")
 
 
-def inspect(path, fps, seconds=120):
+def compare_frames(frames, movie, count, cuts):
+    """Measure final decoding against the same fades, credits and colour conversion."""
+    graph = (f"[0:v]{video_filters(60)}[reference];"
+             "[1:v][reference]ssim=stats_file=-:shortest=1:repeatlast=0[score]")
+    stats = subprocess.check_output([
+        "ffmpeg", "-nostdin", "-v", "error", "-xerror", "-framerate", "60",
+        "-i", str(frames/"gt%05d.jpg"), "-i", str(movie), "-filter_complex", graph,
+        "-map", "[score]", "-map", "1:a:0", "-f", "null", os.devnull
+    ], text=True)
+    scores = []
+    for line in stats.splitlines():
+        values = dict(pair.split(":", 1) for pair in line.split() if ":" in pair)
+        score = float(values["All"])
+        need(int(values["n"]) == len(scores)+1 and math.isfinite(score), "invalid SSIM sample")
+        scores.append(score)
+    need(len(scores) == count, f"decoded {len(scores)} of {count} image pairs")
+    need(cuts and cuts[0] == 0 and cuts[-1] < count, "invalid shot boundaries")
+    def summary(start, stop):
+        segment = scores[start:stop]
+        worst = min(segment)
+        return {"first": start, "count": len(segment),
+                "mean_ssim": round(sum(segment)/len(segment), 6),
+                "min_ssim": worst, "min_frame": start + segment.index(worst)}
+    shots = [summary(a, b) for a, b in zip(cuts, [*cuts[1:], count])]
+    return {**summary(0, count), "shots": shots}
+
+
+def inspect(path, fps, seconds=MASTER_SECONDS):
     import master
+    if fps == 60:
+        need(path.stat().st_size <= MAX_BYTES, f"MP4 exceeds {MAX_BYTES} bytes")
     data = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-count_frames", "-show_entries",
         "stream=codec_name,codec_type,width,height,avg_frame_rate,nb_read_frames,duration,sample_rate,channels,pix_fmt,color_space,color_primaries,color_transfer",

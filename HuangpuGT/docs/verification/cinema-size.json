@@ -1,0 +1,78 @@
+{
+  "purpose": "Two-second codec comparison only. Full 120-second delivery is pending.",
+  "scene": "156dceaa9aa9cff5f0b7b650cc84b7dbba97339818428b345a7f0bf7dcade0a6",
+  "source": {
+    "first_frame": 720,
+    "last_frame": 839,
+    "frames": 120,
+    "fps": 60,
+    "audio": "review/drive-sound.wav samples [576000,672000), engine and ambience",
+    "treatment": "Identical BT.709 transform and 0.5 s opening fade applied to both cuts."
+  },
+  "delivery": {
+    "duration_seconds": 120,
+    "max_bytes": 800000000,
+    "target_video_bps": 52500000,
+    "audio_bps": 256000,
+    "estimated_stream_bytes": 791340000
+  },
+  "metrics": "Mean and minimum per-frame SSIM All and luma PSNR in dB against identically filtered source JPEGs. min_frame is absolute.",
+  "old_x264_medium_crf14": {
+    "bytes": 17487843,
+    "ssim": 0.987614,
+    "ssim_min": 0.981642,
+    "min_frame": 839,
+    "psnr_y": 43.504529,
+    "sha256": "c65d461b092626e4dc94072b338b7383e0d8d243fdbdcf9444caf52a912bc625"
+  },
+  "x264_slow_two_pass": {
+    "bytes": 13056309,
+    "ssim": 0.984422,
+    "ssim_min": 0.978143,
+    "min_frame": 839,
+    "psnr_y": 42.158827,
+    "sha256": "6212d7cc5de21fb0285bc237dd93cd6d788981327416f0ed7927cc1a2958ab0d",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 2560,
+        "height": 1440,
+        "pix_fmt": "yuv420p",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "avg_frame_rate": "60/1",
+        "duration": "2.000000",
+        "nb_read_frames": "120"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "2.000000",
+        "nb_read_frames": "94"
+      }
+    ]
+  },
+  "detail_panel": {
+    "file": "docs/images/Cinema/Compression.png",
+    "source_frame": 810,
+    "crops_xywh": [
+      [
+        450,
+        1032,
+        630,
+        362
+      ],
+      [
+        360,
+        20,
+        630,
+        340
+      ]
+    ]
+  }
+}

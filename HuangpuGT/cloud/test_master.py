@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"source"))
@@ -37,6 +38,56 @@ class CaptureTest(unittest.TestCase):
         self.assertNotEqual(result.returncode,0)
         self.assertIn("Master requires a real Forward+ viewport", result.stderr+result.stdout)
 
+    def test_master_budget(self):
+        self.assertEqual(tour_film.MAX_BYTES,800_000_000)
+        rate=tour_film.video_budget(tour_film.MAX_BYTES)
+        self.assertEqual(rate,52_500_000)
+        self.assertLess((rate+tour_film.AUDIO_BPS)*120//8,tour_film.MAX_BYTES)
+
+    def test_oversize_retry(self):
+        # Simulate rate-control overshoot on a tiny filesystem fixture.
+        with tempfile.TemporaryDirectory(dir=ROOT/"review") as name:
+            work=Path(name)
+            movie=work/"trial.mp4"
+            sizes=iter([101,98])
+            def run(cmd,check):
+                self.assertTrue(check)
+                self.assertEqual(cmd[cmd.index("-i")+1],str(work/"gt%05d.jpg"))
+                self.assertNotIn("-fs",cmd)
+                if cmd[cmd.index("-pass")+1]=="2":
+                    self.assertIn(str(work/"drive120.wav"),cmd)
+                    movie.write_bytes(bytes(next(sizes)))
+                else:
+                    self.assertIn("-an",cmd)
+            with patch.object(tour_film,"MAX_BYTES",100), \
+                 patch.object(tour_film,"video_budget",return_value=52_500_000), \
+                 patch.object(subprocess,"run",side_effect=run) as encode:
+                attempts=tour_film.mux(work,work/"drive120.wav",movie,60)
+                self.assertEqual(encode.call_count,4)
+                self.assertEqual([a["mp4_bytes"] for a in attempts],[101,98])
+                self.assertLess(attempts[1]["video_bps"],attempts[0]["video_bps"])
+                movie.write_bytes(bytes(101))
+                with self.assertRaisesRegex(RuntimeError,"exceeds"):
+                    tour_film.inspect(movie,60)
+                self.assertEqual(encode.call_count,4)
+            self.assertFalse(list(work.glob(".x264-*")))
+
+    def test_oversize_keeps_previous_master(self):
+        with tempfile.TemporaryDirectory(dir=ROOT/"review") as name:
+            work=Path(name)
+            movie=work/"delivered.mp4"
+            movie.write_bytes(b"existing")
+            def run(cmd,check,cwd=None):
+                if "-pass" in cmd and cmd[cmd.index("-pass")+1]=="2":
+                    Path(cmd[-1]).write_bytes(bytes(101))
+            with patch.object(tour_film,"MAX_BYTES",100), \
+                 patch.object(tour_film,"video_budget",return_value=52_500_000), \
+                 patch.object(subprocess,"run",side_effect=run):
+                with self.assertRaisesRegex(RuntimeError,"too large"):
+                    tour_film.encode(work,work,movie,60)
+            self.assertEqual(movie.read_bytes(),b"existing")
+            self.assertFalse((work/"verified.json").exists())
+
     def test_movie(self):
         with tempfile.TemporaryDirectory(dir=ROOT/"review") as name:
             work = Path(name)
@@ -64,8 +115,14 @@ class CaptureTest(unittest.TestCase):
             subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i","anullsrc=r=48000:cl=stereo",
                             "-t","1",str(wav)],check=True)
             video = work/"encoder-test.mp4"
-            tour_film.mux(work,wav,video,60,1)
+            attempts=tour_film.mux(work,wav,video,60,1)
+            self.assertEqual(attempts[-1]["mp4_bytes"],video.stat().st_size)
+            self.assertFalse(list(work.glob(".x264-*")))
             tour_film.inspect(video,60,1)
+            report=tour_film.compare_frames(work,video,60,[0,24])
+            self.assertEqual([s["count"] for s in report["shots"]],[24,36])
+            self.assertTrue(24<=report["shots"][1]["min_frame"]<60)
+            self.assertGreater(report["mean_ssim"],.90)
             with self.assertRaises(RuntimeError):
                 tour_film.inspect(video,60)
             (work/"gt00001.jpg").write_bytes(first.read_bytes())
