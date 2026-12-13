@@ -8,7 +8,7 @@ mat('油纸 • 冬枣',(.289,.046,.024),.705,scale=.109,bump=.0008,weather=.7)
 mat('雪边',(.773,.877,.964),.83,scale=.12,bump=.003,weather=.43)
 for m in ('油纸 • 桐油','油纸 • 冬枣'):
     principled(m).inputs['Transmission Weight'].default_value=.13
-def traveller(num,x,step0,period,delay,robe,mantle,paper):
+def traveller(num,x,step0,period,delay,robe,mantle,paper,level=False):
     def pose(t):
         travel=t-.48
         center=V((.042*cos(t*pi),0,.769+.016*sin(2*pi*(t-.11))))
@@ -19,11 +19,17 @@ def traveller(num,x,step0,period,delay,robe,mantle,paper):
             n=math.floor(t)
             swing=n%2!=j
             s=t-n
-            k=max(0,min(1,(s-.043)/.91))
+            k=max(0,min(1,(s-.14)/.774)) if rev>=9 and not level else max(0,min(1,(s-.043)/.91))
             k=k*k*(3-2*k)
             dy=(n-1+2*k if swing else n)-travel
             z=(n-1+2*k if swing else n)-t
             h=.18*z+(.203*sin(pi*(k**.72)) if swing else 0)
+            if rev>=9:
+                # Start clearing the nosing before the toe crosses the riser.
+                h=.18*z+(.215*sin(.5*pi*min(s/.42,(1-s)/.58))**1.24 if swing else 0)
+            if level:
+                h=.074*sin(pi*s)**2 if swing else 0
+                dy*=1.24
             ankle=V((sign*.108,.4*dy-.036,h+.09))
             top=hip+V((sign*.096,0,0))
             length=(ankle-top).length
@@ -75,18 +81,20 @@ def traveller(num,x,step0,period,delay,robe,mantle,paper):
         ball(center+V((-.152,-.173,-.022)),(.164,.088,.139),'土布',18)
         cord(curved([center+V((-.278,-.204,.019)),center+V((-.152,-.254,-.038)),center+V((-.027,-.216,.017))]),.012,'檀木',8)
         return hand
-    def origin(t):return V((x,.2+.4*(step0+t-.48),.18*(step0+t+1)+.006))
+    def origin(t):
+        if level:return V((x,step0+.496*(t-.48),17.945))
+        return V((x,.2+.4*(step0+t-.48),.18*(step0+t+1)+.006))
     poses=[];grips=[]
     for i in range(period*2):
         t=i/period;grips.append(pose(t))
         poses.append(np.asarray(vs,'f').copy())
-        if i==0:person=flush('拾级 • '+str(num),True)
+        if i==0:person=flush(('朝圣 • ' if level else '拾级 • ')+str(num),True)
         else:vs.clear();ma.clear();mi.clear();fs.clear();shading.clear()
     person.shape_key_add(name='起步',from_mix=False)
     for i,v in enumerate(poses):
         block=person.shape_key_add(name='踏步 %02d'%i,from_mix=False)
         block.data.foreach_set('co',v.ravel())
-        for f in range(i-delay-2*period,266+2*period,2*period):
+        for f in range(i-delay-2*period+(360 if level else 0),(722 if level else 266)+2*period,2*period):
             for k in [-1,0,1]:
                 block.value=float(k==0);block.keyframe_insert('value',frame=f+k)
     for layer in person.data.shape_keys.animation_data.action.layers:
@@ -94,6 +102,23 @@ def traveller(num,x,step0,period,delay,robe,mantle,paper):
             for bag in st.channelbags:
                 for fc in bag.fcurves:
                     for key in fc.keyframe_points:key.interpolation='LINEAR'
+    if level:
+        # Grip, short handle and a swaying, ribbed shade. Motion follows the right hand.
+        for s in (-1,1):
+            tube((0,0,0),(s*.105,0,-.166),.006,burnt,6)
+        for z in [-.187,-.475]:
+            lathe((0,0,z),[(0,0),(0,.132),(.029,.134),(.032,0)],burnt,16)
+        lathe((0,0,0),[(-.452,.095),(-.389,.149),(-.291,.158),(-.19,.105)],'灯笼',20)
+        for c,d in trig(8):cord([(r*c,r*d,z)for z,r in [(-.452,.095),(-.389,.15),(-.291,.16),(-.19,.106)]],.004,'竹',6)
+        lamp=flush('提灯 • '+str(num),True)
+        warm=light('随行灯 • '+str(num),(0,0,0),2.74,(1,.34,.093),.13)
+        for f in range(358,724):
+            t=(f+delay-360)/period
+            keypose(person,f,origin(t))
+            hand=origin(t)+grips[(f+delay-360)%(2*period)]
+            keypose(lamp,f,hand,(.117*sin(pi*t+.4),.099*cos(pi*t),.19*sin(pi*t)))
+            keypose(warm,f,hand+V((0,0,-.34)))
+        return
     # Canopy stitched between 32 curved ribs, hub and sliding stretcher.
     tube((0,0,-.174),(0,0,.997),.012,'竹',12)
     for z,r in ((.527,.038),(.967,.059),(-.16,.024)):
