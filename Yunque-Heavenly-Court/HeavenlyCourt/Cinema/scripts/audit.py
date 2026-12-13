@@ -33,6 +33,12 @@ for ob in s.objects:
                           nonmanifold=sum(not e.is_manifold for e in bm.edges),signed_volume=round(bm.calc_volume(signed=True),2))
             bm.free()
         report['geometry'][ob.name]=result
+# Match the review surface during ray tests. Do not save changes.
+for ob in s.objects:
+    for mod in ob.modifiers:
+        if mod.type=="SUBSURF":
+            mod.quality=1
+            mod.use_limit_surface=False
 for m in sorted(s.timeline_markers,key=lambda t:t.frame):
     s.frame_set(m.frame)
     cam=s.camera
