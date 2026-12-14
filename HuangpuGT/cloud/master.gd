@@ -51,8 +51,8 @@ func light_and_focus():
     var night:float=climate.night
     var env:Environment=climate.env
     var shot:int=g.prev_shot
-    var portrait:=shot==1
-    var frontage:=shot==7
+    var wheel:=shot==1
+    var frontage:=shot in [6,7,18,20,24]
     # Preserve blue hour without flooding midnight with ambient light.
     env.ambient_light_energy*=lerpf(1.0,.49,night)
     env.tonemap_exposure=lerpf(.93,.83,night)
@@ -61,14 +61,16 @@ func light_and_focus():
     climate.fill.light_energy=lerpf(.25,.39,night)
     climate.sun.light_energy*=lerpf(1.0,.44,night)
     climate.sun.directional_shadow_max_distance=245 if frontage else 158
-    rim.light_energy=(.26 if portrait else .092)*(1.0-night*.6)
+    rim.light_energy=.092*(1.0-night*.6)
     lens.dof_blur_far_enabled=not (g.cabin or frontage or shot==12)
-    if portrait:
-        # Focus in camera space so the driver's eyes stay sharp through the dolly.
-        var target:Vector3=g.vehicle.global_transform*Vector3(-.395,1.081,.358)
-        lens.dof_blur_far_distance=-g.camera.to_local(target).z+.14
-        lens.dof_blur_far_transition=.97
-        lens.dof_blur_amount=.19
+    if not g.high and night>.01:
+        env.glow_intensity=lerpf(.11,.46,night)
+        env.glow_bloom=.047
+        env.tonemap_exposure=lerpf(.93,.92,night)
+    if wheel:
+        lens.dof_blur_far_distance=2.65
+        lens.dof_blur_far_transition=9.
+        lens.dof_blur_amount=.055
     else:
         lens.dof_blur_far_distance=12.0 if shot in [0,6,9,13,16] else 68.0
         lens.dof_blur_far_transition=49.0 if shot in [0,6,9,13,16] else 185.0

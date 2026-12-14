@@ -11,9 +11,23 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"source"))
 import master
 import tour_film
+import winter
 
 
 class CaptureTest(unittest.TestCase):
+    def test_winter_edit(self):
+        for fps in [24, 60]:
+            filters = tour_film.video_filters(fps).lower()
+            self.assertNotIn("drawtext", filters)
+            self.assertNotIn("openstreet", filters)
+        full = winter.plan("new", False)
+        shots = winter.plan("new", True)
+        self.assertEqual(sum(b-a for a,b,_,s in full if s=="new"),7200)
+        self.assertEqual(sum(b-a for a,b,_,s in shots if s=="new"),2760)
+        self.assertEqual(shots[1][-1],winter.WHEEL)
+        self.assertTrue(all(s=="new" for a,b,_,s in shots if a>=94*60))
+        self.assertEqual(list(range(7200)),[f for a,b,_,_ in shots for f in range(a,b)])
+
     def test_teardown(self):
         with tempfile.TemporaryDirectory(dir=ROOT/"review") as name:
             log=Path(name)/"test.log"
@@ -22,7 +36,7 @@ class CaptureTest(unittest.TestCase):
                 master.run_engine(cmd,log,grace=.05)
 
     def test_motion(self):
-        self.assertEqual(len(master.CUTS),23)
+        self.assertEqual(len(master.CUTS),25)
         for row in ([1,1/24,10,0,0,0], [1,1/60,10,0,0,2], [1,1/60,10,0,1.1,0],
                     [1,1/60,float("nan"),0,0,0]):
             with self.assertRaises(ValueError):

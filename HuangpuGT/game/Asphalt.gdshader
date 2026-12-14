@@ -21,4 +21,12 @@ void fragment(){
     SPECULAR = 0.31 + 0.22*wet;
     // A faint diffuse contribution preserves the texture outside lamp pools.
     EMISSION = night*base*vec3(0.022,0.031,0.057);
+    if (night>.01 && abs(world.x)<8. && abs(world.z)<140.) {
+        vec3 ray=normalize(world-CAMERA_POSITION_WORLD);
+        float y=world.z+ray.z*max(0.,world.x+17.)/max(.22,-ray.x);
+        float w=abs(fract((y+n.y*1.33)*.189)-.5);
+        float stripe=exp(-w*w*28.)*(.16+.84*pool);
+        float shine=smoothstep(.0,.35,-ray.x)*pow(1.-abs(ray.y),2.);
+        EMISSION+=vec3(.39,.142,.026)*stripe*shine*night*wet;
+    }
 }

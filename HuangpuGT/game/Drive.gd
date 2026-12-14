@@ -85,6 +85,7 @@ var weather_mode := 0
 var hour_mode := 1
 var target_rain := 0.0
 var landmarks = preload("res://Landmarks.gd").new()
+var winter = preload("res://Winter.gd").new()
 var saved_climate:=Vector3.ZERO
 var scene_time := 0.0
 var tour := "tour" in arg
@@ -116,7 +117,7 @@ func _ready():
         if "pick" in arg:
             for number in arg[arg.find("pick")+1].split(","):picks.append(int(number))
             frame=picks[0]
-        out_path+="tour/" if "pick" in arg else ("preview/production/" if "preview" in arg else "production/")
+        out_path+="tour/" if "pick" in arg else ("winter-preview/production/" if "preview" in arg else "production/")
         DirAccess.make_dir_recursive_absolute(out_path)
         trip=FileAccess.open(out_path+"sound_%06d.csv"%frame,FileAccess.WRITE)
     for item in city.find_children("*","MeshInstance3D",true,false):
@@ -266,6 +267,9 @@ func _ready():
     weather.configure(env,sunshine,city,vehicle,cpu)
     city.add_child(landmarks)
     if "baseline" not in arg:landmarks.build(city)
+    if "baseline" not in arg:
+        city.add_child(winter)
+        winter.build(city)
     for i in 38:
         for s in [-1,1]:weather.bund_points.append(point((i+.4)*LAP/38,s*8.69,7.52))
     weather.add_glow(weather.lamp_root,weather.bund_points,Vector3(1.0,.62,.28),6.0)
@@ -366,7 +370,7 @@ func pose():
                 continue
         elif tour or long_demo:
             if i==0:d=meter+48+12*sin(time*.2)
-            elif prev_shot in [20,21]:d=meter+[0,81,115][i]-(speed+13)*cut_age
+            elif drive_time>=94.:d=40.+[0.,182.,316.][i]-10.*(drive_time-94.)
             else:d=meter+[0,179,218][i]-(speed+10)*cut_age
         actor.position=point(d,x,0.006)
         actor.visible=actor.position.distance_to(vehicle.position)<203
@@ -896,7 +900,9 @@ func select_road(index:int):
 func update_scene(t:float):
     weather.follow(vehicle,camera,t,speed,high)
     if high:freeway.set_night(weather.night)
-    else:landmarks.set_night(weather.night)
+    else:
+        landmarks.set_night(weather.night,t)
+        if winter.is_inside_tree():winter.tick(weather.night,t)
     var km:=roundi(absf(speed)*3.6)
     if km!=last_speed:
         dash.text=str(km)

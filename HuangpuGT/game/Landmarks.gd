@@ -52,7 +52,9 @@ func finish(m:StandardMaterial3D,id:String)->ShaderMaterial:
     if m.normal_texture:shader.set_shader_parameter("grains",m.normal_texture)
     return shader
 
-func set_night(value:float):
+func set_night(value:float,t:float=0.0):
+    if value>0.:
+        for m in shaders.values():m.set_shader_parameter("seconds",t)
     if is_equal_approx(last_value,value):return
     for m in shaders.values():m.set_shader_parameter("night",value)
     last_value=value

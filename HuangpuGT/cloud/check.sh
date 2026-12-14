@@ -22,7 +22,7 @@ for script in master reference; do
 done
 "$bin" --headless --path game --quit-after 3 -- check 2>&1 | tee review/drive.log
 "$bin" --headless --path game --script ../cloud/tour_check.gd --quit-after 180 2>&1 | tee review/tour-check.log
-grep -q '^TOUR TEST shots 23 failures 0' review/tour-check.log
+grep -q '^TOUR TEST shots 25 failures 0' review/tour-check.log
 if grep -E 'ERROR:|SCRIPT ERROR|Parse Error|Failed to load|Failed loading|Error importing|Cannot open file' review/{import,drive,tour-check,master-check,reference-check}.log; then
   exit 1
 fi

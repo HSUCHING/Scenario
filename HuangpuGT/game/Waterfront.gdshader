@@ -10,6 +10,7 @@ varying vec3 wp;
 varying vec3 norm;
 void vertex(){
     if(distant && VERTEX.x< -109.)VERTEX.y*=.37;
+    if(distant && VERTEX.x>280.) VERTEX=vec3(0.,-1000.,0.);
     wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
     norm=MODEL_NORMAL_MATRIX*NORMAL;
 }

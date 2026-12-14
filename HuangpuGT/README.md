@@ -1,6 +1,10 @@
 # 浦江昼行 · Huangpu GT
 
-驾驶红色 Aston Martin Vantage Roadster，在外滩环线计时，或切换到延安高架路双向主线。新版本 **After Hours** 加入了驾驶员、重建的汇丰大楼与海关大楼、晨昏和降雨、夜景灯光和随车速、路况变化的立体声原声。按 **F8** 可观看从清晨到深夜的 120 秒游戏演示。
+驾驶红色 Aston Martin Vantage Roadster，在外滩环线计时，或切换到延安高架路双向主线。**After Hours** 加入了驾驶员、重建的汇丰大楼与海关大楼、晨昏和降雨、夜景灯光和随车速、路况变化的立体声原声。按 **F8** 可观看从清晨到深夜的 120 秒游戏演示。
+
+[**冬夜流光**](docs/WINTER.md) 将 F8 演示更新为 25 个镜头。新建的陆家嘴模型、车内外切换、外滩夜间灯光秀和圣诞街景均可在游戏中查看。
+
+[![陆家嘴雨夜 · Godot 实渲](docs/images/Winter/Lujiazui.jpg)](docs/WINTER.md)
 
 [首版同机位对照与 1440p60 录制](docs/CINEMA.md) · [After Hours](docs/AFTER_HOURS.md) · [驾驶员模型](docs/DRIVER.md) · [演播室参考版驾驶员与实渲](docs/RIVIERA.md) · [前一版投影贴图](docs/PORTRAIT.md) · [高架来源与精度](docs/ROUTE.md) · [车辆与环境原声](docs/MUSIC.md) · [原版渲染](docs/images/Preview.jpg)
 
@@ -8,7 +12,7 @@
 
 [![福州路 · 新版游戏实渲](docs/images/Cinema/Now0385.jpg)](docs/CINEMA.md)
 
-上图为首版轨迹第 385 帧在新版中的实渲。当前录制默认使用 Forward+、2560 × 1440、60 Hz 时间步。游戏和影片均已移除背景音乐。[两分钟 1440p60 成片](docs/CINEMA.md#两分钟成片验收)已完成，MP4 为 788.05 MB，第 5 至 9 秒改为前轮跟拍。旧的 720p24 Release 保留原版内容。
+上图为首版轨迹第 385 帧在新版中的实渲。当前录制默认使用 Forward+、2560 × 1440、60 Hz 时间步。游戏和影片均已移除背景音乐。[上一版两分钟 1440p60 成片](docs/CINEMA.md#两分钟成片验收)已完成，MP4 为 788.05 MB，第 5 至 9 秒改为前轮跟拍。旧的 720p24 Release 保留原版内容。
 
 [制作对话 · 15 条原始消息](docs/CONVERSATION.md)　·　[模型、场景与算法](docs/TECHNIQUES.md)　·　[重建和测试](docs/BUILD.md)　·　[驾驶说明及素材出处](使用说明.md)　·　[验收记录](docs/VERIFICATION.md)
 
@@ -29,7 +33,8 @@
 | [art/Bund.blend](art/Bund.blend) · [街景 GLB](game/Bund.glb) | 外滩建筑、对岸天际线、路面、路牌、照明与 209 棵树 |
 | [art/Driver.blend](art/Driver.blend) · [角色 GLB](game/Driver.glb) | 低马尾、面部、手臂、服装和表情形状键 |
 | [art/HSBC.blend](art/HSBC.blend) · [art/Customs.blend](art/Customs.blend) | 游戏加载时替换原版模型，原始街景保持可回溯 |
-| [game/Tour.gd](game/Tour.gd) · [影片脚本](source/tour_film.py) | 23 个镜头及昼夜、雨量和湿度曲线 |
+| [art/Pudong.blend](art/Pudong.blend) · [陆家嘴 GLB](game/Pudong.glb) | 东方明珠、三座摩天楼、滨江会议中心和周边街区 |
+| [game/Tour.gd](game/Tour.gd) · [影片脚本](source/tour_film.py) | 25 个镜头及昼夜、雨量和湿度曲线 |
 | [HuangpuGT_AfterHours.blend](HuangpuGT_AfterHours.blend) | 新版静态合成，含驾驶员、车辆、两栋新建筑和 26 张内嵌图片 |
 | [HuangpuGT.blend](HuangpuGT.blend) | 车辆和上海街景合成的静态场景 |
 | [HuangpuGT_Drive.blend](HuangpuGT_Drive.blend) | Blender 5.3 原生动画，60 fps，第 1 至 1800 帧。打开默认位于第 399 帧 |

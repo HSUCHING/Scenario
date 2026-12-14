@@ -1,5 +1,7 @@
 # 从首版画面核对本轮改动
 
+> 本页记录[上一版 23 镜头影片](https://github.com/HSUCHING/Scenario/tree/3ef50cda28c7922fd031d31659e4c507c6e2f006/HuangpuGT)。当前分支的录制方式和片尾镜头见[冬夜流光](WINTER.md)。
+
 基准为《制作上海地标写实赛车游戏影片》交付的 [c823564](https://github.com/HSUCHING/Scenario/commit/c823564) 工程、[交付时福州路画面](images/look6.41.jpg)、[30 秒逐秒预览](images/MP4.jpg) 及 [1,800 帧相机表](../film/frames/views.csv)。首版使用 Apple M2 Max、Metal、Forward+，30 秒影片为 2560 × 1440、60 fps。首版 Cycles 静帧单独记录在[路径追踪预览](images/paths.jpg)。
 
 ## 同机位看差异

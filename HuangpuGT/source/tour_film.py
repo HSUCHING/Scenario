@@ -13,9 +13,9 @@ import tempfile
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / "review/preview"
+WORK = ROOT / "review/winter-preview"
 FRAMES = WORK / "production"
-MOVIE = ROOT / "build" / "HuangpuGT_Preview720p24.mp4"
+MOVIE = ROOT / "build" / "HuangpuGT_Winter_Preview720p24.mp4"
 FPS = 24
 COUNT = FPS * 120
 CUTS = (0, 120, 216, 960, 2256, COUNT)
@@ -93,7 +93,14 @@ def verify_preview():
 
 
 def encode(work, originals, movie, fps):
-    """Use the wheel cut for both x264 passes and the decoded comparison."""
+    """The winter tour records the wheel camera directly in the 60 Hz edit."""
+    need(fps in (FPS, 60), "wrong cadence")
+    edit = dict(camera="game/Tour.gd", first=300, end_exclusive=540, fps=60, count=240)
+    return _encode_sequence(work, originals, movie, fps, edit if fps == 60 else None)
+
+
+def encode_legacy(work, originals, movie, fps):
+    """Archive support for the original 23-shot tour with a separate wheel insert."""
     if fps == FPS:
         return _encode_sequence(work, originals, movie, fps)
     import rolling
@@ -124,14 +131,10 @@ def _encode_sequence(work, frames, movie, fps, edit=None):
 
 
 def video_filters(fps):
-    size = 26 if fps == 60 else 14
-    # Credit the map on-screen in the elevated sequence, as well as in metadata.
+    # Online exhibition carries the map credit in its description and metadata.
     return ",".join([
         "scale=in_range=full:out_range=tv:out_color_matrix=bt709",
         "format=yuv420p",
-        "drawtext=text='© OpenStreetMap contributors   ·   www.openstreetmap.org/copyright':"
-        f"font='DejaVu Sans':fontsize={size}:fontcolor=white@0.88:shadowx=1:shadowy=1:"
-        f"x={size*2}:y=h-{size*2}:enable='between(t,40,93.999)'",
         "fade=t=in:st=0:d=0.5",
         "fade=t=out:st=118.75:d=1.25",
         "setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
@@ -148,7 +151,7 @@ def mux(frames, wav, partial, fps, seconds=MASTER_SECONDS):
     audio = ["-i", str(wav)]
     output = [
         "-map", "1:a:0",
-        "-metadata", "title=浦江昼行 · Huangpu GT | After Hours",
+        "-metadata", "title=浦江昼行 · Huangpu GT | 冬夜流光",
         "-metadata", "comment=Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
         "-c:a", "aac", "-b:a", str(AUDIO_BPS if fps == 60 else 224_000),
         "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(partial)
@@ -178,7 +181,7 @@ def mux(frames, wav, partial, fps, seconds=MASTER_SECONDS):
 
 
 def compare_frames(frames, movie, count, cuts):
-    """Measure final decoding against the same fades, credits and colour conversion."""
+    """Measure final decoding against the same fades and colour conversion."""
     graph = (f"[0:v]{video_filters(60)}[reference];"
              "[1:v][reference]ssim=stats_file=-:shortest=1:repeatlast=0[score]")
     stats = subprocess.check_output([
@@ -231,16 +234,17 @@ def gallery(work, movie, fps):
     folder = work / "gallery"
     folder.mkdir(parents=True, exist_ok=True)
     # Seconds measured against the original edit.
-    second = "FrontWheel" if fps == 60 else "Driver"
+    second = "FrontWheel"
     views = {second: 180, "Dawn": 36, "Bund": 365, "Wheel": 502, "Elevated": 1028,
-             "Rain": 1181, "BlueHour": 1799, "Pudong": 2410, "Nocturne": 2568}
+             "Rain": 1181, "BlueHour": 1799, "Pudong": 2304, "Nocturne": 2664,
+             "Lights": 2748, "Finale": 2846, "Pearl": 888, "Crane": 775, "Xmas": 2572}
     for name,frame in views.items():
         subprocess.run([
             "ffmpeg", "-v", "error", "-y", "-ss", str(frame / 24.0),
             "-i", str(movie), "-frames:v", "1", "-q:v", "1", str(folder / (name + ".jpg"))
         ], check=True)
     subprocess.run(["magick", "montage", *[str(folder/(name+".jpg")) for name in
-                    ("Dawn",second,"Bund","Elevated","BlueHour","Pudong")],
+                    ("Dawn",second,"Pearl","Elevated","Pudong","Nocturne","Lights","Finale")],
                     "-tile", "2x", "-geometry", "812x457+2+2", "-background", "#10151b",
                     "-quality", "94", str(folder / "Preview.jpg")], check=True)
 
@@ -264,15 +268,11 @@ if __name__ == "__main__":
         cli.error("stills, rolling, retakes and partial verification require the master profile")
     if not options.preview:
         import master
-        import rolling
         try:
-            work = ROOT/"review/master60"/master.fingerprint()[:16]
-            if options.task in ("rolling", "all") or (options.task == "record" and not options.range):
-                rolling.capture(work, options.retake)
-            if options.task != "rolling":
-                master.run(options, encode, gallery)
-            if options.task == "verify" and not options.range:
-                print("Verified wheel insert", rolling.verify(work, work/"frames")[1])
+            if options.task == "rolling":
+                options.task = "record"
+                options.range = (300, 540)
+            master.run(options, encode, gallery)
         except ValueError as error:
             cli.exit(1, f"Master rejected: {error}\n")
     else:

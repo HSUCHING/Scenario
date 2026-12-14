@@ -7,6 +7,7 @@ uniform vec3 pigment : source_color;
 uniform float rough;
 uniform float metal;
 uniform float night;
+uniform float seconds;
 uniform bool mapped;
 uniform bool bumped;
 uniform bool bank;
@@ -58,6 +59,30 @@ void fragment(){
         light=vec3(4,2.75,1.45);
     } else if(kind==5) {
         light=vec3(.14,.19,.18)*(.7+.3*facade_normal.y);
+    }
+    // Follow the light fan from the dome to the clock tower. Wash stone
+    // independently from the glowing window interiors and gilded reliefs.
+    float sweep=seconds-107.;
+    float x=-local.z;
+    float w=0.5+0.5*sin(.11*x+.09*y-1.56*sweep);
+    float chase=exp(-.00175*pow(abs(x-14.*sweep+30.),2.0));
+    float arc=abs(fract((along+.11*y)/10.8)-.5);
+    float pulse=pow(.5+.5*cos(1.28*y-.11*along-3.7*sweep),9.);
+    float zone=smoothstep(1.,3.,y);
+    vec3 champagne=vec3(1.58,.73,.24);
+    vec3 jewel=mix(vec3(.048,.17,1.34),vec3(1.21,.025,.072),w);
+    float show=smoothstep(.16,.84,w)*zone;
+    if(kind==0 || kind==1){
+        float rim=pow(max(0.,1.-abs(facade_normal.y)),2.);
+        float fan=pow(.5+.5*cos(along*1.14+.9*cos(y*.17+sweep*.92)),2.);
+        float contour=(.15+.85*fan)*(.55+.45*rim);
+        vec3 painted=mix(champagne,jewel,.97*show);
+        light*=.72-.43*show;
+        light+=base*painted*contour*(1.02+chase*1.55);
+        if(kind==1)light+=champagne*(.085+.44*pulse+.41*chase);
+        light+=vec3(.85,.48,.25)*zone*pulse*.14*smoothstep(.34,.49,arc);
+    }else if(kind==5){
+        light+=mix(vec3(.11,.32,.48),champagne,w)*(.52+.32*pulse);
     }
     ALBEDO=visible;
     ROUGHNESS=rough;

@@ -102,16 +102,34 @@ func check():
     key(KEY_F8)
     var shots:={}
     var trace:=FileAccess.open(ProjectSettings.globalize_path("res://../review/tour60.csv"),FileAccess.WRITE)
+    var was_fast:=false
+    var rushes:=0
+    var peak_speed:=0.0
+    var steady:=true
+    var trace_ok:=true
+    var high_shots:={}
     for f in 7200:
         game.demo_time=f/60.0
         game._process(.00001)
         shots[game.prev_shot]=true
+        steady=steady and game.speed>0.
+        if game.speed>24.05 and not was_fast:rushes+=1
+        was_fast=game.speed>24.05
+        peak_speed=maxf(peak_speed,game.speed)
+        if f>=94*60:
+            trace_ok=trace_ok and game.road_id==0 and absf(game.meter-40.-9.85*(f/60.-94.))<.001
+        if game.camera.position.y-game.vehicle.position.y>20.:
+            high_shots[game.prev_shot]=true
         trace.store_line("%.9f,%.4f,%d,%.6f"%[f/60.0,game.speed,int(game.cabin),game.weather.rain])
         if not game.camera.position.is_finite() or not game.vehicle.position.is_finite():
             expect(false,"tour transforms")
             break
     trace.close()
-    expect(shots.size()==23 and game.weather.calendar>23.4,"complete tour")
+    expect(steady and rushes==1 and absf(peak_speed-27.5)<.01,"moving throughout with one speed run")
+    expect(trace_ok,"no repeat or backwards step on final Bund pass")
+    expect(high_shots.size()>=4,"aerial cameras")
+    expect(game.winter.east.size()>=24 and game.winter.decorations.visible,"winter lights and skyline")
+    expect(shots.size()==25 and game.weather.calendar>23.4,"complete tour")
     key(KEY_F8)
     expect(not game.long_demo and not game.high and game.speed==0,"exit tour")
     # The headless run simulates two minutes within a single main-loop tick.

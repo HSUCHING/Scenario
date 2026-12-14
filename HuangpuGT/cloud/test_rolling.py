@@ -59,7 +59,7 @@ class WheelCut(unittest.TestCase):
         (self.take/"gt00539.jpg").unlink()
         with patch.object(tour_film, "_encode_sequence") as encoder:
             with self.assertRaisesRegex(ValueError, "missing recorded frame 539"):
-                tour_film.encode(self.work, self.original, self.work/"movie.mp4", 60)
+                tour_film.encode_legacy(self.work, self.original, self.work/"movie.mp4", 60)
             encoder.assert_not_called()
         self.assertFalse(list(self.work.glob("cut-*")))
 
