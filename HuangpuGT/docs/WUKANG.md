@@ -1,5 +1,7 @@
 # 武康晨光 · 外滩星夜
 
+[**下载《武康晨光 · 外滩星夜》MP4 · 1440p60 · 774.85 MB**](https://github.com/HSUCHING/Scenario/raw/refs/tags/huangpu-gt-wukang-1440p60/HuangpuGT/HuangpuGT_Wukang_1440p60.mp4) · [GitHub Release](https://github.com/HSUCHING/Scenario/releases/tag/huangpu-gt-wukang-1440p60) · [25 镜预览](images/Wukang/Shots.jpg) · [回下载校验](verification/wukang-download.json)
+
 游戏中按 **K** 进入武康大楼街区，再按一次回外滩。按 **F8** 播放两分钟的昼夜演示。演示采用三处独立场景，在镜头切换时衔接道路。武康路口至外滩的市区道路没有逐米测绘，也不能在游戏里沿单一路线连续开完。
 
 | 片中时间 | 路线与动作 |

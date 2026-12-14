@@ -1,5 +1,7 @@
 # 浦江昼行 · Huangpu GT
 
+[**下载《武康晨光 · 外滩星夜》MP4 · 1440p60 · 774.85 MB**](https://github.com/HSUCHING/Scenario/raw/refs/tags/huangpu-gt-wukang-1440p60/HuangpuGT/HuangpuGT_Wukang_1440p60.mp4) · [GitHub Release](https://github.com/HSUCHING/Scenario/releases/tag/huangpu-gt-wukang-1440p60) · [25 镜预览](docs/images/Wukang/Shots.jpg) · [回下载校验](docs/verification/wukang-download.json)
+
 按 **F8** 播放 [《武康晨光 · 外滩星夜》](docs/WUKANG.md) 120 秒演示。红色敞篷车从武康大楼街角出发，初雨合篷，经过延安高架，停雨后收篷，深夜驶过外滩万国建筑群。影片只保留车辆和环境原声。按 **K** 可独立驾驶武康大楼街区。
 
 [![武康大楼街角 · Godot Forward+ 实渲](docs/images/Wukang/Morning.jpg)](docs/WUKANG.md)
