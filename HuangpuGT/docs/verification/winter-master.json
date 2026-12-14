@@ -1,0 +1,231 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 2560,
+      "height": 1440,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "avg_frame_rate": "60/1",
+      "duration": "120.000000",
+      "nb_read_frames": "7200"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "avg_frame_rate": "0/0",
+      "duration": "120.000000",
+      "nb_read_frames": "5625"
+    }
+  ],
+  "bytes": 791163918,
+  "sha256": "3815e5190e4ee303f947bdad8210f5cd588797d9c8687178645204c6a6e2b94f",
+  "quality": {
+    "first": 0,
+    "count": 7200,
+    "mean_ssim": 0.973483,
+    "min_ssim": 0.933717,
+    "min_frame": 2098,
+    "shots": [
+      {
+        "first": 0,
+        "count": 300,
+        "mean_ssim": 0.977074,
+        "min_ssim": 0.971418,
+        "min_frame": 30
+      },
+      {
+        "first": 300,
+        "count": 240,
+        "mean_ssim": 0.989505,
+        "min_ssim": 0.988652,
+        "min_frame": 339
+      },
+      {
+        "first": 540,
+        "count": 300,
+        "mean_ssim": 0.977112,
+        "min_ssim": 0.964856,
+        "min_frame": 839
+      },
+      {
+        "first": 840,
+        "count": 300,
+        "mean_ssim": 0.958042,
+        "min_ssim": 0.950549,
+        "min_frame": 985
+      },
+      {
+        "first": 1140,
+        "count": 300,
+        "mean_ssim": 0.973392,
+        "min_ssim": 0.952898,
+        "min_frame": 1425
+      },
+      {
+        "first": 1440,
+        "count": 360,
+        "mean_ssim": 0.956411,
+        "min_ssim": 0.945892,
+        "min_frame": 1655
+      },
+      {
+        "first": 1800,
+        "count": 300,
+        "mean_ssim": 0.944182,
+        "min_ssim": 0.933717,
+        "min_frame": 2098
+      },
+      {
+        "first": 2100,
+        "count": 300,
+        "mean_ssim": 0.986523,
+        "min_ssim": 0.983662,
+        "min_frame": 2399
+      },
+      {
+        "first": 2400,
+        "count": 360,
+        "mean_ssim": 0.967478,
+        "min_ssim": 0.956377,
+        "min_frame": 2467
+      },
+      {
+        "first": 2760,
+        "count": 300,
+        "mean_ssim": 0.98047,
+        "min_ssim": 0.973403,
+        "min_frame": 2771
+      },
+      {
+        "first": 3060,
+        "count": 300,
+        "mean_ssim": 0.98545,
+        "min_ssim": 0.981417,
+        "min_frame": 3095
+      },
+      {
+        "first": 3360,
+        "count": 300,
+        "mean_ssim": 0.980272,
+        "min_ssim": 0.977629,
+        "min_frame": 3657
+      },
+      {
+        "first": 3660,
+        "count": 300,
+        "mean_ssim": 0.986301,
+        "min_ssim": 0.978215,
+        "min_frame": 3686
+      },
+      {
+        "first": 3960,
+        "count": 300,
+        "mean_ssim": 0.976928,
+        "min_ssim": 0.973897,
+        "min_frame": 4065
+      },
+      {
+        "first": 4260,
+        "count": 360,
+        "mean_ssim": 0.971095,
+        "min_ssim": 0.964213,
+        "min_frame": 4619
+      },
+      {
+        "first": 4620,
+        "count": 360,
+        "mean_ssim": 0.986883,
+        "min_ssim": 0.985364,
+        "min_frame": 4979
+      },
+      {
+        "first": 4980,
+        "count": 300,
+        "mean_ssim": 0.98267,
+        "min_ssim": 0.979918,
+        "min_frame": 5059
+      },
+      {
+        "first": 5280,
+        "count": 360,
+        "mean_ssim": 0.97478,
+        "min_ssim": 0.97073,
+        "min_frame": 5559
+      },
+      {
+        "first": 5640,
+        "count": 240,
+        "mean_ssim": 0.983853,
+        "min_ssim": 0.98008,
+        "min_frame": 5703
+      },
+      {
+        "first": 5880,
+        "count": 240,
+        "mean_ssim": 0.966542,
+        "min_ssim": 0.960076,
+        "min_frame": 6118
+      },
+      {
+        "first": 6120,
+        "count": 240,
+        "mean_ssim": 0.955685,
+        "min_ssim": 0.942348,
+        "min_frame": 6310
+      },
+      {
+        "first": 6360,
+        "count": 180,
+        "mean_ssim": 0.973672,
+        "min_ssim": 0.965864,
+        "min_frame": 6539
+      },
+      {
+        "first": 6540,
+        "count": 240,
+        "mean_ssim": 0.961989,
+        "min_ssim": 0.955718,
+        "min_frame": 6778
+      },
+      {
+        "first": 6780,
+        "count": 180,
+        "mean_ssim": 0.965628,
+        "min_ssim": 0.958732,
+        "min_frame": 6958
+      },
+      {
+        "first": 6960,
+        "count": 240,
+        "mean_ssim": 0.971956,
+        "min_ssim": 0.956274,
+        "min_frame": 6999
+      }
+    ]
+  },
+  "shot_2": {
+    "first": 300,
+    "count": 240,
+    "source": "71ffaa0620710ee1c68e2a361eb89d8ef44c84e33a1f11243c428a7d444540f4",
+    "sha256_list": "e9a5cac2444998fe8ef8a278f97a16d69b997de141a14bb339b11d6347bd2f2f"
+  },
+  "delivery": {
+    "limit_bytes": 800000000,
+    "audio_bps": 256000,
+    "encoder": "libx264 slow two-pass",
+    "attempts": [
+      {
+        "video_bps": 52500000,
+        "mp4_bytes": 791163918
+      }
+    ]
+  }
+}
