@@ -26,17 +26,25 @@
 
 ## 两分钟演示的关键帧
 
-| 驾驶员 · 7.5 秒 | 海关与汇丰 · 37.5 秒 |
+| 左前轮 · 5 秒 | 海关与汇丰 · 37.5 秒 |
 | --- | --- |
-| [![驾驶员](images/Cinema/Driver.jpg)](images/Cinema/Driver.jpg) | [![钟楼](images/Cinema/Frontage.jpg)](images/Cinema/Frontage.jpg) |
+| [![低机位跟拍](images/Cinema/FrontWheel.jpg)](images/Cinema/FrontWheel.jpg) | [![钟楼](images/Cinema/Frontage.jpg)](images/Cinema/Frontage.jpg) |
 | [![高架](images/Cinema/Elevated.jpg)](images/Cinema/Elevated.jpg) | [![外滩夜行](images/Cinema/Night.jpg)](images/Cinema/Night.jpg) |
 | 延安高架 · 42.5 秒 | 外滩 · 107.5 秒 |
 
 地图数据 © OpenStreetMap contributors，采用 [ODbL 1.0](https://www.openstreetmap.org/copyright)。桥下的铺装、树池、灯和路缘均为程序生成，桥面高程与匝道仍有简化，详见[地图精度](ROUTE.md)。
 
-[录制场景](../cloud/master.gd) 采样 [Tour.gd](../game/Tour.gd) 的昼夜与 23 个分镜。调整了第 2 和第 8 个镜头的相机。特写跟随眼部所在的相机空间距离调整焦点，立面全景关闭景深。驾驶员眼球减弱了反射，发际线加入不规则的短发。沿江树池加入分块实例化的叶片。车漆调整金属度与清漆粗糙度，路面和影子由场景实时计算。
+[录制场景](../cloud/master.gd) 采样 [Tour.gd](../game/Tour.gd) 的昼夜与 23 个分镜。第 8 个镜头拍摄立面全景，关闭景深。驾驶员眼球减弱了反射，发际线加入不规则的短发。沿江树池加入分块实例化的叶片。车漆调整金属度与清漆粗糙度，路面和影子由场景实时计算。
 
 游戏与所有新录制入口只使用[车辆及环境音](MUSIC.md)。历史发布文件没有改动。120 秒、1440p60 新母版正在录制，整片仍待逐镜验收。
+
+### 第 2 个镜头改为前轮跟拍
+
+1440p60 正片在第 5 秒切到左前轮，沿翼子板移向侧面，第 9 秒切回滨江远景。第 299 帧和第 540 帧都保留。第 300 至 539 帧全部使用[新机位](../cloud/rolling.gd)独立拍摄，焦点落在轮圈和翼子板上。位置、朝向、转速、光照时刻、车速和路况均依照原始时间线。全片仍为 120 秒，原始车辆与环境音轨没有剪接。其他镜头中的驾驶员、游戏内 F8 回放和历史 720p24 视频不变。
+
+[剪辑脚本](../source/rolling.py)单独保存补拍帧，按场景和机位脚本的摘要区分不同版本。原素材保留在录制目录。合成时先核对补拍画面的时间、车速、座舱状态、雨量和分镜编号，再检查新旧镜头没有共用任何帧。缺帧或时间线不符时停止编码。两遍编码与解码后比对使用同一组剪辑后的原始图像。验收报告的 `shot_2` 字段记录替换区间和摘要。
+
+[6 秒试片的解码画面](images/Cinema/WheelCuts.jpg)与[校验记录](verification/cinema-wheel.json)覆盖第 4 至第 10 秒。首尾各保留一秒原镜头，中间 240 帧与旧特写没有任何相同的帧。360 帧解码检查通过，前轮段平均 SSIM 为 0.9924。试片单独加了半秒淡入，主片只在片头淡入。音轨为该时段的引擎和环境声。检查范围限于此段，整片仍在录制。
 
 ## 两分钟成片的 800 MB 上限
 
@@ -112,6 +120,10 @@ python3 source/tour_film.py stills --frames 450 2250 2550 6450
 python3 source/tour_film.py record --range 1948 1951
 python3 source/tour_film.py verify --range 1948 1951
 
+# 已经分段录完原始素材的工程可单独补拍第 2 镜。重拍时加 --retake。
+bash cloud/record.sh rolling
+
+# 整片 record 或 all 也会自动采集或复用前轮镜头。
 # 按镜头分批，已通过验证的完整批次可以跳过。
 python3 source/tour_film.py record
 python3 source/tour_film.py verify
@@ -119,11 +131,11 @@ python3 source/tour_film.py encode
 python3 source/tour_film.py gallery
 ```
 
-- **正式路径**。`review/master60/<版本指纹>/` 保存录制日志、抽帧 PNG 和连续帧。指纹覆盖游戏根目录的资源、脚本和母版采集器。换镜头及跳帧后预热 14 次，前 10 次降低主视口开销，反射探针独立绘制。随后以 1∶1 解析度稳定 4 次并采集下一帧。每次采集验证渲染器、尺寸、缩放、探针和抗锯齿。使用 `--retake` 强制重拍。
+- **正式路径**。`review/master60/<版本指纹>/` 保存录制日志、抽帧 PNG 和连续帧。指纹覆盖游戏根目录的资源、脚本和母版采集器。前轮跟拍在同一目录的 `rolling/` 下单独保存。基础录制的 `stills` 和分段 `verify --range` 只检查原始素材，完整 `verify` 和 `encode` 会检查补拍镜头。换镜头及跳帧后预热 14 次，前 10 次降低主视口开销，反射探针独立绘制。随后以 1∶1 解析度稳定 4 次并采集下一帧。每次采集验证渲染器、尺寸、缩放、探针和抗锯齿。使用 `--retake` 强制重拍。
 - **编码**。缺帧、哈希重复或不一致、黑场、分辨率错误、时间戳与镜头编号错位都会中止。使用完整轨迹生成 48 kHz 双声道音频，以 60 fps 读取原生图像，不做插帧或放大。编码后 ffprobe 重新计数，检查 BT.709、声画时长和音轨。通过后才写入 `build/HuangpuGT_Master_1440p60.mp4`。
 - **低成本预览**。仅 `python3 source/tour_film.py all --preview` 会走独立的 OpenGL 720p24 流程。预览素材写入 `review/preview/`，影片写入 `build/HuangpuGT_Preview720p24.mp4`。旧 `review/production/` 和既有 MP4 均保留。
 
-录制参数只保证技术规格。正式发布前要复查各个镜头的开头、中段、末尾与连续回放，特别是眨眼、发际线、反光跳变、夜间道路亮度和相机穿插。对照首版视线和主体轮廓，分别检查窗格是否闪烁、暗部是否仍可分辨轮毂，以及交通车是否遮挡主车。原始测试见[游戏包解压后的云端记录](verification/cinema-cloud.txt)。
+录制参数只保证技术规格。正式发布前要复查各个镜头的开头、中段、末尾与连续回放，特别是第 5、9 秒的切点、轮圈旋转、反光跳变、夜间道路亮度和相机穿插。对照首版视线和主体轮廓，分别检查窗格是否闪烁、暗部是否仍可分辨轮毂，以及交通车是否遮挡主车。原始测试见[游戏包解压后的云端记录](verification/cinema-cloud.txt)。
 
 ### 固定机位检查
 

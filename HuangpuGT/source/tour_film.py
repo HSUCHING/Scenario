@@ -92,7 +92,20 @@ def verify_preview():
     print("Validated", len(hashes), "unique images and samples", flush=True)
 
 
-def encode(work, frames, movie, fps):
+def encode(work, originals, movie, fps):
+    """Use the wheel cut for both x264 passes and the decoded comparison."""
+    if fps == FPS:
+        return _encode_sequence(work, originals, movie, fps)
+    import rolling
+    need(fps == rolling.FPS, "wrong master cadence")
+    with tempfile.TemporaryDirectory(dir=work, prefix="cut-") as name:
+        frames = Path(name)
+        edit = rolling.assemble(work, originals, frames)
+        print("Verified complete wheel insert", edit, flush=True)
+        _encode_sequence(work, frames, movie, fps, edit)
+
+
+def _encode_sequence(work, frames, movie, fps, edit=None):
     subprocess.run([sys.executable, "source/soundtrack.py", "--csv", work/"trip.csv",
                     "--out", work/"drive120.wav"], cwd=ROOT, check=True)
     movie.parent.mkdir(exist_ok=True)
@@ -102,6 +115,7 @@ def encode(work, frames, movie, fps):
     if fps == 60:
         import master
         info["quality"] = compare_frames(frames, partial, master.COUNT, master.CUTS)
+        info["shot_2"] = edit
         info["delivery"] = {"limit_bytes": MAX_BYTES, "audio_bps": AUDIO_BPS,
                             "encoder": "libx264 slow two-pass", "attempts": attempts}
     partial.replace(movie)
@@ -217,7 +231,8 @@ def gallery(work, movie, fps):
     folder = work / "gallery"
     folder.mkdir(parents=True, exist_ok=True)
     # Seconds measured against the original edit.
-    views = {"Driver": 180, "Dawn": 36, "Bund": 365, "Wheel": 502, "Elevated": 1028,
+    second = "FrontWheel" if fps == 60 else "Driver"
+    views = {second: 180, "Dawn": 36, "Bund": 365, "Wheel": 502, "Elevated": 1028,
              "Rain": 1181, "BlueHour": 1799, "Pudong": 2410, "Nocturne": 2568}
     for name,frame in views.items():
         subprocess.run([
@@ -225,14 +240,14 @@ def gallery(work, movie, fps):
             "-i", str(movie), "-frames:v", "1", "-q:v", "1", str(folder / (name + ".jpg"))
         ], check=True)
     subprocess.run(["magick", "montage", *[str(folder/(name+".jpg")) for name in
-                    ("Driver","Dawn","Bund","Elevated","BlueHour","Pudong")],
+                    ("Dawn",second,"Bund","Elevated","BlueHour","Pudong")],
                     "-tile", "2x", "-geometry", "812x457+2+2", "-background", "#10151b",
                     "-quality", "94", str(folder / "Preview.jpg")], check=True)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("task", choices=["record", "stills", "encode", "verify", "gallery", "all"])
+    cli.add_argument("task", choices=["record", "stills", "rolling", "encode", "verify", "gallery", "all"])
     modes = cli.add_mutually_exclusive_group()
     modes.add_argument("--preview", action="store_true", help="isolated 720p24 OpenGL preview")
     modes.add_argument("--forward", action="store_true", help="Forward+ master (default)")
@@ -244,13 +259,20 @@ if __name__ == "__main__":
         cli.error("--range applies to record and verify only")
     if options.frames and options.task!="stills":
         cli.error("--frames requires stills")
-    if options.preview and (options.task=="stills" or options.retake or
+    if options.preview and (options.task in ("stills","rolling") or options.retake or
                             options.range and options.task=="verify"):
-        cli.error("stills, retakes and partial verification require the master profile")
+        cli.error("stills, rolling, retakes and partial verification require the master profile")
     if not options.preview:
         import master
+        import rolling
         try:
-            master.run(options, encode, gallery)
+            work = ROOT/"review/master60"/master.fingerprint()[:16]
+            if options.task in ("rolling", "all") or (options.task == "record" and not options.range):
+                rolling.capture(work, options.retake)
+            if options.task != "rolling":
+                master.run(options, encode, gallery)
+            if options.task == "verify" and not options.range:
+                print("Verified wheel insert", rolling.verify(work, work/"frames")[1])
         except ValueError as error:
             cli.exit(1, f"Master rejected: {error}\n")
     else:

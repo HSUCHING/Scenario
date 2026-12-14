@@ -70,11 +70,11 @@
     }
   },
   "stills": {
-    "Driver": {
-      "frame": 450,
-      "seconds": 7.5,
+    "FrontWheel": {
+      "frame": 300,
+      "seconds": 5.0,
       "cut": 1,
-      "jpeg": "ce570f321577fedff19db848fa8e5d941868cd86bd28eec74c17ce4c72191ddd"
+      "jpeg": "3a6b4f8ae39e3ff59fa03c3dda0522e610a4e5ff7dd6e75229baa95f8fc7386d"
     },
     "Frontage": {
       "frame": 2250,

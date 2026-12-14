@@ -84,7 +84,7 @@ class CaptureTest(unittest.TestCase):
                  patch.object(tour_film,"video_budget",return_value=52_500_000), \
                  patch.object(subprocess,"run",side_effect=run):
                 with self.assertRaisesRegex(RuntimeError,"too large"):
-                    tour_film.encode(work,work,movie,60)
+                    tour_film._encode_sequence(work,work,movie,60)
             self.assertEqual(movie.read_bytes(),b"existing")
             self.assertFalse((work/"verified.json").exists())
 

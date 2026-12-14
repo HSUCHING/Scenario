@@ -1,0 +1,89 @@
+{
+  "scope": "6s sample only, not the complete film",
+  "first_frame": 240,
+  "end_exclusive": 600,
+  "seconds": [
+    4,
+    10
+  ],
+  "sample_fade_in_seconds": 0.5,
+  "audio": "engine and environment, 48000 Hz",
+  "original_scene": "156dceaa9aa9cff5f0b7b650cc84b7dbba97339818428b345a7f0bf7dcade0a6",
+  "replacement": {
+    "camera": "cloud/rolling.gd",
+    "source": "71ffaa0620710ee1c68e2a361eb89d8ef44c84e33a1f11243c428a7d444540f4",
+    "first": 300,
+    "end_exclusive": 540,
+    "fps": 60,
+    "count": 240,
+    "sha256_list": "e9a5cac2444998fe8ef8a278f97a16d69b997de141a14bb339b11d6347bd2f2f"
+  },
+  "selected_input_jpegs": {
+    "299": "f9bd699da4154e1bff73ef0566d47e925e4ab88e28147aaacc1f24d87c099db3",
+    "300": "3a6b4f8ae39e3ff59fa03c3dda0522e610a4e5ff7dd6e75229baa95f8fc7386d",
+    "420": "f150c5ad73b2ceeca33efd7617205a590571665c90893f762b0ddba63bca5ca3",
+    "539": "c3f0bc23fdbb6d8c077cae3c19cd01f73369735948df39f92033e8a917ad7ba6",
+    "540": "f779b09c166520303895f8a30704ff371c1660ea2b84351a8a41c53ab39c5e31"
+  },
+  "surviving_original_frames": 120,
+  "decoded": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 2560,
+        "height": 1440,
+        "pix_fmt": "yuv420p",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "avg_frame_rate": "60/1",
+        "duration": "6.000000",
+        "nb_read_frames": "360"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "avg_frame_rate": "0/0",
+        "duration": "6.000000",
+        "nb_read_frames": "282"
+      }
+    ],
+    "bytes": 39362985,
+    "sha256": "6853437c8b14d2bc11d49543a35ee1567222e39fbcc4b92fe2895f4a57a99a65"
+  },
+  "similarity_relative_to_clip": {
+    "first": 0,
+    "count": 360,
+    "mean_ssim": 0.989753,
+    "min_ssim": 0.980004,
+    "min_frame": 57,
+    "shots": [
+      {
+        "first": 0,
+        "count": 60,
+        "mean_ssim": 0.984812,
+        "min_ssim": 0.980004,
+        "min_frame": 57
+      },
+      {
+        "first": 60,
+        "count": 240,
+        "mean_ssim": 0.992417,
+        "min_ssim": 0.991477,
+        "min_frame": 99
+      },
+      {
+        "first": 300,
+        "count": 60,
+        "mean_ssim": 0.984038,
+        "min_ssim": 0.980748,
+        "min_frame": 307
+      }
+    ]
+  }
+}
