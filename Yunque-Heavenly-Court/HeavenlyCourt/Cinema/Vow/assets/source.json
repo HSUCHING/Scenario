@@ -1,0 +1,156 @@
+{
+  "repo": "https://github.com/makehumancommunity/makehuman",
+  "commit": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+  "files": [
+    {
+      "file": "base.obj",
+      "path": "makehuman/data/3dobjs/base.obj",
+      "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+    },
+    {
+      "file": "default_weights.mhw",
+      "path": "makehuman/data/rigs/default_weights.mhw",
+      "sha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625"
+    },
+    {
+      "file": "default.mhskel",
+      "path": "makehuman/data/rigs/default.mhskel",
+      "sha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24"
+    },
+    {
+      "file": "high-poly.obj",
+      "path": "makehuman/data/eyes/high-poly/high-poly.obj",
+      "sha256": "da2493215b708a344c33dc72f2a9a5b8fa985dcc5a70ad3b208995cf871da8e1"
+    },
+    {
+      "file": "high-poly.mhclo",
+      "path": "makehuman/data/eyes/high-poly/high-poly.mhclo",
+      "sha256": "b183cfe37120ab726f9b3f2ea6cd3a64c44ce7b4bd91a77c841cf70c04f83a0d"
+    },
+    {
+      "file": "asian-female-young.target",
+      "path": "makehuman/data/targets/macrodetails/asian-female-young.target",
+      "sha256": "095fe79694fa19e1fe98d93009ec116199bd524e081c640351a10eccf2cca1eb"
+    },
+    {
+      "file": "universal-female-young-averagemuscle-averageweight.target",
+      "path": "makehuman/data/targets/macrodetails/universal-female-young-averagemuscle-averageweight.target",
+      "sha256": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+    },
+    {
+      "file": "caucasian-female-young.target",
+      "path": "makehuman/data/targets/macrodetails/caucasian-female-young.target",
+      "sha256": "118379f6e8ba9266247fdb8788a20e1df40a239f97ced0b9905bcbcc74f6e820"
+    },
+    {
+      "file": "asian-male-young.target",
+      "path": "makehuman/data/targets/macrodetails/asian-male-young.target",
+      "sha256": "ed2e8c191cb6b87b4a2d97c80486acb2604fa549316c7aa2a738a5d5a14334dc"
+    },
+    {
+      "file": "universal-male-young-averagemuscle-averageweight.target",
+      "path": "makehuman/data/targets/macrodetails/universal-male-young-averagemuscle-averageweight.target",
+      "sha256": "4ba5396ddabda448ece15650a566fbebfbb10239256ccb201e8f883429e12249"
+    },
+    {
+      "file": "caucasian-male-young.target",
+      "path": "makehuman/data/targets/macrodetails/caucasian-male-young.target",
+      "sha256": "70e228ba7164737dae664454394536fc5935fa48d333c1a97d77e2dc6eacc5f5"
+    },
+    {
+      "file": "chin-width-decr.target",
+      "path": "makehuman/data/targets/chin/chin-width-decr.target",
+      "sha256": "ac081bd1652c203fc8973f20988a868a423a49f1fe6449cb974727fd46c26af1"
+    },
+    {
+      "file": "chin-width-incr.target",
+      "path": "makehuman/data/targets/chin/chin-width-incr.target",
+      "sha256": "deef506bfe1883d9d4c38667332c9970785226566efbae4724fd3d60c02efcf4"
+    },
+    {
+      "file": "nose-width2-decr.target",
+      "path": "makehuman/data/targets/nose/nose-width2-decr.target",
+      "sha256": "d3301686c7dfd94b0a39fd0693ff26ea66d24b08037488f814e7a8bb340109d9"
+    },
+    {
+      "file": "mouth-angles-up.target",
+      "path": "makehuman/data/targets/mouth/mouth-angles-up.target",
+      "sha256": "8ddc2f53f4264742f4e10ddafd128e059e09c6a4268a2722e9495bad0f274898"
+    },
+    {
+      "file": "eyebrows-angle-up.target",
+      "path": "makehuman/data/targets/eyebrows/eyebrows-angle-up.target",
+      "sha256": "a4b1ff8c5cd7df8d08bba55ccc5de773c120719c7f6c4791e78ade3651f1c2aa"
+    },
+    {
+      "file": "mouth-cupidsbow-incr.target",
+      "path": "makehuman/data/targets/mouth/mouth-cupidsbow-incr.target",
+      "sha256": "341055fc0d804cec57f0d2aaccc7a090e7d649a5f1b60dbb7d44e4ff2ce40869"
+    },
+    {
+      "file": "l-eye-scale-incr.target",
+      "path": "makehuman/data/targets/eyes/l-eye-scale-incr.target",
+      "sha256": "f35550dc3170ca1c0aacae0b598ca139e4f1f913f2ccea146ec6ea5b4e050dbb"
+    },
+    {
+      "file": "r-eye-scale-incr.target",
+      "path": "makehuman/data/targets/eyes/r-eye-scale-incr.target",
+      "sha256": "e1f4cb48575b60a46589635b99a8b87587ba82d7524a8ac1445ace0ba002e918"
+    },
+    {
+      "file": "l-eye-corner1-up.target",
+      "path": "makehuman/data/targets/eyes/l-eye-corner1-up.target",
+      "sha256": "bfb3b7440addb68bbbb825b8de709db58900bf9ea7b3a93e60ab36c774f4cb55"
+    },
+    {
+      "file": "r-eye-corner1-up.target",
+      "path": "makehuman/data/targets/eyes/r-eye-corner1-up.target",
+      "sha256": "f1bedac16f1b9e493fc06fa0ebc3edf73836bde385d3ab03ae8bb91dbbeec56f"
+    },
+    {
+      "file": "eye-left-closure.target",
+      "path": "makehuman/data/targets/expression/units/asian/eye-left-closure.target",
+      "sha256": "96d43015f95af63d1d5d64c2d234ac29571d7b05a21e900cf5ee15a246337ebf"
+    },
+    {
+      "file": "eye-right-closure.target",
+      "path": "makehuman/data/targets/expression/units/asian/eye-right-closure.target",
+      "sha256": "772a8a1c62dac36fa2ed6b0808d167bda298ec1ece956af0561e7324a0c91a6b"
+    },
+    {
+      "file": "eyebrows-left-inner-up.target",
+      "path": "makehuman/data/targets/expression/units/asian/eyebrows-left-inner-up.target",
+      "sha256": "2fa94d522d54bb33078c72ac111da75005b5b2bf495d647c6e9fd5b41245b287"
+    },
+    {
+      "file": "eyebrows-right-inner-up.target",
+      "path": "makehuman/data/targets/expression/units/asian/eyebrows-right-inner-up.target",
+      "sha256": "c97c24303a308d042f353e00038f35bc15b0d253cbdc9213dbe50fb01809893c"
+    },
+    {
+      "file": "mouth-corner-puller.target",
+      "path": "makehuman/data/targets/expression/units/asian/mouth-corner-puller.target",
+      "sha256": "75ec1f2356c381aa44065f2b812daafae85c5a918843b978d04cf6d8bc79dbe4"
+    },
+    {
+      "file": "mouth-open.target",
+      "path": "makehuman/data/targets/expression/units/asian/mouth-open.target",
+      "sha256": "2222072e34027f7bc05e53548878832b041cb9b749062e369468d6946e68a32b"
+    },
+    {
+      "file": "brown_eye.png",
+      "path": "makehuman/data/eyes/materials/brown_eye.png",
+      "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+    },
+    {
+      "file": "young_eurasian_female_diffuse.png",
+      "path": "https://files.makehumancommunity.org/asset_packs/skins01/skins01_cc0.zip#skins/onlytheghosts_young_eurasian_female/",
+      "sha256": "e4547a04bab2244d8ec6bcb1d239f4cddb83f145d4ce2a5c7734ec514c8bebcf"
+    },
+    {
+      "file": "Aksel_Skin_diffuse.png",
+      "path": "https://files.makehumancommunity.org/asset_packs/skins02/skins02_cc0.zip#skins/mindfront_aksel_skin/",
+      "sha256": "268ee6d1ea9665f8050d040c7b47971884428628021418ae52f68912859f5e60"
+    }
+  ]
+}
