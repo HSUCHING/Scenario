@@ -51,6 +51,10 @@ class WinterEdit(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"motion mismatch"):
             winter.splice(self.work,self.shots,None,[self.trace[0],[1/60,11,0,.3]])
 
+    def test_one_speed_decimal_unit_is_a_mismatch(self):
+        with self.assertRaisesRegex(ValueError,"motion mismatch"):
+            winter.splice(self.work,self.shots,None,[self.trace[0],[1/60,11.0001,1,.3]])
+
     def test_car_never_stops(self):
         self.trace[1][1]=0.
         with self.assertRaisesRegex(ValueError,"stopped"):

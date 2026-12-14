@@ -98,9 +98,9 @@ def splice(work, shots, dest, reference):
             seq=list(map(float,row))
             need(seq[1]>0, f"stopped at {f}")
             if reference:
-                # Interactive test samples the simulation 10 microseconds later.
+                # Both recorders now sample f / FPS before any advance.
                 target=list(map(float,reference[f]))
-                need(all(abs(x-y)<=.0001 for x,y in zip(seq,target)), f"motion mismatch {f}")
+                need(seq == target, f"motion mismatch {f}")
             frame=folder/f"gt{f:05}.jpg"
             digest=json.loads(frame.with_suffix('.json').read_text())['sha256']
             need(digest not in seen, f"reused picture at {f}")

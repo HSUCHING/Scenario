@@ -110,7 +110,8 @@ func check():
     var high_shots:={}
     for f in 7200:
         game.demo_time=f/60.0
-        game._process(.00001)
+        # F8 adds delta to demo_time. Sample at exactly f/60 like master.gd.
+        game._process(0.0)
         shots[game.prev_shot]=true
         steady=steady and game.speed>0.
         if game.speed>24.05 and not was_fast:rushes+=1
