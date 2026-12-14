@@ -116,7 +116,9 @@ def assemble(work, stamp, trace):
     soundtrack.render(ROOT/'review/tour60.csv',wav)
     MOVIE.parent.mkdir(exist_ok=True)
     partial = work/'mux.mp4'
-    subprocess.run(FFMPEG + ['-f','concat','-safe','1','-i',str(playlist),'-i',str(wav),
+    # All clips share an encoder configuration. FFmpeg's default Annex B
+    # conversion would insert SPS/PPS into the first keyframe of each shot.
+    subprocess.run(FFMPEG + ['-f','concat','-auto_convert','0','-safe','1','-i',str(playlist),'-i',str(wav),
         '-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','256k','-ar','48000',
         '-ac','2','-movflags','+faststart','-metadata','title=浦江昼行 · 武康晨光 · 外滩星夜',
         '-metadata','comment=Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright',

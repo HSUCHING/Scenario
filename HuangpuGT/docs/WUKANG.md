@@ -10,6 +10,16 @@
 | 83 至 94 秒 | 车速约 40 km/h。先降侧窗，前缘解锁，篷架折回座后。路面仍有反光。 |
 | 94 至 120 秒 | 先从江面看陆家嘴，再跟车经过外滩万国建筑群的亮灯立面。钟楼与穹顶入画时镜头升高。 |
 
+## 电影机位实渲
+
+以下为原生 2560 × 1440 试渲。点击图片可查看细节。
+
+| 清晨出发 | 初雨合篷 | 雨中行驶 |
+|---|---|---|
+| [![街角](images/Wukang/Morning.jpg)](images/Wukang/Morning.jpg) | [![展开](images/Wukang/Closing.jpg)](images/Wukang/Closing.jpg) | [![闭合](images/Wukang/Shower.jpg)](images/Wukang/Shower.jpg) |
+| 雨后解锁 | 软顶折回 | 夜抵外滩 |
+| [![收起](images/Wukang/Retracting.jpg)](images/Wukang/Retracting.jpg) | [![折回](images/Wukang/BlueHour.jpg)](images/Wukang/BlueHour.jpg) | [![建筑灯光](images/Wukang/Bund.jpg)](images/Wukang/Bund.jpg) |
+
 ## 模型和动画
 
 - [建筑设计参考图](images/Wukang-reference.jpg) 用于体量和细部设计。画面由真实的三维网格、材质、相机和光照生成。武康大楼的转角半径、窗间距和街景按画面估算，属于艺术复原。
