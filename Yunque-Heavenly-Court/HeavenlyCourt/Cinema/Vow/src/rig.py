@@ -21,7 +21,7 @@ def photo(name,file,display,eye=False):
         w(r.outputs[0],bs,'Roughness')
 photo('眸 • 茶珀','brown_eye.png',(.109,.055,.022),True)
 photo('岑 • 肤','young_eurasian_female_diffuse.png',(.619,.377,.274))
-photo('衡 • 肤','Aksel_Skin_diffuse.png',(.463,.279,.177))
+photo('衡 • 肤',('Aksel_Skin_diffuse.png' if rev==16 else 'young_lightskinned_male_diffuse_Freckles.png'),(.463,.279,.177))
 def rigging(label,joint):
     arm=bpy.data.armatures.new(label+' · 形体')
     rig=link(bpy.data.objects.new(label+' · 骨架',arm))

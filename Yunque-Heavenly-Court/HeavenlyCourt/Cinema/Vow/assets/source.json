@@ -151,6 +151,11 @@
       "file": "Aksel_Skin_diffuse.png",
       "path": "https://files.makehumancommunity.org/asset_packs/skins02/skins02_cc0.zip#skins/mindfront_aksel_skin/",
       "sha256": "268ee6d1ea9665f8050d040c7b47971884428628021418ae52f68912859f5e60"
+    },
+    {
+      "file": "young_lightskinned_male_diffuse_Freckles.png",
+      "path": "https://files.makehumancommunity.org/asset_packs/skins02/skins02_cc0.zip#skins/toigo_light_skin_male_freckles/",
+      "sha256": "32d33fab52bda1b6bc8cd134bb34f2980a77d2b51c9f048e8ea00c861b4da604"
     }
   ]
 }

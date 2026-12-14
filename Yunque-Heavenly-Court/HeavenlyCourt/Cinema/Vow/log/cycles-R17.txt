@@ -1,0 +1,13 @@
+Device CPU [('CPU', 'AMD EPYC 9V74 80-Core Processor')]
+RENDER 64 01   雪路初见 14
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+                            |   Peak: 2,708,385,860 (2.52G)
+                            |   Peak: 2,708,385,860 (2.52G)
+02:16.505  cycles           | Total render time: 131.454
+02:16.694  render           | Saved: 'review/R17/F0064.png'
+COMPLETED 64 132.996
+RENDER 432 04   苍龙照壁 14
+                            |   Peak: 2,708,385,860 (2.52G)
+04:45.593  cycles           | Total render time: 148.082
+04:45.719  render           | Saved: 'review/R17/F0432.png'
+COMPLETED 432 148.999

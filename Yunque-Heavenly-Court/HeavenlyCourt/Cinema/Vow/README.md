@@ -8,7 +8,7 @@
 
 - 集合 74、75 内各有 163 根骨骼，角色身高按 1.684 米与 1.821 米制作。形体保留完整拓扑，遮罩隐藏衣内皮肤，手部藏于袖中。眉、髻、垂发、步摇、交领、袖褶、腰带与披氅为实体网格。角色使用原创造型，未复制真人容貌。
 - [MakeHuman](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data) 的 hm08 网格、形变目标、眼、骨架和权重来自该项目的 CC0 数据。按目标混合重算关节，并转为 Blender 的米制坐标和蒙皮。眼睑、眉、唇与视线分别控制。脸部使用次表面散射与局部微凹凸。
-- [素材清单与哈希](assets/source.json)列出上游原始路径。肤色来自 MakeHuman Community 的 [CC0 包一](https://static.makehumancommunity.org/assets/assetpacks/skins01.html) 与 [CC0 包二](https://static.makehumancommunity.org/assets/assetpacks/skins02.html)，作者为 OnlyTheGhosts 和 Mindfront。沿用的建筑、环境与片源见[历史说明](../README.md)。
+- [素材清单与哈希](assets/source.json)列出上游原始路径。肤色来自 MakeHuman Community 的 [CC0 包一](https://static.makehumancommunity.org/assets/assetpacks/skins01.html) 与 [CC0 包二](https://static.makehumancommunity.org/assets/assetpacks/skins02.html)，作者为 OnlyTheGhosts、Mindfront 和 Toigo。沿用的建筑、环境与片源见[历史说明](../README.md)。
 
 ## 工程与复现
 
@@ -18,12 +18,13 @@
 set -e
 export OPENBLAS_NUM_THREADS=1
 sha256sum --quiet -c SHA256SUMS
-r=16
+r=17
 python Vow/src/build.py "$r"
 for test in snowcheck gesture audit contact flightcheck aircheck bridgecheck castcheck
 do
   python "Vow/src/$test.py" "$r"
 done
+if [ "$r" -ge 17 ]; then python Vow/src/perform.py "$r"; fi
 blender -b -noaudio --factory-startup -t 4 --log 'render,cycles' --log-level info --python-exit-code 1 -P Vow/src/stills.py -- "$r"
 ```
 
