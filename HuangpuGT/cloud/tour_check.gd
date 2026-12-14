@@ -99,6 +99,11 @@ func check():
         expect(game.meter==28 and not game.finished,"highway reset")
     key(KEY_V)
     expect(game.road_id==0 and game.bund.visible and not game.freeway.visible,"return to Bund")
+    key(KEY_K)
+    expect(game.road_id==3 and game.wukang.visible and not game.bund.visible,"Wukang start")
+    expect(game.wukang.plants.size()>90 and game.wukang.decorations.visible,"winter avenue")
+    key(KEY_K)
+    expect(game.road_id==0 and game.bund.visible and not game.wukang.visible,"leave Wukang")
     key(KEY_F8)
     var shots:={}
     var trace:=FileAccess.open(ProjectSettings.globalize_path("res://../review/tour60.csv"),FileAccess.WRITE)
@@ -108,10 +113,28 @@ func check():
     var steady:=true
     var trace_ok:=true
     var high_shots:={}
+    var last_q:=0.
+    var canopy_ok:=true
+    var route_ok:=true
     for f in 7200:
         game.demo_time=f/60.0
         # F8 adds delta to demo_time. Sample at exactly f/60 like master.gd.
         game._process(0.0)
+        var q:float=game.canopy.q
+        route_ok=route_ok and game.road_id==(3 if f<2400 else (1 if f<4980 else (2 if f<5640 else 0)))
+        canopy_ok=canopy_ok and absf(q-last_q)<.00202 and (q>=last_q if f<4980 else q<=last_q)
+        canopy_ok=canopy_ok and (game.weather.rain<=.16 or is_equal_approx(q,1.0)) and (f<5520 or is_zero_approx(q))
+        if q>0.:
+            for j in 3:
+                var span:float=game.canopy.rails[j].distance_to(game.canopy.rails[j+1])
+                canopy_ok=canopy_ok and absf(span-game.canopy.LENGTHS[j])<.0001
+        if q==1.:
+            var seal:Vector3=game.canopy.point(2,1.,0.)
+            canopy_ok=canopy_ok and seal.distance_to(Vector3(0,1.256,-.078))<.008 and game.canopy.glass_lift==1.
+        if not canopy_ok:
+            print("ROOF ",f," ",last_q," ",q," ",game.weather.rain," ",game.canopy.glass_lift," ",game.canopy.rails)
+            break
+        last_q=q
         shots[game.prev_shot]=true
         steady=steady and game.speed>0.
         if game.speed>24.05 and not was_fast:rushes+=1
@@ -126,6 +149,8 @@ func check():
             expect(false,"tour transforms")
             break
     trace.close()
+    expect(route_ok,"Wukang, expressway, Bund order")
+    expect(canopy_ok,"rigid bows, continuous motion, closed in rain, open after")
     expect(steady and rushes==1 and absf(peak_speed-27.5)<.01,"moving throughout with one speed run")
     expect(trace_ok,"no repeat or backwards step on final Bund pass")
     expect(high_shots.size()>=4,"aerial cameras")

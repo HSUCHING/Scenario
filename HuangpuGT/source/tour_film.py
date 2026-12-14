@@ -151,7 +151,7 @@ def mux(frames, wav, partial, fps, seconds=MASTER_SECONDS):
     audio = ["-i", str(wav)]
     output = [
         "-map", "1:a:0",
-        "-metadata", "title=浦江昼行 · Huangpu GT | 冬夜流光",
+        "-metadata", "title=浦江昼行 · Huangpu GT | 武康晨光 · 外滩星夜",
         "-metadata", "comment=Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
         "-c:a", "aac", "-b:a", str(AUDIO_BPS if fps == 60 else 224_000),
         "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(partial)

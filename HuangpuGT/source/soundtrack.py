@@ -56,7 +56,7 @@ def render(path,out):
     peak=energy=0.
     # Road joints pass under each axle separately. Integrate distance across edits.
     distance=np.cumsum(ctrl[1])*.01
-    wet=np.maximum.accumulate(ctrl[3]+ctrl[0]*.034)-ctrl[0]*.034
+    wet=smooth((ctrl[0]-31.)/16.)*(1.-smooth((ctrl[0]-82.)/53.))
     states={}
     def noise(tag,lo,hi):
         sos=butter(2,[lo,hi],btype='bandpass',fs=S,output='sos')
@@ -85,8 +85,12 @@ def render(path,out):
             # Softer exhaust on lift-off, with induction still audible in the cabin.
             engine+=induction*(1+.28*cabin)
             # The wide shot across the quay hears the car at a distance.
-            near=1.-.86*smooth((t-34.92)/.25)*smooth((40.09-t)/.34)
-            engine*=near
+            near=1.-.86*smooth((t-93.92)/.25)*smooth((98.09-t)/.34)
+            closed=smooth((t-37.2)/1.7)*smooth((85.-t)/1.7)
+            motor=smooth((t-30.65)/.31)*smooth((38.95-t)/.34)+smooth((t-83.25)/.34)*smooth((91.55-t)/.31)
+            latch=sum(np.exp(-np.abs(t-sec)*52.) for sec in [30.72,37.85,84.35,91.43])
+            engine*=near*(1.-.17*closed*cabin)
+            engine+=.009*motor*noise('fold',285,445)+.058*latch*noise('clasp',97,1160)
             v=np.minimum(speed/26,1.5)
             tyres=(.014*noise('road',59,195)+.012*noise('tyre',183,1230))*v*(1-.23*cabin)
             tyres*=near
@@ -110,7 +114,7 @@ def render(path,out):
                     if start-4<at<start+9:
                         x=(t-at)/width
                         city+=traffic*(.042 if side==direction else .018)*np.exp(-.7*x*x)
-                air*=near*(1.+.29*highway)
+                air*=near*(1.+.29*highway)*(1.-.59*closed*cabin)
                 city+=(1.-near)*.027*noise(('quay',side),155,1140)
                 refl=0
                 for delay,gain in [(41+side*9,.122),(95-side*18,.075),(157+side*17,.043)]:

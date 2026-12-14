@@ -3,6 +3,7 @@ render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabl
 uniform float seconds;
 uniform float amount;
 uniform vec3 drift;
+uniform mat4 to_car;
 varying float strength;
 void vertex(){
     // The mesh is a small ribbon around a deterministic drop in a moving volume.
@@ -13,6 +14,8 @@ void vertex(){
     vec3 side=normalize(cross(at,fall-drift));
     VERTEX=at+side*VERTEX.x*(0.007+k*0.006)+(fall-drift)*VERTEX.y*0.014;
     strength=(1.0-smoothstep(6.0,12.0,length(at)))*smoothstep(0.8,2.5,length(at))*amount;
+    vec3 local=(to_car*vec4(anchor+at,1.)).xyz;
+    if (abs(local.x)<.76 && local.z>-.46 && local.z<1.44 && local.y<1.29) strength=0.;
 }
 void fragment(){
     ALBEDO=vec3(0.59,0.79,1.0);

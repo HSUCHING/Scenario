@@ -31,4 +31,9 @@ if [[ ! "$number" =~ ^[0-9]+$ ]]; then
 fi
 export DISPLAY=":$number"
 if [[ $# -eq 0 ]]; then set -- stills; fi
-python3 source/tour_film.py "$@"
+if [[ "${1:-}" == wukang ]]; then
+  shift
+  python3 -u source/wukang_film.py "$@"
+else
+  python3 source/tour_film.py "$@"
+fi

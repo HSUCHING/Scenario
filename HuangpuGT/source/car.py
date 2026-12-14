@@ -44,7 +44,6 @@ tan=mat("Cognac",(.394,.134,.046),0,.433)
 suede=mat("Saddle",(.227,.062,.018),0,.509)
 thread=mat("Champagne piping",(.73,.432,.238),.13,.387)
 ice=mat("Instruments",(.75,.886,1),.13,.353,1.1)
-green=mat("Enamel",(.007,.095,.049),.21,.29)
 X,Y,Z=V((1,0,0)),V((0,1,0)),V((0,0,1))
 def Rx(a):return M.Rotation(a,3,'X')
 def Rz(a):return M.Rotation(a,3,'Z')
@@ -145,15 +144,6 @@ def letters(ma,string,p,height,R=Rx(pi/2),spacing=1):
     me=ob.to_mesh();s=height/max(ob.dimensions.y,.001)
     push(ma,[V(p)+R@v.co*s for v in me.vertices],[list(f.vertices) for f in me.polygons],False)
     ob.to_mesh_clear();bpy.data.objects.remove(ob,do_unlink=True);bpy.data.curves.remove(c)
-def wing(p,w,R=Rx(pi/2)):
-    def pt(x,z,y=0):return V(p)+R@V((x*w,z*w,y*w))
-    for s in [-1,1]:
-        pts=[pt(s*x,z) for x,z in [(0,-.097),(.187,-.064),(.237,-.035),(.369,-.016),(.47,.049),(.5,.109),(.478,.121),(.15,.103),(.105,.066),(0,.061)]]
-        poly(silver,pts,R@Z*.002)
-        tube(ivory,pts,w*.006,5,True)
-        for i in range(6):tube(steel,[pt(s*(.015+.026*i),-.055+i*.016,.015),pt(s*(.18+.048*i),.100,.015)],w*.004,4)
-    box(green,pt(0,.012,.018),(w*.30,w*.068,.002),.0006,R,1)
-    letters(ivory,'ASTON MARTIN',pt(0,.012,.033),w*.031,R)
 # Cross-section loft. Data columns are longitudinal station, half-width, shoulder, crown.
 A=1.3525
 ST=[(-2.245,.841,.777,.876),(-2.15,.888,.804,.872),(-2.01,.932,.837,.836),(-1.79,.972,.884,.855),(-1.44,.994,.913,.895),(-1.26,.99,.914,.91),(-1.01,.959,.893,.912),(-.85,.934,.875,.897),(-.53,.907,.84,.849),(-.16,.906,.817,.833),(.26,.91,.815,.818),(.65,.925,.831,.823),(.96,.947,.846,.789),(1.32,.963,.849,.764),(1.58,.957,.826,.729),(1.85,.932,.776,.682),(2.02,.893,.721,.639),(2.16,.838,.658,.601),(2.245,.774,.594,.556)]
@@ -289,7 +279,6 @@ for s in [-1,1]:
         p=head(.628+k*.05,2.054-k*.048,.031)
         sph(gloss,p,(.031,.045,.016),Ry(s*.12)@Rx(-.35),14,6)
         tube(led,[p+V((x,0,.016)) for x in [-.021,.021]],.009,8)
-wing((0,2.206,.589),.147,Rz(pi)@Rx(.482))
 # Ducktail
 def aft(x,z,d):return face(-1,x,z,d)
 for s in [-1,1]:
@@ -305,11 +294,6 @@ for s in [-1,1]:
     tube(tail,[aft(x,z,.047) for x,z in band],.0067,8)
     tube(lens,[aft(s*x,.346,.012) for x in vals(12,.57,.79)],.017)
     tube(tail,[aft(s*x,.346,.025) for x in vals(12,.591,.779)],.0045)
-wing((0,-2.292,.649),.18)
-letters(silver,"A S T O N   M A R T I N",(0,-2.264,.571),.024,spacing=1.05)
-box(carbon,(0,-2.253,.429),(.504,.033,.155),.015)
-box(black,(0,-2.272,.429),(.469,.013,.124),.005)
-letters(ivory,'V A N T A G E',(0,-2.28,.429),.047)
 applique(carbon,-1,sp(sym([(0,.283),(.312,.277),(.405,.303),(.752,.297),(.792,.258),(.785,.151),(.695,.114),(0,.108)]),5,True),.025,.013,gloss)
 for s in [-1,1]:
     for x in [.504,.657]:
@@ -355,7 +339,6 @@ for s in [-1,1]:
         disk(gloss,polar(0,0,-.02),.04,.014,X,36)
         ring(silver,polar(0,0,-.011),.038,.002,X,36)
         for a in angles(5):disk(silver,polar(a,.056,-.02),.009,.014,X,6)
-        wing(polar(0,0,-.01),.061,Rz(-s*pi/2)@Rx(pi/2))
 P=root
 exec((D/"source/car_cabin.py").read_text())
 exec((D/"source/car_finish.py").read_text())

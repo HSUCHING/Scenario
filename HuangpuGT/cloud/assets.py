@@ -82,6 +82,9 @@ def main():
     car = read_model("car.glb")
     for node in ("Vantage", "WheelFL", "WheelFR", "WheelRL", "WheelRR", "Steering"):
         require(car.count(node) == 1, "missing or duplicate " + node)
+    west = read_model("Wukang.glb")
+    for detail in ("West wing", "Rounded bow", "Huaihai arcade", "Shopfront", "Wukang cross street", "Huaihai Road"):
+        require(any(name.startswith(detail) for name in west), "missing Wukang " + detail)
     east = read_model("Pudong.glb")
     for landmark in ("Oriental Pearl", "Shanghai Tower", "Jin Mao", "SWFC", "River", "Background"):
         require(any(name.startswith(landmark) for name in east), "missing skyline element " + landmark)

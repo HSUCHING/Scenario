@@ -126,6 +126,7 @@ def main():
     parser.add_argument("task",choices=["status","record","verify","encode","all"])
     parser.add_argument("--archive",action="store_true",help="reuse authenticated takes from the 1440p60 release")
     opts=parser.parse_args()
+    need("Wukang" not in master.MOVIE.name, "Use source/wukang_film.py or restore the Winter revision")
     stamp=master.fingerprint()
     work=CACHE/stamp[:16]
     work.mkdir(exist_ok=True,parents=True)

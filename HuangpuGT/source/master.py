@@ -19,7 +19,7 @@ SIZE = (2560, 1440)
 COUNT = 120 * FPS
 CUTS = [int(t)*FPS for t in re.findall(r"^\s*\[(\d+),", (ROOT/"game/Tour.gd").read_text(), re.M)]
 DEFAULT_PROOFS = (150, 450, 690, 1050, 1950, 2250, 2550, 2910, 5550, 6450)
-MOVIE = ROOT/"build/HuangpuGT_Winter_1440p60.mp4"
+MOVIE = ROOT/"build/HuangpuGT_Wukang_1440p60.mp4"
 
 
 def need(ok, message):

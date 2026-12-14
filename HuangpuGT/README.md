@@ -1,10 +1,16 @@
 # 浦江昼行 · Huangpu GT
 
-驾驶红色 Aston Martin Vantage Roadster，在外滩环线计时，或切换到延安高架路双向主线。**After Hours** 加入了驾驶员、重建的汇丰大楼与海关大楼、晨昏和降雨、夜景灯光和随车速、路况变化的立体声原声。按 **F8** 可观看从清晨到深夜的 120 秒游戏演示。
+按 **F8** 播放 [《武康晨光 · 外滩星夜》](docs/WUKANG.md) 120 秒演示。红色敞篷车从武康大楼街角出发，初雨合篷，经过延安高架，停雨后收篷，深夜驶过外滩万国建筑群。影片只保留车辆和环境原声。按 **K** 可独立驾驶武康大楼街区。
+
+[![武康大楼街角 · Godot Forward+ 实渲](docs/images/Wukang/Morning.jpg)](docs/WUKANG.md)
+
+红色跑车参考 Aston Martin Vantage Roadster，车身、方向盘和座椅不显示品牌标志。外滩计时环线和延安高架双向主线可用 **V** 切换。
+
+### 历史版本
 
 [**下载《冬夜流光》MP4 · 1440p60 · 791.16 MB**](https://github.com/HSUCHING/Scenario/raw/refs/tags/huangpu-gt-winter-1440p60/HuangpuGT/HuangpuGT_Winter_1440p60.mp4) · [GitHub Release](https://github.com/HSUCHING/Scenario/releases/tag/huangpu-gt-winter-1440p60) · [25 个镜头预览](docs/images/Winter/Shots.jpg)
 
-[**冬夜流光**](docs/WINTER.md) 将 F8 演示更新为 25 个镜头。新建的陆家嘴模型、车内外切换、外滩夜间灯光秀和圣诞街景均可在游戏中查看。
+[**冬夜流光**](docs/WINTER.md) 采用 25 个镜头。新建的陆家嘴模型、车内外切换、外滩夜间灯光秀和圣诞街景均可在游戏中查看。
 
 [![陆家嘴雨夜 · Godot 实渲](docs/images/Winter/Lujiazui.jpg)](docs/WINTER.md)
 
@@ -13,6 +19,8 @@
 延安高架数据 © OpenStreetMap contributors，按 [ODbL 1.0](https://www.openstreetmap.org/copyright) 提供。主线平面里程按米制原比例生成，地形、立交和沿线建筑仍有简化。
 
 [![福州路 · 新版游戏实渲](docs/images/Cinema/Now0385.jpg)](docs/CINEMA.md)
+
+### 渲染与工程
 
 上图为首版轨迹第 385 帧在新版中的实渲。当前录制默认使用 Forward+、2560 × 1440、60 Hz 时间步。游戏和影片均已移除背景音乐。[上一版两分钟 1440p60 成片](docs/CINEMA.md#两分钟成片验收)已完成，MP4 为 788.05 MB，第 5 至 9 秒改为前轮跟拍。旧的 720p24 Release 保留原版内容。
 

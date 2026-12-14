@@ -70,6 +70,7 @@ var weather = preload("res://Weather.gd").new()
 var freeway
 var bund: Node3D
 var road_id := 0
+var wukang:Node3D
 var high := false
 var track
 var driver_head: MeshInstance3D
@@ -99,6 +100,7 @@ var dash: Label3D
 var last_speed := -1
 var finished := false
 var cycle := false
+var canopy = preload("res://SoftTop.gd").new()
 var long_demo := false
 
 func _ready():
@@ -263,6 +265,7 @@ func _ready():
     add_child(probe)
     add_child(motor)
     setup_driver()
+    canopy.attach([vehicle]+rivals)
     add_child(weather)
     weather.configure(env,sunshine,city,vehicle,cpu)
     city.add_child(landmarks)
@@ -320,6 +323,7 @@ func _ready():
     print("STAGE ready. ",arg," wheels ",wheels.size()," / ",vehicle.name)
 
 func point(d: float,x: float=0,h: float=0) -> Vector3:
+    if road_id==3:return Vector3(x,h,184.-d)
     if high:return track.pos(d,x,h)
     d=fposmod(d,LAP)
     var s:=1.0
@@ -332,11 +336,13 @@ func point(d: float,x: float=0,h: float=0) -> Vector3:
     return Vector3(-RADIUS+s*(RADIUS+x)*cos(a),h,-s*(LENGTH/2+(RADIUS+x)*sin(a)))
 
 func angle(d: float) -> float:
+    if road_id==3:return 0.
     if high:return track.heading(d)
     d=fposmod(d,LAP)
     return (PI if d>=HALF else 0.0)+clampf((fposmod(d,HALF)-LENGTH)/RADIUS,0,PI)
 
 func curve(d: float) -> float:
+    if road_id==3:return 0.
     if high:return track.curvature(d)
     return 1.0/RADIUS if fposmod(d,HALF)>=LENGTH else 0.0
 
@@ -368,6 +374,8 @@ func pose():
             if d>track.length-3:
                 actor.visible=false
                 continue
+        elif road_id==3:
+            d=meter+66.+9.*sin(time*.2) if i==0 else [0.,321.,612.][i]-10.*time
         elif tour or long_demo:
             if i==0:d=meter+48+12*sin(time*.2)
             elif drive_time>=94.:d=40.+[0.,182.,316.][i]-10.*(drive_time-94.)
@@ -459,6 +467,9 @@ func _input(event):
             KEY_G:
                 weather_mode=(weather_mode+1)%3
                 target_rain=[0.0,0.48,1.0][weather_mode]
+            KEY_K:
+                select_road(0 if road_id==3 else 3)
+                restart()
             KEY_V:
                 select_road((road_id+1)%3)
                 restart()
@@ -527,7 +538,13 @@ func drive(dt: float):
     meter+=travel
     spin+=speed*dt/.351
     distance_record=maxf(distance_record,meter-START)
-    if high:
+    if road_id==3:
+        if meter>=440.:
+            finished=true
+            speed=0.
+        if meter<6.:speed=maxf(0.,speed)
+        meter=clampf(meter,6.,440.)
+    elif high:
         if meter>=track.length-6:
             finished=true
             speed=0
@@ -583,30 +600,30 @@ func paint_hud():
     var sz:=ui.size
     var white:=Color(1,.995,.969)
     var mint:=Color(.68,1,.83)
+    if long_demo:return
     if high:
         label(Vector2(36,sz.y-8),"© OpenStreetMap contributors  ·  ODbL  ·  www.openstreetmap.org/copyright",15,white)
-    if long_demo:return
     var sky_label=["晴","阵雨","大雨"][weather_mode]
     var hour:=int(weather.calendar)
     if not hide_ui and not demonstration:
         label(Vector2(sz.x-398,82),"%02d:%02d    %s    /    %s"%[hour,int(weather.calendar*60)%60,sky_label,"静音" if muted else "原声"],22,white)
     if pause_drive or finished or (drive_time==0 and not demonstration):
-        var location=["THE BUND","YAN’AN  /  WEST","YAN’AN  /  EAST"][road_id]
+        var location=["THE BUND","YAN’AN  /  WEST","YAN’AN  /  EAST","WUKANG"][road_id]
         var y:=sz.y-228
         for i in 330:
             ui.draw_rect(Rect2(0,sz.y-i,sz.x,1.1),Color(.005,.016,.018,.86*pow(1.0-i/330.0,1.28)))
         label(Vector2(76,y+20),"SHANGHAI    /    "+location,19,mint,true)
         label(Vector2(72,y+100),"到达终点   "+clocktext(timer) if finished else ("HUANGPU  GT" if not pause_drive else "PAUSED"),72,white)
         label(Vector2(78,y+150),"W  加速     S  刹车 / 倒车     A D  转向     空格  手刹     C  切换视角     拖动  环视     Tab  演示     P  暂停     R  重置",22,white)
-        label(Vector2(78,y+184),"V  外滩 / 延安高架双向    T  时段    Y  自动昼夜    G  天气    M  静音    F8  两分钟演示",19,mint)
+        label(Vector2(78,y+184),"K  武康大楼    V  外滩 / 延安高架双向    T  时段    Y  自动昼夜    G  天气    M  静音    F8  两分钟演示",19,mint)
         return
     if hide_ui or demonstration:return
     var d:=fposmod(meter-START,LAP)
     ui.draw_rect(Rect2(55,55,350,113),Color(.012,.024,.03,.64))
     ui.draw_rect(Rect2(55,55,4,113),mint)
-    label(Vector2(81,91),("%s   %05d / %05d m"%["WEST" if road_id==1 else "EAST",int(meter),int(track.length)] if high else "LAP  %02d     %04d / %04d m"%[laps+1,int(d),int(LAP)]),19,mint,true)
+    label(Vector2(81,91),("%s   %05d / %05d m"%["WEST" if road_id==1 else "EAST",int(meter),int(track.length)] if high else "WUKANG  %03d / 440 m"%int(meter) if road_id==3 else "LAP  %02d     %04d / %04d m"%[laps+1,int(d),int(LAP)]),19,mint,true)
     label(Vector2(78,143),clocktext(timer),38,white,true)
-    if best>0 and not high:label(Vector2(65,202),"BEST   "+clocktext(best),22,white,true)
+    if best>0 and road_id==0:label(Vector2(65,202),"BEST   "+clocktext(best),22,white,true)
     var p:=Vector2(sz.x-178,sz.y-158)
     ui.draw_circle(p,101,Color(.01,.026,.031,.60))
     ui.draw_arc(p,93,PI*.77,PI*2.23,80,Color(1,1,1,.25),5,true)
@@ -614,7 +631,7 @@ func paint_hud():
     label(p+Vector2(-95,18),str(roundi(absf(speed)*3.6)),62,white,true,HORIZONTAL_ALIGNMENT_CENTER,190)
     label(p+Vector2(-95,53),"KM/H   "+("R" if speed<0 else "D"+str(gear)),19,mint,true,HORIZONTAL_ALIGNMENT_CENTER,190)
     var gap:=LENGTH-fposmod(meter,HALF)
-    if not high and gap>0 and gap<maxf(38,speed*3.6):
+    if road_id==0 and gap>0 and gap<maxf(38,speed*3.6):
         label(Vector2(sz.x/2-190,108),"↰   左弯    %d m"%roundi(gap),32,Color(1,.81,.39),false,HORIZONTAL_ALIGNMENT_CENTER,380)
     if flash>0:ui.draw_rect(Rect2(0,0,sz.x,sz.y),Color(1,.17,.03,flash*.56),false,18)
     if result>0 and timer<4:
@@ -809,7 +826,7 @@ func _process(delta):
             var rain:=move_toward(float(weather.rain),target_rain,delta*.4)
             var wet:=move_toward(float(weather.wet),minf(1,rain*1.6),delta*(.23 if rain>.3 else .036))
             weather.apply(hour,rain,wet)
-            update_scene(scene_time)
+            update_scene(scene_time,delta)
     sound()
     ui.queue_redraw()
 
@@ -887,19 +904,28 @@ func cockpit(on:bool):
 func select_road(index:int):
     if road_id==index:return
     road_id=index
-    high=index!=0
+    high=index in [1,2]
+    if index==3 and not wukang:
+        wukang=preload("res://Wukang.gd").new()
+        add_child(wukang)
+        wukang.setup(bund,weather.asphalt)
+    if wukang:wukang.visible=index==3
     if high and not freeway:
         freeway=preload("res://Expressway.gd").new()
         add_child(freeway)
         freeway.build(weather,bund)
     if high:track=freeway.routes[index-1]
-    bund.visible=not high
+    bund.visible=index==0
     if freeway:freeway.visible=high
     probe.position=point(START,0,8.5)
 
-func update_scene(t:float):
+func update_scene(t:float,dt:=0.0):
+    canopy.drive(t,tour or long_demo,weather.rain,weather.wet,dt)
     weather.follow(vehicle,camera,t,speed,high)
-    if high:freeway.set_night(weather.night)
+    if road_id==3:
+        wukang.glow(weather.night,t)
+        weather.lamp_root.visible=false
+    elif high:freeway.set_night(weather.night)
     else:
         landmarks.set_night(weather.night,t)
         if winter.is_inside_tree():winter.tick(weather.night,t)

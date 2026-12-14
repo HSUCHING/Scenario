@@ -192,6 +192,7 @@ func follow(car:Node3D,camera:Camera3D,seconds:float,v:float,high:bool):
         var mat=drops.multimesh.mesh.material
         mat.set_shader_parameter("seconds",seconds)
         mat.set_shader_parameter("drift",-car.basis.z*v)
+        mat.set_shader_parameter("to_car",car.global_transform.affine_inverse())
     lamp_root.visible=not high
     bridge_root.visible=high
     var p:=car.position-car.basis.z*9.0

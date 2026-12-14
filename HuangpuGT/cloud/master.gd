@@ -52,7 +52,7 @@ func light_and_focus():
     var env:Environment=climate.env
     var shot:int=g.prev_shot
     var wheel:=shot==1
-    var frontage:=shot in [6,7,18,20,24]
+    var frontage:=shot in [0,2,5,18,20,24]
     # Preserve blue hour without flooding midnight with ambient light.
     env.ambient_light_energy*=lerpf(1.0,.49,night)
     env.tonemap_exposure=lerpf(.93,.83,night)
@@ -62,7 +62,7 @@ func light_and_focus():
     climate.sun.light_energy*=lerpf(1.0,.44,night)
     climate.sun.directional_shadow_max_distance=245 if frontage else 158
     rim.light_energy=.092*(1.0-night*.6)
-    lens.dof_blur_far_enabled=not (g.cabin or frontage or shot==12)
+    lens.dof_blur_far_enabled=not (g.cabin or frontage or shot in [6,7,12,16,17])
     if not g.high and night>.01:
         env.glow_intensity=lerpf(.11,.46,night)
         env.glow_bloom=.047
