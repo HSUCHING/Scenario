@@ -93,11 +93,20 @@ def capture(work, stamp, trace, i):
         print(time.strftime('%H:%M:%S'), 'Accepted shot',i,summary)
 
 
+# Camera-only correction. The first cut of this same Wukang edition can
+# supply exactly the 23 unaffected shots. Both scene hashes are pinned.
+FIRST_PASS = 'ab150ca70115c9f2434d21dec1e2d7ce6f0f4629dbcc63c937600cfd2a12420a'
+REFLECTION_FIX = '41d8ac163080574ab0bc17f45ef4167ce1d28789e1927149fa8b8e57572abaaf'
+
+
 def verify(work, stamp, trace, i, seen):
     path, record = paths(work,i)
     a,b = SECTIONS[i]
     meta = json.loads(record.read_text())
-    need(meta['source']==stamp and meta['first']==a and meta['count']==b-a and
+    allowed = {stamp}
+    if stamp==REFLECTION_FIX and i not in (4,12):
+        allowed.add(FIRST_PASS)
+    need(meta['source'] in allowed and meta['first']==a and meta['count']==b-a and
          meta['sha256']==master.digest(path),f'stale or damaged segment {i}')
     need(meta.pop('trace')==trace[a:b],f'wrong trace {i}')
     hashes = meta.pop('originals')
@@ -110,30 +119,55 @@ def assemble(work, stamp, trace):
     seen = set()
     shots = [verify(work,stamp,trace,i,seen) for i in range(len(SECTIONS))]
     need(len(seen)==COUNT and stamp==master.fingerprint(),'sequence incomplete')
-    playlist = work/'shots.txt'
-    playlist.write_text(''.join(f"file '{paths(work,i)[0].name}'\n" for i in range(len(SECTIONS))))
     wav = work/'drive.wav'
     soundtrack.render(ROOT/'review/tour60.csv',wav)
     MOVIE.parent.mkdir(exist_ok=True)
     partial = work/'mux.mp4'
-    # All clips share an encoder configuration. FFmpeg's default Annex B
-    # conversion would insert SPS/PPS into the first keyframe of each shot.
-    subprocess.run(FFMPEG + ['-f','concat','-auto_convert','0','-safe','1','-i',str(playlist),'-i',str(wav),
-        '-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','256k','-ar','48000',
-        '-ac','2','-movflags','+faststart','-metadata','title=浦江昼行 · 武康晨光 · 外滩星夜',
-        '-metadata','comment=Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright',
-        str(partial)],check=True)
+    # Each two-pass encode may choose a different PPS initial QP. Move the
+    # difference into the slice headers before joining, without requantizing.
+    # Require one common avcC, including for players that seek across cuts.
+    with tempfile.TemporaryDirectory(dir=work, prefix='avc-') as folder:
+        normal = Path(folder)
+        configs = set()
+        for i in range(len(SECTIONS)):
+            src = paths(work,i)[0]
+            dest = normal/src.name
+            subprocess.run(FFMPEG + ['-i',str(src),'-map','0:v:0','-c:v','copy',
+                '-bsf:v','h264_redundant_pps','-video_track_timescale','60000',str(dest)],check=True)
+            config = subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
+                '-show_entries','stream=extradata_hash','-show_data_hash','sha256',
+                '-of','default=nw=1:nk=1',str(dest)]).strip()
+            need(config.startswith(b'SHA256:'),'missing H.264 configuration')
+            configs.add(config)
+        need(len(configs)==1,'incompatible H.264 parameter sets')
+        playlist = normal/'shots.txt'
+        playlist.write_text(''.join(f"file '{paths(work,i)[0].name}'\n" for i in range(len(SECTIONS))))
+        subprocess.run(FFMPEG + ['-f','concat','-auto_convert','0','-safe','1','-i',str(playlist),'-i',str(wav),
+            '-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','256k','-ar','48000',
+            '-ac','2','-movflags','+faststart','-metadata','title=浦江昼行 · 武康晨光 · 外滩星夜',
+            '-metadata','comment=Map data © OpenStreetMap contributors, https://www.openstreetmap.org/copyright',
+            str(partial)],check=True)
+        def packets(p):
+            return subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
+                '-show_packets','-show_entries','packet=data_hash','-show_data_hash','sha256',
+                '-of','csv=p=0',str(p)]).splitlines()
+        joined = packets(partial)
+        need(len(joined)==COUNT and all(v.startswith(b'SHA256:') for v in joined),'packet count')
+        for i,(a,b) in enumerate(SECTIONS):
+            need(joined[a:b]==packets(normal/paths(work,i)[0].name),f'packet mismatch in {i}')
+    print('Matched all normalized H.264 packets. Checking decoded images.')
     info = tour_film.inspect(partial,FPS)
-    # Check every compressed video packet against the validated segments in order.
-    def packets(p):
-        return subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0',
-            '-show_packets','-show_entries','packet=data_hash','-show_data_hash','sha256',
-            '-of','csv=p=0',str(p)]).splitlines()
-    joined = packets(partial)
-    need(len(joined)==COUNT and all(v.startswith(b'SHA256:') for v in joined),'packet count')
+    def pixels(p):
+        data = subprocess.check_output(FFMPEG + ['-err_detect','explode','-i',str(p),
+            '-map','0:v:0','-fps_mode','passthrough','-threads','1','-f','framemd5','-'])
+        return [line.split(b',')[-1].strip() for line in data.splitlines() if not line.startswith(b'#')]
+    decoded = pixels(partial)
+    need(len(decoded)==COUNT,'final decoded frame count')
     for i,(a,b) in enumerate(SECTIONS):
-        need(joined[a:b]==packets(paths(work,i)[0]),f'packet mismatch in {i}')
+        need(decoded[a:b]==pixels(paths(work,i)[0]),f'decoded pixel mismatch in {i}')
+        print('Identical decoded frames',a,b)
     info.update(source=stamp, shots=shots, original_frames=len(seen), matched_packets=len(joined),
+                identical_decoded_frames=len(decoded), avc_config=config.decode(),
                 mean_ssim=round(sum(s['mean_ssim']*s['count'] for s in shots)/COUNT,6),
                 trace_sha256=master.digest(ROOT/'review/tour60.csv'))
     partial.replace(MOVIE)

@@ -51,6 +51,9 @@ func light_and_focus():
     var night:float=climate.night
     var env:Environment=climate.env
     var shot:int=g.prev_shot
+    # The Wukang dash and the acceleration hood shot use continuous HDR
+    # sky reflection to avoid a blown dashboard or a mid-shot probe change.
+    g.probe.reflection_mask=0 if shot in [4,12] else 2
     var wheel:=shot==1
     var frontage:=shot in [0,2,5,18,20,24]
     # Preserve blue hour without flooding midnight with ambient light.

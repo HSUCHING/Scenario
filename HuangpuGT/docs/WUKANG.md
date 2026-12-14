@@ -32,7 +32,7 @@
 
 ## 云端重建
 
-已有 GLB 时可跳过 Blender。首次准备素材请见 [BUILD.md](BUILD.md)。Linux 需 Godot 4.7.2、可用的 Vulkan 设备和 Xvfb，Python 还需 Pillow、NumPy、SciPy。FFmpeg 需支持 libx264 和 AAC。
+已有 GLB 时可跳过 Blender。首次准备素材请见 [BUILD.md](BUILD.md)。Linux 需 Godot 4.7.2、可用的 Vulkan 设备和 Xvfb，Python 还需 Pillow、NumPy、SciPy。FFmpeg 需支持 libx264、AAC 和 h264_redundant_pps 位流过滤器。完成游戏导入后，建议为录制额外预留至少 3 GB 可用空间。
 
 ```bash
 # 可选，重新生成街区
@@ -48,4 +48,14 @@ bash cloud/record.sh wukang
 
 [演示轨迹](../film/frames/wukang60.csv) 每行依次为秒、米每秒、驾驶席标记和雨强。检查脚本另写入 `review/tour60.csv`。录制程序逐帧核对轨迹，按 25 个镜头独立录制和编码。每帧均来自 Godot Forward+ 的 2560 × 1440 视口，使用四倍 MSAA、FXAA、SSAO、反射探针和 4096 阴影图集。整片按 60 Hz 采样，不插帧、不借用前版画面。
 
-[录制程序](../source/wukang_film.py) 在 `review/wukang/<场景摘要>/` 保存分镜文件、逐帧摘要、轨迹和压缩质量记录。再次运行会核对已完成分镜并继续。每个镜头经过两遍码率控制，编码后逐帧计算 SSIM，再清理当次临时帧。整片直接封装分镜中的视频流，加入一条连续立体声音轨。校验 7,200 帧、音画时长、色彩标记、所有压缩视频数据包和 800,000,000 字节上限后生成 `build/HuangpuGT_Wukang_1440p60.mp4`。SSIM 只衡量编码保真度。
+[录制程序](../source/wukang_film.py) 在 `review/wukang/<场景摘要>/` 保存分镜文件、逐帧摘要、轨迹和压缩质量记录。再次运行会核对已完成分镜并继续。每个镜头经过两遍码率控制，编码后逐帧计算 SSIM，再清理当次临时帧。独立编码的片段可能采用不同的初始量化参数。封装前用 `h264_redundant_pps` 把差值写到切片头中，确认 25 个镜头的解码配置相同后复制视频流并加入连续的立体声音轨。分别核对封装前后的视频数据包和原分镜与成片的 7,200 帧解码像素，检查音画时长、色彩标记和 800,000,000 字节上限后生成 `build/HuangpuGT_Wukang_1440p60.mp4`。SSIM 只衡量编码保真度。
+
+## 成片验收
+
+[查看全部 25 个镜头](images/Wukang/Shots.jpg) · [车篷动作抽帧](images/Wukang/Roof.jpg) · [逐镜头质量记录](verification/wukang-master.json)
+
+- 文件为 `HuangpuGT_Wukang_1440p60.mp4`，大小 774,845,165 字节。视频与音轨均为 120.000 秒。
+- 7,200 个不同的原始画面，2560 × 1440，60 fps，H.264，BT.709。音频为 48 kHz 双声道 AAC。未使用旧版影片、补帧或背景音乐。
+- 初次合并保留各片段独立参数时，解码器在切镜处报错。统一 H.264 图像参数后，7,200 帧解码像素逐帧与独立编码的分镜一致。相对编码前画面的平均 SSIM 为 0.972421。
+- 全片亮度检查发现第 5 镜的座舱过曝和第 13 镜的车漆反射突变。两镜改用连续的 HDR 天空反射，重渲 600 帧。其余 23 镜沿用本次拍摄，质量记录保留各镜头对应的源文件摘要。
+- SHA-256 为 `bda39b341725f7662cea0b6818a4766ceacc9fa627e2e2662cb103202c505457`。
