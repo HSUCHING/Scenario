@@ -1,0 +1,56 @@
+{
+  "yunque-r18.mp4": {
+    "sha256": "f2e73cb97d2609189de2060bce90c080fc429e69fbb921d52f6617202b8858b3",
+    "bytes": 19830287,
+    "dimensions": [
+      896,
+      504
+    ],
+    "frames": 720,
+    "seconds": 30.0,
+    "mono_audio_rms": 0.10600722581148148,
+    "distinct_luma_frames_160x90": 720,
+    "within_shot_mean_luma_change": [
+      5.4532,
+      3.6455,
+      5.5341,
+      1.8209,
+      1.3929
+    ]
+  },
+  "yunque-r18-mobile.mp4": {
+    "sha256": "23a6a9091137958cd50b3edf93b66aa3adb30fb6cb4acd424f5d6b4563cb8031",
+    "bytes": 6485648,
+    "dimensions": [
+      640,
+      360
+    ],
+    "frames": 720,
+    "seconds": 30.0,
+    "mono_audio_rms": 0.10558044910430908,
+    "distinct_luma_frames_160x90": 720,
+    "within_shot_mean_luma_change": [
+      5.4271,
+      3.6519,
+      5.5154,
+      1.8255,
+      1.3803
+    ]
+  },
+  "yunque-r18-sample.gif": {
+    "sha256": "3799be51222352168be5be6f804e333a9dfdffa777d74aa5404530f64e434a47",
+    "bytes": 3768629,
+    "dimensions": [
+      384,
+      216
+    ],
+    "frames": 72,
+    "seconds": 6.0,
+    "distinct_luma_frames_160x90": 72,
+    "within_shot_mean_luma_change": [
+      9.291,
+      10.6279,
+      2.5551
+    ]
+  }
+}

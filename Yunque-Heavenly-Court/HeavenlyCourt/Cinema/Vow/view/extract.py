@@ -127,7 +127,7 @@ for ob in sc.objects:
     if ob.type!='MESH' or ob.hide_render or ob in actors or ob.display_type=='WIRE' or '斜雪' in ob.name:continue
     tag=ob.users_collection[0].name[:2]
     num=int(tag) if tag.isdigit() else 0
-    near=num in (77,48,49,51,52,54,55,58,59,60,65,66,67) or 3<=num<=20
+    near=num in (77,79,48,49,51,52,54,55,58,59,60,65,66,67) or 3<=num<=20
     shots=range(5) if num<=2 else (range(3) if near else range(3,5))
     e=ob.evaluated_get(dg);g=e.data
     if not len(g.vertices) or not len(g.materials):continue

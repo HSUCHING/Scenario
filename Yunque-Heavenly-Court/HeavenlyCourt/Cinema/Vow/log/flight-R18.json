@@ -1,0 +1,79 @@
+{
+  "frames_checked": 720,
+  "traces": 10860,
+  "hits": [],
+  "birds": {
+    "掠壁 · 1": {
+      "start": 361,
+      "end": 528,
+      "tail_track_m": 84.02,
+      "min_camera_m": 16.31
+    },
+    "掠壁 · 2": {
+      "start": 361,
+      "end": 528,
+      "tail_track_m": 84.36,
+      "min_camera_m": 21.41
+    },
+    "掠壁 · 3": {
+      "start": 361,
+      "end": 528,
+      "tail_track_m": 69.19,
+      "min_camera_m": 18.99
+    },
+    "掠壁 · 4": {
+      "start": 361,
+      "end": 528,
+      "tail_track_m": 85.64,
+      "min_camera_m": 24.75
+    },
+    "掠壁 · 5": {
+      "start": 361,
+      "end": 528,
+      "tail_track_m": 69.26,
+      "min_camera_m": 23.57
+    },
+    "归云 · 1": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 95.97,
+      "min_camera_m": 41.81
+    },
+    "归云 · 2": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 103.35,
+      "min_camera_m": 45.32
+    },
+    "归云 · 3": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 88.66,
+      "min_camera_m": 38.23
+    },
+    "归云 · 4": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 113.65,
+      "min_camera_m": 51.41
+    },
+    "归云 · 5": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 83.33,
+      "min_camera_m": 35.83
+    },
+    "归云 · 6": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 121.04,
+      "min_camera_m": 54.74
+    },
+    "归云 · 7": {
+      "start": 529,
+      "end": 720,
+      "tail_track_m": 125.79,
+      "min_camera_m": 58.63
+    }
+  }
+}

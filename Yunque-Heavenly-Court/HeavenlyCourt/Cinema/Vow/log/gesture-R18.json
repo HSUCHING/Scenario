@@ -1,0 +1,23 @@
+{
+  "禮佛 • 1": {
+    "base_vertices": 965,
+    "steps": 360,
+    "max_head_m": 0.7812617421150208,
+    "base_drift_mm": 0,
+    "low_frame": 414
+  },
+  "禮佛 • 2": {
+    "base_vertices": 476,
+    "steps": 360,
+    "max_head_m": 0.5723908543586731,
+    "base_drift_mm": 0,
+    "low_frame": 476
+  },
+  "禮佛 • 3": {
+    "base_vertices": 1135,
+    "steps": 360,
+    "max_head_m": 0.43625104427337646,
+    "base_drift_mm": 0,
+    "low_frame": 390
+  }
+}

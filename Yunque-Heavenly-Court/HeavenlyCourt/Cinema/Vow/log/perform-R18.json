@@ -1,0 +1,220 @@
+{
+  "岑": {
+    "shots": {
+      "1": {
+        "held_root": [
+          -0.63,
+          -5.0,
+          0.0231
+        ],
+        "yaw_range_degrees": 57.17,
+        "pitch_range_degrees": 6.8,
+        "blink_max": 0.98
+      },
+      "121": {
+        "held_root": [
+          1.109,
+          35.967,
+          10.844
+        ],
+        "yaw_range_degrees": 8.9,
+        "pitch_range_degrees": 12.55,
+        "blink_max": 0.0
+      },
+      "265": {
+        "held_root": [
+          1.109,
+          35.967,
+          10.844
+        ],
+        "yaw_range_degrees": 44.27,
+        "pitch_range_degrees": 36.34,
+        "blink_max": 0.985
+      },
+      "361": {
+        "held_root": [
+          -20.32,
+          109.0,
+          17.9365
+        ],
+        "yaw_range_degrees": 25.5,
+        "pitch_range_degrees": 15.31,
+        "blink_max": 0.996
+      },
+      "529": {
+        "held_root": [
+          -0.652,
+          105.35,
+          17.9396
+        ],
+        "yaw_range_degrees": 9.0,
+        "pitch_range_degrees": 13.93,
+        "blink_max": 0.96
+      }
+    },
+    "boot_to_surface_mm": {
+      "1": [
+        0.728,
+        -0.247
+      ],
+      "361": [
+        0.162,
+        0.162
+      ],
+      "529": [
+        0.217,
+        0.217
+      ]
+    },
+    "tip_motion_range_local_mm": [
+      [
+        290.3500061035156,
+        141.67999267578125,
+        148.66000366210938
+      ],
+      [
+        152.69000244140625,
+        53.75,
+        30.280000686645508
+      ]
+    ]
+  },
+  "衡": {
+    "shots": {
+      "1": {
+        "held_root": [
+          0.66,
+          -4.42,
+          -0.0024
+        ],
+        "yaw_range_degrees": 48.49,
+        "pitch_range_degrees": 8.03,
+        "blink_max": 0.98
+      },
+      "121": {
+        "held_root": [
+          2.023,
+          36.136,
+          10.844
+        ],
+        "yaw_range_degrees": 9.19,
+        "pitch_range_degrees": 13.41,
+        "blink_max": 0.0
+      },
+      "265": {
+        "held_root": [
+          2.023,
+          36.136,
+          10.844
+        ],
+        "yaw_range_degrees": 33.39,
+        "pitch_range_degrees": 31.6,
+        "blink_max": 0.985
+      },
+      "361": {
+        "held_root": [
+          -19.0,
+          109.47,
+          17.9292
+        ],
+        "yaw_range_degrees": 30.36,
+        "pitch_range_degrees": 16.39,
+        "blink_max": 0.996
+      },
+      "529": {
+        "held_root": [
+          0.566,
+          106.096,
+          17.9354
+        ],
+        "yaw_range_degrees": 10.7,
+        "pitch_range_degrees": 13.6,
+        "blink_max": 0.96
+      }
+    },
+    "boot_to_surface_mm": {
+      "1": [
+        1.025,
+        -0.775
+      ],
+      "361": [
+        0.195,
+        0.195
+      ],
+      "529": [
+        0.248,
+        0.248
+      ]
+    },
+    "tip_motion_range_local_mm": [
+      [
+        203.86000061035156,
+        58.13999938964844,
+        116.63999938964844
+      ],
+      [
+        152.99000549316406,
+        96.77999877929688,
+        1.5
+      ]
+    ]
+  },
+  "congregation": {
+    "听钟 • 08": {
+      "center_xy": [
+        10.994,
+        119.041
+      ],
+      "prop_clearance_m": 4.528
+    },
+    "听钟 • 07": {
+      "center_xy": [
+        -16.895,
+        111.641
+      ],
+      "prop_clearance_m": 3.114
+    },
+    "听钟 • 06": {
+      "center_xy": [
+        -16.016,
+        111.045
+      ],
+      "prop_clearance_m": 3.008
+    },
+    "听钟 • 05": {
+      "center_xy": [
+        8.737,
+        126.472
+      ],
+      "prop_clearance_m": 2.12
+    },
+    "听钟 • 04": {
+      "center_xy": [
+        6.342,
+        120.617
+      ],
+      "prop_clearance_m": 1.427
+    },
+    "听钟 • 03": {
+      "center_xy": [
+        3.632,
+        120.532
+      ],
+      "prop_clearance_m": 2.089
+    },
+    "听钟 • 02": {
+      "center_xy": [
+        -7.0,
+        109.519
+      ],
+      "prop_clearance_m": 6.095
+    },
+    "听钟 • 01": {
+      "center_xy": [
+        -8.027,
+        109.131
+      ],
+      "prop_clearance_m": 5.533
+    }
+  }
+}

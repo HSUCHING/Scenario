@@ -1,6 +1,10 @@
 # 云阙 · 霁光
 
-**[最新阶段 · 晓霁 R13 至 R15](Dawn/README.md)**　[手机 MP4](Dawn/yunque-r15-mobile.mp4)　·　[五镜预演 MP4](Dawn/yunque-r15.mp4)　·　[可编辑工程 R15](Dawn/云阙_晓霁_R15.blend)　·　[七张原图](Dawn/关键帧.md)　·　[盲审原文](Dawn/审片记录.md)
+**[最新阶段 · 渡愿 R16 至 R18](Vow/README.md)**　[手机 MP4](Vow/yunque-r18-mobile.mp4)　·　[五镜预演 MP4](Vow/yunque-r18.mp4)　·　[离线审片页](Vow/yunque-r18-screen.html)　·　[可编辑 R18 工程](Vow/云阙_渡愿_R18.blend)　·　[七张原图](Vow/关键帧.md)　·　[盲审原文](Vow/审片记录.md)
+
+渡愿阶段加入两位有骨架的原创主角与八位礼佛者。预演可看雪中回望、香前行礼及仰望金身。三轮实拍感盲审均未通过，未启动最终高清影片渲染。
+
+**[前期制作 · 晓霁 R13 至 R15](Dawn/README.md)**　[手机 MP4](Dawn/yunque-r15-mobile.mp4)　·　[五镜预演 MP4](Dawn/yunque-r15.mp4)　·　[可编辑工程 R15](Dawn/云阙_晓霁_R15.blend)　·　[七张原图](Dawn/关键帧.md)　·　[盲审原文](Dawn/审片记录.md)
 
 晓霁版保留五镜及完整历史工程，三轮盲审尚未通过。提供实时三维动作预演，未启动最终高清影片渲染。
 

@@ -1,0 +1,23 @@
+{
+  "R16": {
+    "filename": "云阙_渡愿_R16.blend",
+    "sha256": "78ccf024949c87f06ea75470899f2336841596638cfec7d1a15dc627177a8c67",
+    "packed_size": 432323272,
+    "expanded_size": 970522859,
+    "header": "BLENDER17-01v0503"
+  },
+  "R17": {
+    "filename": "云阙_渡愿_R17.blend",
+    "sha256": "124ec4418e1c0467d01fae7484e5b2ec58df1c6403f0ad894f03c698c321ba75",
+    "packed_size": 441750670,
+    "expanded_size": 990865266,
+    "header": "BLENDER17-01v0503"
+  },
+  "R18": {
+    "filename": "云阙_渡愿_R18.blend",
+    "sha256": "a7c6a78b7f4267d065e15bbf4124eec92456494e3b4630977ee242c990f32393",
+    "packed_size": 446627174,
+    "expanded_size": 1004415783,
+    "header": "BLENDER17-01v0503"
+  }
+}
