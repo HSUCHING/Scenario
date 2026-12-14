@@ -2,6 +2,8 @@
 
 驾驶红色 Aston Martin Vantage Roadster，在外滩环线计时，或切换到延安高架路双向主线。**After Hours** 加入了驾驶员、重建的汇丰大楼与海关大楼、晨昏和降雨、夜景灯光和随车速、路况变化的立体声原声。按 **F8** 可观看从清晨到深夜的 120 秒游戏演示。
 
+[**下载《冬夜流光》MP4 · 1440p60 · 791.16 MB**](https://github.com/HSUCHING/Scenario/raw/refs/tags/huangpu-gt-winter-1440p60/HuangpuGT/HuangpuGT_Winter_1440p60.mp4) · [GitHub Release](https://github.com/HSUCHING/Scenario/releases/tag/huangpu-gt-winter-1440p60) · [25 个镜头预览](docs/images/Winter/Shots.jpg)
+
 [**冬夜流光**](docs/WINTER.md) 将 F8 演示更新为 25 个镜头。新建的陆家嘴模型、车内外切换、外滩夜间灯光秀和圣诞街景均可在游戏中查看。
 
 [![陆家嘴雨夜 · Godot 实渲](docs/images/Winter/Lujiazui.jpg)](docs/WINTER.md)

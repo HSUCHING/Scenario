@@ -44,6 +44,10 @@
 
 ## 两分钟成片验收
 
+[下载完整 MP4 · 791.16 MB](https://github.com/HSUCHING/Scenario/raw/refs/tags/huangpu-gt-winter-1440p60/HuangpuGT/HuangpuGT_Winter_1440p60.mp4) · [独立 Release](https://github.com/HSUCHING/Scenario/releases/tag/huangpu-gt-winter-1440p60) · [下载校验记录](verification/winter-download.json)
+
+2026 年 12 月 14 日以独立标签 `huangpu-gt-winter-1440p60` 发布。影片位于标签内的 `HuangpuGT/` 目录，由 Git LFS 保存。请用 Release 正文中的下载链接。云端已从该链接读取整部 MP4，字节数和 SHA-256 与编码结果一致。前版标签 `huangpu-gt-1440p60-drive-sound` 保持不变。
+
 [完整解码预览](images/Winter/Master.jpg) · [25 个镜头逐镜抽帧](images/Winter/Shots.jpg) · [逐镜头来源和哈希](verification/winter-edit.json) · [编码及全片解码记录](verification/winter-master.json)
 
 2026 年 12 月 14 日，`HuangpuGT_Winter_1440p60.mp4` 完成录制和解码检查。共 120 秒、25 个镜头、7,200 个不同的原始画面。编码前逐帧核对来源和游戏时间轴，编码后得到 7,200 帧 H.264 视频，2560 × 1440、60 fps、BT.709。AAC 为 48 kHz 双声道。音视频时长均为 120 秒。实测 791,163,918 字节，低于 800 MB 上限。
